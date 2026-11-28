@@ -126,3 +126,12 @@ tints, validated JSON material parameters and 1–32 concurrent jobs (default fo
 It transforms original artwork without image generation. See Tahoe’s
 [exact installer recipe commands](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/main/CONTRIBUTING.md#icon-generation-toolset).
 The implementation and defaults remain exclusively in Tahoe.
+
+## LTS releases
+
+List each long-term support series on its own line in `.github/lts-series`
+(for example, `v0.86`). The release workflow marks stable patch releases in
+that series with the title `vX.Y.Z (LTS)`. To designate an existing stable
+release individually, use that same title on its GitHub release in each edition.
+Run `./installer --update` to update the checkout, then open `./installer` to
+apply it. The default LTS channel selects the highest marked stable version. The rolling channel follows every published stable release.

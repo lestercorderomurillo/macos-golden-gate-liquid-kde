@@ -162,14 +162,39 @@ def _github(path: str, accept: str = "application/vnd.github+json") -> bytes | N
         return None
 
 
-def latest_release(repository: str) -> str | None:
-    """The newest published release tag, or None when GitHub can't answer."""
-    data = _github(f"{repository}/releases/latest")
+def update_channel() -> str:
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     try:
-        tag = json.loads(data)["tag_name"] if data else None
-    except (ValueError, KeyError, TypeError):
-        return None
-    return tag if isinstance(tag, str) and re.fullmatch(r"v\d+\.\d+\.\d+", tag) else None
+        value = (config / "mac-tahoe-liquid-kde/update-channel").read_text().strip()
+    except OSError:
+        return "lts"
+    return "rolling" if value == "rolling" else "lts"
+
+
+def latest_release(repository: str) -> str | None:
+    """Highest stable release marked LTS, empty if none, or None on lookup failure."""
+    rolling = update_channel() == "rolling"
+    best = ""
+    page = 1
+    while True:
+        data = _github(f"{repository}/releases?per_page=100&page={page}")
+        try:
+            releases = json.loads(data) if data else None
+        except (ValueError, TypeError):
+            return None
+        if not isinstance(releases, list):
+            return None
+        for release in releases:
+            if not isinstance(release, dict):
+                return None
+            tag = release.get("tag_name")
+            if (isinstance(tag, str) and re.fullmatch(r"v\d+\.\d+\.\d+", tag)
+                    and release.get("draft") is False and release.get("prerelease") is False
+                    and (rolling or release.get("name") == f"{tag} (LTS)") and _version(tag) > _version(best)):
+                best = tag
+        if len(releases) < 100:
+            return best
+        page += 1
 
 
 def latest_tahoe() -> dict | None:
@@ -312,6 +337,8 @@ def prepare(*, lease: bool = False) -> Path:
     discover = source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
     latest = latest_tahoe() if discover else None
     recipe = (ROOT / "bootstrap.py").read_bytes()
+    if not source and update_channel() == "rolling":
+        recipe += b"\0rolling"
     files = local_files(source) if source else []
     cache = ROOT / "build"
     cache.mkdir(exist_ok=True)
@@ -418,14 +445,19 @@ def _clean_checkout(root: Path | None = None) -> bool:
     return status is not None and status.returncode == 0 and not status.stdout.strip()
 
 
-def _update_checkout(root: Path, repository: str, label: str) -> bool:
+def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool = False) -> bool:
     """Only a newer published VERSION and a clean fast-forward may change files."""
+    def skipped() -> bool:
+        if explicit:
+            raise ValueError(f"{label} checkout could not be updated.")
+        return False
+
     try:
         current = (root / "VERSION").read_text().strip()
     except OSError:
-        return False
+        return skipped()
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+|rc[1-9]\d*)", current):
-        return False
+        return skipped()
     latest = latest_release(repository)
     try:
         hints = json.loads(os.environ.get('MAC_TAHOE_RELEASE_HINTS', '{}'))
@@ -433,7 +465,11 @@ def _update_checkout(root: Path, repository: str, label: str) -> bool:
         hints = {}
     hints[repository] = latest.removeprefix('v') if latest else None
     os.environ['MAC_TAHOE_RELEASE_HINTS'] = json.dumps(hints)
+    if latest is None and explicit:
+        raise ValueError(f"Could not check {label} for updates.")
     if not latest or _version(latest) <= _version(current):
+        if explicit:
+            print(f"{label} v{current}: no newer release on this channel.")
         return False
     available = f"{label} {latest} is available (local v{current})."
     release_url = f"https://github.com/{repository}/releases/tag/{latest}"
@@ -453,7 +489,7 @@ def _update_checkout(root: Path, repository: str, label: str) -> bool:
               "Automatic updates resume after local work is preserved separately and this checkout "
               "is clean and can fast-forward to the release. Local work is never reset or stashed "
               "automatically.", flush=True)
-        return False
+        return skipped()
 
     git = _git if root == ROOT else lambda *args: _git(*args, root=root)
 
@@ -471,15 +507,15 @@ def _update_checkout(root: Path, repository: str, label: str) -> bool:
     if version is None or version.stdout.strip() != latest.removeprefix("v"):
         print(f"{available} Could not verify the published update; keeping local source. "
               f"{release_url}", flush=True)
-        return False
+        return skipped()
     if git_ok("merge-base", "--is-ancestor", "HEAD", commit) is None:
         print(f"{available} Keeping local commits: the release is not a fast-forward. "
               f"{release_url}", flush=True)
-        return False
+        return skipped()
     if not _clean_checkout(root) or git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit) is None:
         print(f"{available} Could not safely update; keeping local source. "
               f"{release_url}", flush=True)
-        return False
+        return skipped()
     print(f"Updated {label}: v{current} → {latest}", flush=True)
     return True
 
@@ -525,10 +561,24 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
     try:
         if entry in UPDATE_ENTRY_POINTS and args == ["--check-update"]:
             current = (ROOT / "VERSION").read_text().strip()
-            latest = None if (original_no_update or "").lower() == "true" else latest_release(GOLDEN_GATE_REPOSITORY)
+            latest = (None if (original_no_update or "").lower() == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
+                      else latest_release(GOLDEN_GATE_REPOSITORY))
             print(json.dumps(dict(current=current, latest=latest[1:] if latest else "",
                                   available=bool(latest and _version(latest) > _version(current)),
                                   reachable=latest is not None)))
+            return 0
+        if entry in UPDATE_ENTRY_POINTS and "--update" in args:
+            if args != ["--update"]:
+                raise ValueError("--update must be used on its own.")
+            if not _updates_enabled(entry, args):
+                raise ValueError("Updates are disabled for this invocation.")
+            if os.environ.get("GOLDEN_GATE_UPDATED") != "1":
+                if _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate", explicit=True):
+                    os.environ["GOLDEN_GATE_UPDATED"] = "1"
+                    os.execv(sys.executable, [sys.executable, str(ROOT / entry), *args])
+            sibling = local_source()
+            if sibling is not None:
+                _update_checkout(sibling, TAHOE_REPOSITORY, "Tahoe", explicit=True)
             return 0
         if maintenance_requested:
             # Maintenance uses the local source or verified offline pin, never
@@ -563,6 +613,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
         if os.geteuid() != original_uid:
             os.seteuid(original_uid)
             os.setegid(original_gid)
+    if (original_no_update or "").lower() != "true":
+        os.environ["GOLDEN_GATE_STAGED_UPDATE_CHECK"] = "allowed"
     # Keep the selected local snapshot or release throughout this invocation.
     os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
     if args == ["--prepare"]:

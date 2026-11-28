@@ -226,15 +226,28 @@ def test_release_download_is_checked_by_version_not_pin_digest(tmp_path, monkeyp
         bootstrap.download({"commit": "a" * 40}, tmp_path / "download")
 
 
-def test_latest_tahoe_resolves_the_release_commit(monkeypatch):
+def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    def release(tag, **overrides):
+        return dict({"tag_name": tag, "name": f"{tag} (LTS)", "prerelease": False, "draft": False}, **overrides)
+
+    endpoint = f"{bootstrap.TAHOE_REPOSITORY}/releases?per_page=100&page="
+    unmarked = release("v0.87.0", name="v0.87.0")
     replies = {
-        f"{bootstrap.TAHOE_REPOSITORY}/releases/latest": b'{"tag_name": "v0.60.0"}',
-        f"{bootstrap.TAHOE_REPOSITORY}/commits/v0.60.0": b"c" * 40 + b"\n",
+        endpoint + "1": json.dumps([unmarked] * 99 + [release("v0.86.9")]).encode(),
+        endpoint + "2": json.dumps([release("v0.86.10"), release("v0.88.0", draft=True),
+                                    release("v0.89.0", prerelease=True)]).encode(),
+        f"{bootstrap.TAHOE_REPOSITORY}/commits/v0.86.10": b"c" * 40 + b"\n",
     }
     monkeypatch.setattr(bootstrap, "_github", lambda path, accept=None: replies.get(path))
     assert bootstrap.latest_tahoe() == {
-        "repository": bootstrap.TAHOE_REPOSITORY, "commit": "c" * 40, "version": "0.60.0"}
-    replies[f"{bootstrap.TAHOE_REPOSITORY}/releases/latest"] = b'{"tag_name": "nightly"}'
+        "repository": bootstrap.TAHOE_REPOSITORY, "commit": "c" * 40, "version": "0.86.10"}
+    preference = tmp_path / "mac-tahoe-liquid-kde/update-channel"
+    preference.parent.mkdir()
+    preference.write_text("rolling\n")
+    assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) == "v0.87.0"
+    preference.write_text("lts\n")
+    replies[endpoint + "1"] = json.dumps([unmarked]).encode()
     assert bootstrap.latest_tahoe() is None
     monkeypatch.setattr(bootstrap, "_github", lambda path, accept=None: None)
     assert bootstrap.latest_tahoe() is None

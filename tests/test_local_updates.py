@@ -226,3 +226,12 @@ def test_developer_launch_stages_local_work_instead_of_new_release(release_pair,
     assert (staged / 'VERSION').read_text().strip() == '0.61.9'
     assert (staged / 'experiment.py').read_text() == '# theme experiment\n'
     assert (wrapper / 'bootstrap.py').read_text() == '# wrapper experiment\n'
+
+
+def test_explicit_update_fast_forwards_without_launching_wizard(release_pair):
+    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
+    assert bootstrap.main("installer", ["--update"]) == 0
+    assert git(wrapper, "rev-parse", "HEAD") == new
+    assert git(sibling, "rev-parse", "HEAD") == new
+    assert fetches == [wrapper, sibling]
+    assert len(restarts) == 1 and restarts[0][1][-1] == "--update"
