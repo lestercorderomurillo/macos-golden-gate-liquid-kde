@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.85.52**. Reinstall preserves the saved appearance. Explicit choices in the installer take precedence. [Validation and coverage](release-evidence.json).
+**v0.85.53**. Reinstall repairs the inherited KWin task switcher setting and preserves a custom Alt+Tab layout. [Validation and coverage](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
