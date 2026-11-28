@@ -165,6 +165,16 @@ Etkin uygulamanın menülerine üst çubuktan erişin.
 
 <br>
 
+### Hızlı arama
+
+Bir uygulamayı hızla bulmak için **Alt+Space** veya **Meta+Alt+Space** ile kayan arama çubuğunu açın.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Hızlı arama" width="538">
+</p>
+
+<br>
+
 ### Launchpad
 
 Ada göre aramak, sık kullanılan bir uygulamayı açmak veya kategorilere ızgara ya da liste görünümünde göz atmak için Dock’tan Apps’i açın.

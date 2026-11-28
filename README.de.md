@@ -162,6 +162,16 @@ Greife über die obere Leiste auf die Menüs der aktiven App zu.
 
 <br>
 
+### Schnellsuche
+
+Für eine schnelle App-Suche öffne mit **Alt+Space** oder **Meta+Alt+Space** die schwebende Suchleiste.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Schnellsuche" width="538">
+</p>
+
+<br>
+
 ### Launchpad
 
 Öffne Apps im Dock, um nach Namen zu suchen, einen Favoriten zu starten oder Kategorien als Raster oder Liste zu durchsuchen.

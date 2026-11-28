@@ -162,6 +162,16 @@ Accede a los menús de la aplicación activa desde la barra superior.
 
 <br>
 
+### Búsqueda rápida
+
+Para buscar una aplicación rápidamente, pulsa **Alt+Space** o **Meta+Alt+Space** para abrir la barra de búsqueda flotante.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Búsqueda rápida" width="538">
+</p>
+
+<br>
+
 ### Launchpad
 
 Abre Apps desde el Dock para buscar por nombre, abrir una app favorita o explorar las categorías en cuadrícula o lista.

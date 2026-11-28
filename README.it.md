@@ -165,6 +165,16 @@ Accedi ai menu dell’app attiva dalla barra superiore.
 
 <br>
 
+### Ricerca rapida
+
+Per trovare rapidamente un’app, apri la barra di ricerca mobile con **Alt+Space** o **Meta+Alt+Space**.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Ricerca rapida" width="538">
+</p>
+
+<br>
+
 ### Launchpad
 
 Apri Apps dal Dock per cercare per nome, avviare un’app preferita o sfogliare le categorie in una griglia o in un elenco.
