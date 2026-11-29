@@ -1,39 +1,25 @@
 {
-  "version": "0.87.6",
+  "version": "0.87.7",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Animated line-level Flip in status and notification content with neighboring-line sampling and perceptual ink selection.",
+  "scope": "Preserve multicolor, badged and shaded application indicators in the adaptive system tray.",
   "checks": [
     {
-      "command": "Run controlglassprobe at 1x and 1.45x (CONTROL_GLASS_REGIONS_OK at both scales).",
+      "command": "Render the live Slack and Discord pixmaps through StatusNotifierItem in the installed panel on dark and light backdrops. Inspect the approved captures.",
       "result": "passed"
     },
     {
-      "command": "Run the native desktop controls probe (DESKTOP_CONTROLS_OK).",
+      "command": "Measure the red and blue indicator regions on light, dark and mixed backgrounds and verify that the panel controls still change foreground.",
       "result": "passed"
     },
     {
-      "command": "Review the installed golden-gate Wi-Fi, Bluetooth, battery, Notification Center and banner on backgrounds A and B and the animated Flip preview.",
-      "result": "passed"
-    },
-    {
-      "command": "python3 -B src/scripts/component_manifest.py (integrated Tahoe source).",
+      "command": "python3 -B -m pytest -q tests/test_desktop_controls.py",
       "result": "passed"
     }
   ],
-  "coverage_limits": "The approved stills cover two backdrops per component and edition. Rendered motion and native checks used the isolated capture environment.",
+  "coverage_limits": "Installed Plasma 6.8.1 Wayland. The capture client supplied the application pixmaps through the notification-item protocol.",
   "captures": [],
-  "source_sha256": "f5be9acf8cfed38ee27f6af49c7032a0f41e775a0aa0b915ecb1dce5097efb59",
+  "source_sha256": "7204142b86b5bb4b8cb60a7db25197d5137fa0d2ce178d5fd78c31300a52ab46",
   "approved_previews": {
-    "golden-gate-banner-A.png": "0aa265c1f61f7d40536682ca655fa0dc334a714069e363a053d608edddae05f3",
-    "golden-gate-banner-B.png": "8e4c43179061beeb2a04d06d2b94660d302478bf76b3a0a82b9c6fa7b49a227f",
-    "golden-gate-battery-A.png": "bfbf362733a7f1479cc0da28d46ee98d6c8aabe0d749c80e8bdb1ce02bce5393",
-    "golden-gate-battery-B.png": "3c7674d20664ba8ddf39904bd2dfe26d772cb179d69b6d856ada38a082b0ead3",
-    "golden-gate-bluetooth-A.png": "37845130873a755621b2c11535b1379bcdc0600ac1886e2ee90d63abc8d4fd7b",
-    "golden-gate-bluetooth-B.png": "67202d037ad474af7face0f0ad4cb5b326dfe0d987906f34aee36bd5b15def9d",
-    "golden-gate-notifications-A.png": "c508ec3bbe2f1f49205402bb25621c0849b9f1eb1c0a44edd55aaa8afe06bd43",
-    "golden-gate-notifications-B.png": "ec9eec30824a81594fcbd833d0f1714d76a38ad1b089a378d91766ccf7e67ece",
-    "golden-gate-wifi-A.png": "17f5809175b63cd23154d33d94972910adbe8af6041c9bd0e6832e35cdaa48f6",
-    "golden-gate-wifi-B.png": "18da53487eb1b0f3e7f6a8a4d737a9bb57045077c9d4171243c2ed0c41dc2075",
-    "golden-gate-rango.webp": "c1985e9de77b2a3df8cfc9c937ded0959f1660cd515721b54d950a31462f3bb0"
+    "system-tray": "e14cca23cf08020a08bfeeb80aff2156078644d90f835f25eb94a30b6ccb917c"
   }
 }
