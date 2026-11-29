@@ -1,31 +1,22 @@
 {
-  "version": "0.87.3",
+  "version": "0.87.4",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Shared 500 ms Flip transitions on the panel and status menus, including adaptive tray artwork and the battery profile arrow.",
+  "scope": "Shared full-width adaptive panel foreground using 15 samples; battery label opacity.",
   "checks": [
     {
-      "command": "Run controlglassprobe at 1x and 1.45x and check per-glyph endpoints, intermediate ink, and stable repeated backdrop samples.",
+      "command": "python3 tests/vm/panel_tint_upgrade.py --baseline ../baseline --output ../verified-upgrade",
       "result": "passed"
     },
     {
-      "command": "Capture the installed golden-gate panel in Plasma 6.8.1 Wayland while switching between green and light backgrounds with Wi-Fi and notification menus open. Review the animated previews and the Bluetooth, battery, Control Center and clock captures.",
-      "result": "passed"
-    },
-    {
-      "command": "python3 -m pytest -q tests/test_desktop_controls.py::test_desktop_controls_native_state_and_actions",
-      "result": "passed"
-    },
-    {
-      "command": "Verify the published immutable Tahoe archive against the tagged version, component hashes and every changed file.",
+      "command": "Verify published Tahoe archive version, immutable commit, checksum and changed files.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Motion captures cover Wi-Fi and notifications in isolated Plasma 6.8.1 Wayland sessions. The guests expose their own tray items and hardware.",
+  "coverage_limits": "KDE neon Plasma 6.8.1 Wayland; the guest did not expose the Automatic battery profile.",
   "captures": [],
-  "source_sha256": "1274f8d86b1769349372dbc83067c648d17cd10a06c934fb2e30bdc89306828a",
+  "source_sha256": "31cff01a245ff82e36b917f9a20eea61ec606ab5db45ec700a02e33a186f5b61",
   "approved_previews": {
-    "wifi.webp": "7bf1032ce092534517b621b3e365c8a3a6e01beb43578fea2c1e5e24d829a73d",
-    "notifications.webp": "97c54484bc9c9bb671e7f0b3bcc0f0221b0bf431c823ba3cee08966bbf0eecb0",
-    "paneles.png": "f2d719b013447fc4086c36ee63b27ade870cf28d9d00df84c872fb43dcfd75ec"
+    "comparacion.png": "93c6577dd874dee5298fc747b33d589b8c084304e8f55348d7f58dd8f4362654",
+    "bateria.png": "a615a7ff237af93e7515ba6fe55297e2a1a6a78fd1cf00d6ab8921610e41ce2c"
   }
 }
