@@ -1,22 +1,30 @@
 {
-  "version": "0.87.4",
+  "version": "0.87.5",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Shared full-width adaptive panel foreground using 15 samples; battery label opacity.",
+  "scope": "Preserve KWin screen-edge activation in the rounded menu bar pointer filter on Wayland (#175).",
   "checks": [
     {
-      "command": "python3 tests/vm/panel_tint_upgrade.py --baseline ../baseline --output ../verified-upgrade",
+      "command": "Install candidate 22dc7032 in the KDE neon capture guest. Match the liquidglass debug build identity to build_identity.h and observe plasmashell publishing Virtual-1 corner extent 12 and control 0.28.",
       "result": "passed"
     },
     {
-      "command": "Verify published Tahoe archive version, immutable commit, checksum and changed files.",
+      "command": "Bind Overview to KWin borders 7,1,5,3. At scales 1.5 and 2.25 approach each upper corner horizontally and vertically and each lower corner vertically with QEMU tablet input. Check that overview enters activeEffects after each approach and dismiss it with Escape.",
+      "result": "passed"
+    },
+    {
+      "command": "At scale 2.25 move the tablet to physical position (2,2) and read workspace.cursorPos in KWin. The rounded corner projects the pointer to logical (3,3).",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -B src/scripts/component_manifest.py",
+      "result": "passed"
+    },
+    {
+      "command": "Verify the published Tahoe archive against the tag, immutable commit, SHA-256, component manifest and every changed file.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "KDE neon Plasma 6.8.1 Wayland; the guest did not expose the Automatic battery profile.",
+  "coverage_limits": "One 3840x2160 virtual output on KDE neon Plasma 6.8.1 Wayland. Simultaneous multi-output layouts were not exercised. The X11 target does not compile DisplayCornerInput. Golden Gate consumes the identical implementation through the verified archive.",
   "captures": [],
-  "source_sha256": "31cff01a245ff82e36b917f9a20eea61ec606ab5db45ec700a02e33a186f5b61",
-  "approved_previews": {
-    "comparacion.png": "93c6577dd874dee5298fc747b33d589b8c084304e8f55348d7f58dd8f4362654",
-    "bateria.png": "a615a7ff237af93e7515ba6fe55297e2a1a6a78fd1cf00d6ab8921610e41ce2c"
-  }
+  "source_sha256": "fb1eaae596bb1c45ae22bad39e59ab3515ca49e9ef03ddb8687d1844bc9617c4"
 }

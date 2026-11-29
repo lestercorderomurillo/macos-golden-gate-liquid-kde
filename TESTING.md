@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.87.4**. An in-place upgrade from 0.87.3 preserved the panel and applet IDs. All 11 measured controls followed the same Flip decision on uniform and mixed backgrounds in Plasma 6.8.1 Wayland. [Validation and coverage](release-evidence.json).
+**v0.87.5**. Golden Gate pins the Tahoe build qualified for KWin hot corners at 150% and 225% scale. [Validation and coverage](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
