@@ -1,30 +1,39 @@
 {
-  "version": "0.87.5",
+  "version": "0.87.6",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Preserve KWin screen-edge activation in the rounded menu bar pointer filter on Wayland (#175).",
+  "scope": "Animated line-level Flip in status and notification content with neighboring-line sampling and perceptual ink selection.",
   "checks": [
     {
-      "command": "Install candidate 22dc7032 in the KDE neon capture guest. Match the liquidglass debug build identity to build_identity.h and observe plasmashell publishing Virtual-1 corner extent 12 and control 0.28.",
+      "command": "Run controlglassprobe at 1x and 1.45x (CONTROL_GLASS_REGIONS_OK at both scales).",
       "result": "passed"
     },
     {
-      "command": "Bind Overview to KWin borders 7,1,5,3. At scales 1.5 and 2.25 approach each upper corner horizontally and vertically and each lower corner vertically with QEMU tablet input. Check that overview enters activeEffects after each approach and dismiss it with Escape.",
+      "command": "Run the native desktop controls probe (DESKTOP_CONTROLS_OK).",
       "result": "passed"
     },
     {
-      "command": "At scale 2.25 move the tablet to physical position (2,2) and read workspace.cursorPos in KWin. The rounded corner projects the pointer to logical (3,3).",
+      "command": "Review the installed golden-gate Wi-Fi, Bluetooth, battery, Notification Center and banner on backgrounds A and B and the animated Flip preview.",
       "result": "passed"
     },
     {
-      "command": "python3 -B src/scripts/component_manifest.py",
-      "result": "passed"
-    },
-    {
-      "command": "Verify the published Tahoe archive against the tag, immutable commit, SHA-256, component manifest and every changed file.",
+      "command": "python3 -B src/scripts/component_manifest.py (integrated Tahoe source).",
       "result": "passed"
     }
   ],
-  "coverage_limits": "One 3840x2160 virtual output on KDE neon Plasma 6.8.1 Wayland. Simultaneous multi-output layouts were not exercised. The X11 target does not compile DisplayCornerInput. Golden Gate consumes the identical implementation through the verified archive.",
+  "coverage_limits": "The approved stills cover two backdrops per component and edition. Rendered motion and native checks used the isolated capture environment.",
   "captures": [],
-  "source_sha256": "fb1eaae596bb1c45ae22bad39e59ab3515ca49e9ef03ddb8687d1844bc9617c4"
+  "source_sha256": "f5be9acf8cfed38ee27f6af49c7032a0f41e775a0aa0b915ecb1dce5097efb59",
+  "approved_previews": {
+    "golden-gate-banner-A.png": "0aa265c1f61f7d40536682ca655fa0dc334a714069e363a053d608edddae05f3",
+    "golden-gate-banner-B.png": "8e4c43179061beeb2a04d06d2b94660d302478bf76b3a0a82b9c6fa7b49a227f",
+    "golden-gate-battery-A.png": "bfbf362733a7f1479cc0da28d46ee98d6c8aabe0d749c80e8bdb1ce02bce5393",
+    "golden-gate-battery-B.png": "3c7674d20664ba8ddf39904bd2dfe26d772cb179d69b6d856ada38a082b0ead3",
+    "golden-gate-bluetooth-A.png": "37845130873a755621b2c11535b1379bcdc0600ac1886e2ee90d63abc8d4fd7b",
+    "golden-gate-bluetooth-B.png": "67202d037ad474af7face0f0ad4cb5b326dfe0d987906f34aee36bd5b15def9d",
+    "golden-gate-notifications-A.png": "c508ec3bbe2f1f49205402bb25621c0849b9f1eb1c0a44edd55aaa8afe06bd43",
+    "golden-gate-notifications-B.png": "ec9eec30824a81594fcbd833d0f1714d76a38ad1b089a378d91766ccf7e67ece",
+    "golden-gate-wifi-A.png": "17f5809175b63cd23154d33d94972910adbe8af6041c9bd0e6832e35cdaa48f6",
+    "golden-gate-wifi-B.png": "18da53487eb1b0f3e7f6a8a4d737a9bb57045077c9d4171243c2ed0c41dc2075",
+    "golden-gate-rango.webp": "c1985e9de77b2a3df8cfc9c937ded0959f1660cd515721b54d950a31462f3bb0"
+  }
 }
