@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.87.8**. Installed tray templates switch foreground on light and dark backgrounds while colored application badges retain their artwork. [Validation and coverage](release-evidence.json).
+**v0.87.9**. The Activity regression waits for settled foreground colors and fresh reports on both outputs. The approved tray implementation is identical to v0.87.8. [Validation and coverage](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 

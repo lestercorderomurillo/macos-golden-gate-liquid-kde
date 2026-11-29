@@ -1,7 +1,7 @@
 {
-  "version": "0.87.8",
+  "version": "0.87.9",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Attach tray artwork sampling to the installed panel window and retain the approved icon size.",
+  "scope": "Qualify the approved v0.87.8 tray implementation with stable reference colors when switching Plasma Activities.",
   "checks": [
     {
       "command": "Render 30 application icons and states through the Tahoe tray on light and dark backgrounds. Compare Slack for Linux and Discord unread with v0.87.7.",
@@ -14,11 +14,15 @@
     {
       "command": "python3 -B -m pytest -q tests/test_desktop_controls.py",
       "result": "passed"
+    },
+    {
+      "command": "python3 -B -m pytest -q tests/test_wallpaper_activity.py",
+      "result": "passed"
     }
   ],
   "coverage_limits": "KDE neon, Plasma 6.8.1, Wayland, 2x. Application-provided Slack and Discord assets plus Breeze status icons, registered via QSystemTrayIcon. The Golden Gate preview covers four representative states.",
   "captures": [],
-  "source_sha256": "e8757c63f4e417d32f5328873ba1f48acef0272ef8282435a3f9f630f93c9836",
+  "source_sha256": "351122507732316c02bd20ac96eccddadaa5d63d1b766bec99554e03b2032b86",
   "approved_previews": {
     "golden-gate-muestra.png": "353607bc205d42e7b0e3d6f798524589cb2a4de768eb55ac10d1b36ea045c39e"
   }
