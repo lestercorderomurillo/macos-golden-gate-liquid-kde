@@ -1,37 +1,17 @@
 {
-  "version": "0.87.11",
+  "version": "0.88.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Fix the Settings release-channel crash and save personalization directly using the installed wallpaper, icon and accent libraries.",
+  "scope": "Use generated Dock role icons when the selected glass theme includes an accent color.",
   "checks": [
     {
-      "command": "Run the ordinary Tahoe installer and reinstall, then install the Golden Gate wrapper-staged candidate in a disposable Plasma session and open the installed Settings launcher.",
-      "result": "passed"
-    },
-    {
-      "command": "Run tests/vm/settings_stress.py across all 16 Settings sections. Switch the release channel 32 times in each edition and check all 20 bundled wallpapers, all eight accent colors, four icon styles and three icon appearance preferences.",
-      "result": "passed"
-    },
-    {
-      "command": "On Golden Gate, switch both live release channels while navigating away and back. Close Settings immediately after choosing Coastal Railway, reopen it in a new process and compare unobstructed desktop pixels against the wallpaper file.",
-      "result": "passed"
-    },
-    {
-      "command": "Cross dusk and dawn in the Golden Gate guest with persistent Qt, GTK 3 and GTK 4 applications, then verify the native manual override survives a scheduled check.",
-      "result": "passed"
-    },
-    {
-      "command": "Exercise 366 widget field and instance combinations in isolated Qt editors and run the desktop widget paste persistence regression.",
-      "result": "passed"
-    },
-    {
-      "command": "python3 -B src/scripts/component_manifest.py",
+      "command": "Verify the pinned Tahoe commit, archive digest, archive VERSION and approved shared DockRoles.js source.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Native KDE neon Plasma 6.8.1 Wayland with virtual devices. Widget field coverage also used an in-memory save endpoint. Physical radio and battery hardware were outside this run.",
+  "coverage_limits": "Shared Dock behavior was captured on Tahoe, KDE neon Plasma 6.8.1 Wayland. Golden Gate uses the same pinned implementation. No separate Golden Gate runtime capture.",
   "captures": [],
-  "source_sha256": "a9793e3496bb152330d283b5df332a1d1f7a8e586105f55093ac4c69ddda02b1",
+  "source_sha256": "f58666d7a1be39b96ac9045dd0b5c33cc649424ae1e82e25f1f7e5a796f7e535",
   "approved_previews": {
-    "golden-wallpaper.jpg": "2f69a2d5002a14397005586fd61cecb4c10f3a536b07012783e688a05fd18398"
+    "dock-tint-preview.png": "77880fa9283cabbb6888233b5505e5401eb93668f4fa82778c85756df91ba55b"
   }
 }
