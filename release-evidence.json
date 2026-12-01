@@ -1,13 +1,13 @@
 {
-  "version": "0.88.12",
+  "version": "0.88.13",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Pin the published Tahoe release with the shared menu synchronization, Dock repair and Control Center blur setting.",
+  "scope": "Pin the published Tahoe v0.88.13 LTS installer and compositor fixes.",
   "checks": [
     {
-      "command": "Verify the published Tahoe release, immutable tag target, downloaded archive SHA-256 and embedded VERSION using the Golden Gate release verifier.",
+      "command": "Verify the published Tahoe release, immutable commit, downloaded archive checksum and embedded version.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Golden Gate was verified at the wrapper and archive level. Desktop testing used the shared Tahoe implementation.",
-  "source_sha256": "a011d3677cf9172fd0961bcf7aba04c1d135bb800a0641aa285df8661b503582"
+  "coverage_limits": "Verified the Golden Gate wrapper and archive. The shared desktop upgrade and Control Center blur comparison used KDE neon Wayland with Tahoe.",
+  "source_sha256": "1575c73dc56cd12633938524d8fddc237ff26d95eb99d256e435062ef0726192"
 }
