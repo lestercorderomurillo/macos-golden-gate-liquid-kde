@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.88.14 LTS**. Express and guided installation start with Dock and panel reset selected, including same-edition reinstalls. The guided installer honors clearing the checkbox.
+**v0.88.15 LTS**. After replacing the top panel, the installer reloads the saved layout so the retired KDE notification widget stops displaying duplicate banners. [Installer qualification](release-evidence.json).
 
 **v0.88.13 LTS**. Golden Gate pins the shared Dock upgrade and Control Center blur fixes with complete installer error translations. [Qualification and limits](release-evidence.json).
 
