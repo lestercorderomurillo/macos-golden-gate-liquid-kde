@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent
@@ -329,12 +330,14 @@ def cached_newer_release(cache: Path, recipe: bytes, pin: dict, defaults: dict) 
     return best
 
 
-def prepare(*, lease: bool = False) -> Path:
+def prepare(*, lease: bool = False, progress=lambda message: None) -> Path:
     # Resolve local development sources before making any network request.
     pin = json.loads((ROOT / "upstream.json").read_text())
     defaults = json.loads((ROOT / "defaults.json").read_text())
     source = local_source()
     discover = source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
+    if discover:
+        progress("Checking published Tahoe releases…")
     latest = latest_tahoe() if discover else None
     recipe = (ROOT / "bootstrap.py").read_bytes()
     if not source and update_channel() == "rolling":
@@ -343,7 +346,13 @@ def prepare(*, lease: bool = False) -> Path:
     cache = ROOT / "build"
     cache.mkdir(exist_ok=True)
     with (cache / ".prepare.lock").open("a") as lock, ExitStack() as repair:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            progress("Waiting for another installer to finish preparing its files…")
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        if source:
+            progress(f"Checking {len(files):,} local Tahoe source files…")
         if latest and _version(latest["version"]) > _version(pin.get("version", "")):
             pin = latest
         elif discover and latest is None:
@@ -359,7 +368,10 @@ def prepare(*, lease: bool = False) -> Path:
             raise ValueError("Prepared source must not be a symbolic link")
         if (target / ".golden-gate-ready").is_symlink():
             raise ValueError("Prepared source marker must not be a symbolic link")
-        if (target / ".golden-gate-ready").is_file() and prepared_startup_valid(target):
+        ready = (target / ".golden-gate-ready").is_file()
+        if ready:
+            progress("Verifying cached installer files…")
+        if ready and prepared_startup_valid(target):
             if lease:
                 lease_prepared(target)
             prune_prepared(cache, target)
@@ -380,6 +392,7 @@ def prepare(*, lease: bool = False) -> Path:
         with tempfile.TemporaryDirectory(prefix=".prepare-", dir=cache) as temporary:
             staging = Path(temporary)
             if source:
+                progress("Copying the local source into the installer cache…")
                 checkout = staging / "source"
                 for name in files:
                     destination = checkout / name
@@ -388,6 +401,7 @@ def prepare(*, lease: bool = False) -> Path:
             else:
                 archive = staging / "tahoe.tar.gz"
                 download(pin, archive)
+                progress("Extracting the shared installer…")
                 checkout = extract_archive(archive, staging / "unpacked")
                 if "version" in pin and (checkout / "VERSION").read_text().strip() != pin["version"]:
                     raise ValueError("Tahoe release archive does not match its version")
@@ -558,6 +572,12 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
     maintenance_requested = entry in UPDATE_ENTRY_POINTS and args == ["--free-space"]
     original_no_update = os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK")
     original_uid, original_gid = os.geteuid(), os.getegid()
+    started = time.monotonic()
+
+    def progress(message):
+        if entry in UPDATE_ENTRY_POINTS and not args:
+            print(f"Golden Gate [{time.monotonic() - started:.1f}s] {message}", file=sys.stderr, flush=True)
+
     try:
         if entry in UPDATE_ENTRY_POINTS and args == ["--check-update"]:
             current = (ROOT / "VERSION").read_text().strip()
@@ -584,14 +604,20 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             # Maintenance uses the local source or verified offline pin, never
             # queries or installs a newer release as a side effect.
             os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
+        updates = _updates_enabled(entry, args)
+        if updates and os.environ.get("GOLDEN_GATE_UPDATED") != "1":
+            progress("Checking Golden Gate releases…")
         update_wrapper(entry, args)
-        source_updated = update_local_source(entry, args)
+        if updates:
+            progress("Looking for a local Tahoe checkout and checking its release…")
+        update_local_source(entry, args)
         # sudo entry points retain their root hop for Tahoe's own privilege
         # handling; downloads and extraction belong to the invoking user.
         if original_uid == 0 and os.environ.get("SUDO_UID"):
             os.setegid(int(os.environ["SUDO_GID"]))
             os.seteuid(int(os.environ["SUDO_UID"]))
-        source = prepare(lease=args != ["--prepare"])
+        progress("Preparing installer files…")
+        source = prepare(lease=args != ["--prepare"], progress=progress)
         maintenance = source / "src/scripts/repository_maintenance.py"
         roots = [ROOT]
         sibling = local_source()
@@ -599,6 +625,7 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             roots.append(sibling)
         maintenance_args = [arg for root in roots for arg in ("--repository", str(root))]
         if _updates_enabled(entry, args) and maintenance.is_file():
+            progress("Running Git repository maintenance…")
             try:
                 result = subprocess.run([sys.executable, str(maintenance), "--auto", *maintenance_args],
                                         check=False, timeout=660)
@@ -637,6 +664,7 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
         launcher = str(source / entry)
         os.execv(launcher, [launcher, *args])
         return 0
+    progress("Opening the installer window…")
     os.execv(sys.executable, [sys.executable, str(source / entry), *args])
     return 0
 
