@@ -1,6 +1,8 @@
 # Installer testing
 
-**v0.88.10 LTS**. Verified the Golden Gate pin against the published Tahoe archive containing the Dock and Apple menu fixes. The shared desktop behavior was checked on Tahoe with KDE neon Wayland. [Qualification and limits](release-evidence.json).
+**v0.88.12 LTS**. Golden Gate includes the shared keep-layout Dock repair and the default-on Control Center backdrop blur switch in the installer and Theme Settings. [Qualification and limits](release-evidence.json).
+
+**v0.88.10 LTS**. Verified the Golden Gate pin against the published Tahoe archive containing the Dock and Apple menu fixes. The shared desktop behavior was checked on Tahoe with KDE neon Wayland.
 
 **v0.88.8**. Verified fresh Golden Gate defaults on Fedora 45, the upgrade from v0.88.2 on KDE neon, installed light and dark panel ink, and global-theme names. [Installer qualification](release-evidence.json).
 
