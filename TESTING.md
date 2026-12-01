@@ -1,5 +1,7 @@
 # Installer testing
 
+**v0.88.14 LTS**. Express and guided installation start with Dock and panel reset selected, including same-edition reinstalls. The guided installer honors clearing the checkbox.
+
 **v0.88.13 LTS**. Golden Gate pins the shared Dock upgrade and Control Center blur fixes with complete installer error translations. [Qualification and limits](release-evidence.json).
 
 **v0.88.12 LTS**. Golden Gate includes the shared keep-layout Dock repair and the default-on Control Center backdrop blur switch in the installer and Theme Settings.

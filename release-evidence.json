@@ -1,13 +1,17 @@
 {
-  "version": "0.88.13",
+  "version": "0.88.14",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Pin the published Tahoe v0.88.13 LTS installer and compositor fixes.",
+  "scope": "Enable layout reset by default in Express and guided installation.",
   "checks": [
     {
-      "command": "Verify the published Tahoe release, immutable commit, downloaded archive checksum and embedded version.",
+      "command": "Run the offscreen wizard for both incoming and outgoing editions and verify explicit keep-layout handling (9 focused tests).",
+      "result": "passed"
+    },
+    {
+      "command": "Verify the published Tahoe commit archive checksum and embedded version.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Verified the Golden Gate wrapper and archive. The shared desktop upgrade and Control Center blur comparison used KDE neon Wayland with Tahoe.",
-  "source_sha256": "1575c73dc56cd12633938524d8fddc237ff26d95eb99d256e435062ef0726192"
+  "coverage_limits": "Verified the shared wizard and feature selection in isolation. A full desktop installation was outside this check.",
+  "source_sha256": "d8bff5f2a2f7479bd3f432be18243fd2fbc7f7b1eb71723cb9413a80282f9378"
 }
