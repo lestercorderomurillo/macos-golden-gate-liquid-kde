@@ -1,21 +1,21 @@
 {
-  "version": "0.88.18",
+  "version": "0.88.19",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Golden Gate reports elapsed time and the current startup operation before opening the installer window.",
+  "scope": "The installer and Liquid KDE Settings appear separately in the Dock with distinct icons.",
   "checks": [
     {
-      "command": "python -m pytest -q tests in the Golden Gate wrapper (127 passed).",
+      "command": "Validate the bundled installer entry with desktop-file-validate.",
       "result": "passed"
     },
     {
-      "command": "Exercised the wrapper launch with local release repositories and captured progress on stderr through the final handoff.",
+      "command": "Open the installer and Settings simultaneously on KDE neon Plasma 6.8.1 Wayland with the project icon theme and inspect both Dock icons. The user approved the captured result.",
       "result": "passed"
     },
     {
-      "command": "Verified the immutable Tahoe archive digest and embedded version.",
+      "command": "Verify the immutable published Tahoe archive, embedded version and approved installer files.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Terminal startup reporting in the Golden Gate wrapper. No changes to the shared desktop or installation lifecycle.",
-  "source_sha256": "aa7bf00f233b4a6238df0818e0b625c59015098282495e10f53862bfda79348b"
+  "coverage_limits": "Shared installer UI checked on Wayland with the project icon theme.",
+  "source_sha256": "56fdd336d853d7f57f5eab02b53ba041912ddb1bde7b34cec2806b6c26e28204"
 }
