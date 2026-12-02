@@ -4353,11 +4353,11 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-0dc23c38a896.gif",
-    "sha256": "0dc23c38a896b267d9e62395412dbdf5d663287d54c8c77a5e486c0ad2432eee",
+    "path": "previews/golden-gate-dock-settings-a098b52136ef.gif",
+    "sha256": "a098b52136ef5af3d7cd77496affb730e91dae6000bb65f749aa8cef4b2f6a77",
     "edition": "golden-gate",
-    "source_commit": "49cd0af0e261b8af31a69c199de9b93d70e5b00b",
-    "capture_environment": "KDE neon, Plasma 6.8.1 / Qt 6.11.1, Wayland, disposable overlay",
+    "source_commit": "0eadd0dfa043ded73ff14e641c3869d2af55ae3a",
+    "capture_environment": "KDE neon, Plasma 6.8.1 / Qt 6.11.1, Wayland, virtio-gpu GL scanout via QEMU VNC, 1920x1080",
     "wallpaper": [
       {
         "screen": 0,
@@ -4365,47 +4365,73 @@
       }
     ],
     "crop": [
-      868,
-      370,
-      2972,
-      2160
+      434,
+      185,
+      1486,
+      1080
     ],
     "size": [
       1052,
       895
     ],
-    "source_frames": 39,
+    "source_frames": 339,
     "settings_events": [
       [
         "color",
         "red",
-        1.571,
-        4.48
+        3.6677373340000017
       ],
       [
         "icons",
         "clear",
-        6.246,
-        6.613
+        5.415324054999999
       ],
       [
         "icons",
         "glass",
-        8.375,
-        8.744
+        7.233232928999996
       ],
       [
         "color",
         "green",
-        10.509,
-        18.316
+        11.389385126999997
       ],
       [
         "color",
         "blue",
-        20.08,
-        22.224
+        15.541826552000003
       ]
-    ]
+    ],
+    "blue_to_red_intermediate_frames": [
+      [
+        75,
+        0.172
+      ],
+      [
+        76,
+        0.381
+      ],
+      [
+        77,
+        0.381
+      ],
+      [
+        78,
+        0.583
+      ],
+      [
+        79,
+        0.822
+      ],
+      [
+        80,
+        0.822
+      ],
+      [
+        81,
+        0.916
+      ]
+    ],
+    "animation_duration_factor": 1
   }
 }
