@@ -1,21 +1,25 @@
 {
-  "version": "0.89.2",
+  "version": "0.89.3",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Panel-launched installer survives a Plasma service restart (issue #179, contributor PR #180).",
+  "scope": "Control Center tile zoom and rim sweep in both editions, including upgrades over the older whole-popup animation.",
   "checks": [
     {
-      "command": "77 installer UI and progress tests passed, including the Settings entry point and direct-launch fallbacks.",
+      "command": "Recorded two Control Center openings and dismissals in each edition in KDE neon Wayland. Maintainer approved both candidate recordings.",
       "result": "passed"
     },
     {
-      "command": "KDE neon Wayland VM reinstall launched with the Settings shortcut inside plasma-plasmashell.service. Verified the GUI moved into a user scope, Plasma restarted, the GUI reported success, installed-version advanced, and the timer and watcher were active.",
+      "command": "Upgraded a previous installed transition with the widget-only reinstall, compared installed applet and effect sources, and ran the unsupported-session enablement regression.",
       "result": "passed"
     },
     {
-      "command": "Verified the pinned Tahoe release archive SHA-256, component hashes and version.",
+      "command": "Verified pinned Tahoe source archive checksum, version and component hashes.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Focused reinstall exercised on a prepared KDE neon Wayland guest. The reported CachyOS system was not used.",
-  "source_sha256": "0845a1d9d1d877015e74dcd2f7aaf03f49e197a76049f16131d2cf2835eb1253"
+  "coverage_limits": "Focused captures used KDE neon with KWin 6.8.1 on Wayland.",
+  "approved_previews": {
+    "tahoe.mp4": "157d577b2fbbaa82c766bed5a44e83771f8e37a8bd65e5871d536e98b3e45a0e",
+    "golden-gate.mp4": "df49476bad1a6af54762e2944ed143c3dead799e9c4da868df0cb7cdbde8c964"
+  },
+  "source_sha256": "c6a2424f1beecf88bc13d5590d3153a265c3004cf022b06c854c840cfdbd0916"
 }
