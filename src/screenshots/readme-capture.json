@@ -3944,5 +3944,412 @@
   "previous_approval": {
     "instruction": "si",
     "date": "2026-11-17"
+  },
+  "dock_animation": {
+    "frames": [
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Dark",
+        "style": "blue",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "5383c52f4650d4aa47f49e76f9395af5050b90186d6a6d26df4ee989acac25f7",
+        "path": "previews/dock-golden-gate-dark-blue-5383c52f4650.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Clear-Dark",
+        "style": "clear",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "b2e6a93e70125f67e44883d1ae3e62a5bf0255647ec3ad60179b7217153d94f4",
+        "path": "previews/dock-golden-gate-dark-clear-b2e6a93e7012.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Gray-Dark",
+        "style": "gray",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "85b3e3e892677702473dbc28d7627b4e8ec86f74113aed84eec00312fdfb061a",
+        "path": "previews/dock-golden-gate-dark-gray-85b3e3e89267.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Green-Dark",
+        "style": "green",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "138368858f1a2f8114fcd90177a105246d96109ba88e3bb2da84c1596e144de3",
+        "path": "previews/dock-golden-gate-dark-green-138368858f1a.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Orange-Dark",
+        "style": "orange",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "55116fe2f23fd3729ef533b90dcf453fb6d8d6bee47a12bbf0ee23098186af70",
+        "path": "previews/dock-golden-gate-dark-orange-55116fe2f23f.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Pink-Dark",
+        "style": "pink",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "0a3459210f2298ce7b75b8e1617be22543a93e9425100a2446272615e5413d96",
+        "path": "previews/dock-golden-gate-dark-pink-0a3459210f22.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Purple-Dark",
+        "style": "purple",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "6c174274623b79bf4b91203ca64b7802ebac4789d92158a5318bbc0af08af320",
+        "path": "previews/dock-golden-gate-dark-purple-6c174274623b.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Red-Dark",
+        "style": "red",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "cc8b1ad3ad155454059d44e9347f9d466266b3ae10b6531a90ae2bb830fee439",
+        "path": "previews/dock-golden-gate-dark-red-cc8b1ad3ad15.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Regular-Dark",
+        "style": "regular",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "8795e05b90c33519fb73b7f798903f78c9d0b3b6b0e71d131780d751a9eb1df6",
+        "path": "previews/dock-golden-gate-dark-regular-8795e05b90c3.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Yellow-Dark",
+        "style": "yellow",
+        "mode": "dark",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "c29f0c93f39315ed41a87b742937622f788397349844d986c6897e2e30005145",
+        "path": "previews/dock-golden-gate-dark-yellow-c29f0c93f393.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Light",
+        "style": "blue",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "85c7f5fa83cfa5b116f3a1bfef6c3ae82fc03439e5517b518522d2bacd904365",
+        "path": "previews/dock-golden-gate-light-blue-85c7f5fa83cf.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Clear-Light",
+        "style": "clear",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "8813c11466ebc25af51121f4c3b47d9ff8853509c62961fbf158f013310510ad",
+        "path": "previews/dock-golden-gate-light-clear-8813c11466eb.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Gray-Light",
+        "style": "gray",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "b41c3b89393cca6871da4c347978c821d045b80ee4a18c4f98f49fff35452be0",
+        "path": "previews/dock-golden-gate-light-gray-b41c3b89393c.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Green-Light",
+        "style": "green",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "173cd14dede35e779c0f711e1bf164b3e66730d21278c0b16dc827bda75cea2d",
+        "path": "previews/dock-golden-gate-light-green-173cd14dede3.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Orange-Light",
+        "style": "orange",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "0d6db4b7f80b836cff095358ba7ccde8f4874751628373180f25eabee44f54eb",
+        "path": "previews/dock-golden-gate-light-orange-0d6db4b7f80b.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Pink-Light",
+        "style": "pink",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "fb3831a0e9e048262cbccbc08b09ec873de418e3daee01071240d2858d8b4145",
+        "path": "previews/dock-golden-gate-light-pink-fb3831a0e9e0.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Purple-Light",
+        "style": "purple",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "66610e3154736cc64fc80f21bc97ecc1e6b665fbeabab5dfbef6f83f22f55e19",
+        "path": "previews/dock-golden-gate-light-purple-66610e315473.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Red-Light",
+        "style": "red",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "9c66884afaf8c6b137b83d6ba4fff64065588b1cde0ae61830fdd81ebbd2845f",
+        "path": "previews/dock-golden-gate-light-red-9c66884afaf8.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Regular-Light",
+        "style": "regular",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "4e3d69dcb6ec69d1c75395637def4d1b79ec305f0366859538d1fd2c1c3a647e",
+        "path": "previews/dock-golden-gate-light-regular-4e3d69dcb6ec.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      },
+      {
+        "macOSDockIcons": false,
+        "icon_theme": "MacTahoeLiquidKde-Icons-Glass-Yellow-Light",
+        "style": "yellow",
+        "mode": "light",
+        "wallpaper_uri": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+        "size": [
+          1956,
+          180
+        ],
+        "edition": "golden-gate",
+        "sha256": "58bb37ab482f1fd69b556b019b6091164830f335e12075de7a60a95934620d48",
+        "path": "previews/dock-golden-gate-light-yellow-58bb37ab482f.webp",
+        "dock_geometry": {
+          "x": 477,
+          "y": 996,
+          "width": 966,
+          "height": 84
+        }
+      }
+    ],
+    "capture_environment": "KDE neon 24.04, Plasma 6.8.1, Qt 6.11.1, Wayland, 3840x2160 at 2x",
+    "icon_recipe_sha256": "b8ac9c8d5434c5957a2e0a06b9047569522d867a4ef50bb17e255562ac09238c",
+    "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   }
 }

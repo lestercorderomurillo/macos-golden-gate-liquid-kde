@@ -20,9 +20,9 @@ FRAME_MS = 50
 SEQUENCE = (("regular", "light"), ("regular", "dark"), *((style, "light") for style in STYLES))
 
 
-def dock_frames(captures):
+def dock_frames(captures, sequence=SEQUENCE):
     images = []
-    for key in SEQUENCE:
+    for key in sequence:
         path, digest = captures[key]
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
@@ -35,7 +35,7 @@ def dock_frames(captures):
 
     frames = []
     durations = []
-    for index, (style, mode) in enumerate(SEQUENCE):
+    for index, (style, mode) in enumerate(sequence):
         current = images[index]
         following = images[(index + 1) % len(images)]
         # Hold the two original icon sets, then move steadily through the tints.
@@ -89,7 +89,19 @@ def main():
                 raise ValueError(f"Ambiguous Dock capture for {key}")
             captures[key] = screenshots / name, record["sha256"]
 
-    frames, durations = dock_frames(captures)
+    sequence = SEQUENCE
+    if "dock_animation" in manifest:
+        swatches = (*STYLES, "gray")
+        sequence = (("regular", "light"), ("regular", "dark"), ("clear", "dark"), ("clear", "light"),
+                    *((color, "light") for color in swatches), *((color, "dark") for color in reversed(swatches)))
+        captures = {}
+        for record in manifest["dock_animation"]["frames"]:
+            key = record["style"], record["mode"]
+            if (key in captures or key not in sequence or record["edition"] != edition
+                    or record["macOSDockIcons"] is not False):
+                raise ValueError(f"Unexpected Dock capture: {key}")
+            captures[key] = screenshots / record["path"], record["sha256"]
+    frames, durations = dock_frames(captures, sequence)
     buffer = io.BytesIO()
     frames[0].save(buffer, format="GIF", save_all=True, append_images=frames[1:],
                    duration=durations, loop=0, optimize=False, disposal=1)
