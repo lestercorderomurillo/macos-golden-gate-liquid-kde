@@ -4353,10 +4353,10 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-05444a8724d0.gif",
-    "sha256": "05444a8724d0bed3b40b3215078eb9d4ba26af42d302f09b0fe4478db865fa54",
+    "path": "previews/golden-gate-dock-settings-966cee420d05.gif",
+    "sha256": "966cee420d05988958b723c3c2cb47ecde46f45cd6b5a85b6a03ce3a54da8519",
     "edition": "golden-gate",
-    "source_commit": "8e50f710c372421a9f05c19c2e7b3bfd7ea27f8b",
+    "source_commit": "94f8dd77c07130184cfd665d593116185d6e5c04",
     "capture_environment": "Full suite installed in KDE neon 24.04, Plasma 6.8.1 / Qt 6.11.1 Wayland, virtio-gpu GL, 3840x2160 at 2x; lossless RGB scanout",
     "wallpaper": [
       {
@@ -4374,37 +4374,37 @@
       1660,
       1412
     ],
-    "source_frames": 93,
+    "source_frames": 86,
     "settings_events": [
       [
         "color",
         "red",
-        0.9006255839994992,
-        5.873514267997962
+        1.7065620180001133,
+        4.643987682997249
       ],
       [
         "icons",
         "clear",
-        6.723645424997812,
-        7.403282035997108
+        8.796797235998383,
+        9.84764310400351
       ],
       [
         "icons",
         "glass",
-        8.253489381997497,
-        8.87302906399782
+        13.877559225002187,
+        14.934505306002393
       ],
       [
         "color",
         "green",
-        9.723125991997222,
-        14.728108380997583
+        18.946096672996646,
+        21.803315252000175
       ],
       [
         "color",
         "blue",
-        15.57820731099855,
-        20.628008916999534
+        25.909859945997596,
+        28.836483225997654
       ]
     ],
     "animation_duration_factor": 1,
@@ -4479,6 +4479,33 @@
       "effect": "liquidglass",
       "mean_sidebar_rgb_difference": 29.2,
       "mean_content_rgb_difference": 0.0
-    }
+    },
+    "settled_states": [
+      {
+        "choice": "red",
+        "last_change": 5.4251670590019785,
+        "hold": 3.316950802000065
+      },
+      {
+        "choice": "clear",
+        "last_change": 10.535773702998995,
+        "hold": 3.2740603819984244
+      },
+      {
+        "choice": "glass",
+        "last_change": 15.603629958000965,
+        "hold": 3.298086026996316
+      },
+      {
+        "choice": "green",
+        "last_change": 22.57244203799928,
+        "hold": 3.2768496869975934
+      },
+      {
+        "choice": "blue",
+        "last_change": 29.789196796999022,
+        "hold": 3.2896613420016365
+      }
+    ]
   }
 }
