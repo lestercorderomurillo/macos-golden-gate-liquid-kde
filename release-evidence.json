@@ -1,24 +1,26 @@
 {
-  "version": "0.88.21",
+  "version": "0.89.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Recommended releases and opt-in experimental updates.",
+  "scope": "Recommended release of the approved glass, notification and Control Center motion and card-only adaptive contrast.",
   "checks": [
     {
-      "command": "Published-release selection tests, including default and experimental feeds, drafts and release candidates.",
+      "command": "Installed KDE neon Wayland recordings of Wi-Fi, Bluetooth, Battery, notification banners, Notification Center and Control Center. Both edition previews approved for release.",
       "result": "passed"
     },
     {
-      "command": "Release workflow flag checks for recommended, intermediate, and release-candidate tags.",
+      "command": "Notification Center photo comparison with adaptive contrast off and on. Sampled heading and backlight pixels matched in both scenes. The forest card stayed unchanged and the near-white card darkened.",
       "result": "passed"
     },
     {
-      "command": "Verified the immutable Tahoe release archive version and computed its SHA-256 for the Golden Gate pin.",
+      "command": "Verify published Tahoe commit archive, SHA-256, version and component hashes.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Focused updater, release workflow and Settings validation. Full remote CI runs separately.",
+  "coverage_limits": "Edition videos captured on KDE neon KWin 6.8.1 Wayland. The additional X11 render used KWin 6.6.5. KWin 6.7.5 coverage is a native SDK build.",
   "approved_previews": {
-    "experimental-updates-preview.png": "0b4972e7f4c802d1642b4cc7fdfa091279e87739d83bfe027244d73ad940947d"
+    "card-backlight.png": "3dd72e0524daa1d6771b787278e84ed05612ddf5a77591407a36b8d6107cd62d",
+    "tahoe.mp4": "b33e86b377152dda6e3441140218215fd70c6a19ba0c2a7f2399112de0e9f204",
+    "golden-gate.mp4": "c52657dba29adb28e76cbe862be3d1d1b9722e2430da2caa7717719851b1cf29"
   },
-  "source_sha256": "0613fa7f38e272b6f5bd8514583aa0794e8e98d084be3a7426b0ce5bde4294e5"
+  "source_sha256": "1b9245b6bbfd0407947125bd04b2a49d43e08eb2c2a7c1f56b214994f3fe2d37"
 }
