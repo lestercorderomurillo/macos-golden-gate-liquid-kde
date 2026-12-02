@@ -4353,11 +4353,11 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-a098b52136ef.gif",
-    "sha256": "a098b52136ef5af3d7cd77496affb730e91dae6000bb65f749aa8cef4b2f6a77",
+    "path": "previews/golden-gate-dock-settings-05444a8724d0.gif",
+    "sha256": "05444a8724d0bed3b40b3215078eb9d4ba26af42d302f09b0fe4478db865fa54",
     "edition": "golden-gate",
-    "source_commit": "0eadd0dfa043ded73ff14e641c3869d2af55ae3a",
-    "capture_environment": "KDE neon, Plasma 6.8.1 / Qt 6.11.1, Wayland, virtio-gpu GL scanout via QEMU VNC, 1920x1080",
+    "source_commit": "8e50f710c372421a9f05c19c2e7b3bfd7ea27f8b",
+    "capture_environment": "Full suite installed in KDE neon 24.04, Plasma 6.8.1 / Qt 6.11.1 Wayland, virtio-gpu GL, 3840x2160 at 2x; lossless RGB scanout",
     "wallpaper": [
       {
         "screen": 0,
@@ -4365,73 +4365,120 @@
       }
     ],
     "crop": [
-      434,
-      185,
-      1486,
-      1080
+      868,
+      370,
+      2972,
+      2160
     ],
     "size": [
-      1052,
-      895
+      1660,
+      1412
     ],
-    "source_frames": 339,
+    "source_frames": 93,
     "settings_events": [
       [
         "color",
         "red",
-        3.6677373340000017
+        0.9006255839994992,
+        5.873514267997962
       ],
       [
         "icons",
         "clear",
-        5.415324054999999
+        6.723645424997812,
+        7.403282035997108
       ],
       [
         "icons",
         "glass",
-        7.233232928999996
+        8.253489381997497,
+        8.87302906399782
       ],
       [
         "color",
         "green",
-        11.389385126999997
+        9.723125991997222,
+        14.728108380997583
       ],
       [
         "color",
         "blue",
-        15.541826552000003
+        15.57820731099855,
+        20.628008916999534
       ]
     ],
-    "blue_to_red_intermediate_frames": [
-      [
-        75,
-        0.172
-      ],
-      [
-        76,
-        0.381
-      ],
-      [
-        77,
-        0.381
-      ],
-      [
-        78,
-        0.583
-      ],
-      [
-        79,
-        0.822
-      ],
-      [
-        80,
-        0.822
-      ],
-      [
-        81,
-        0.916
+    "animation_duration_factor": 1,
+    "screenshot": {
+      "path": "previews/golden-gate-dock-settings-675c3dd39dcc.png",
+      "sha256": "675c3dd39dcc550d8fcf7c81a39589311f2428294e36b5c2a4a9331f0f4f80f9",
+      "size": [
+        2104,
+        1790
       ]
-    ],
-    "animation_duration_factor": 1
+    },
+    "settings_window_class": "org.kde.mac-tahoe-liquid-kde.settings",
+    "checked_accent_pixels": {
+      "controls": [
+        "selected sidebar row",
+        "enabled switch",
+        "checked appearance card",
+        "selected radio"
+      ],
+      "colors": {
+        "purple": [
+          "af52de",
+          "af52de",
+          "af52de",
+          "af52de"
+        ],
+        "pink": [
+          "ff2d55",
+          "ff2d55",
+          "ff2d55",
+          "ff2d55"
+        ],
+        "orange": [
+          "ff9500",
+          "ff9500",
+          "ff9500",
+          "ff9500"
+        ],
+        "yellow": [
+          "ffcc00",
+          "ffcc00",
+          "ffcc00",
+          "ffcc00"
+        ],
+        "gray": [
+          "8e8e93",
+          "8e8e93",
+          "8e8e93",
+          "8e8e93"
+        ],
+        "red": [
+          "ff3b30",
+          "ff3b30",
+          "ff3b30",
+          "ff3b30"
+        ],
+        "green": [
+          "28cd41",
+          "28cd41",
+          "28cd41",
+          "28cd41"
+        ],
+        "blue": [
+          "007aff",
+          "007aff",
+          "007aff",
+          "007aff"
+        ]
+      }
+    },
+    "blur_check": {
+      "effect": "liquidglass",
+      "mean_sidebar_rgb_difference": 29.2,
+      "mean_content_rgb_difference": 0.0
+    }
   }
 }
