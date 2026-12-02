@@ -4353,10 +4353,10 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-966cee420d05.gif",
-    "sha256": "966cee420d05988958b723c3c2cb47ecde46f45cd6b5a85b6a03ce3a54da8519",
+    "path": "previews/golden-gate-dock-settings-e6a204358525.gif",
+    "sha256": "e6a2043585256d01e52be71f238f09fd5ef038fc6b34cc3c09c69eb6991d7f5f",
     "edition": "golden-gate",
-    "source_commit": "94f8dd77c07130184cfd665d593116185d6e5c04",
+    "source_commit": "aea57ce6f4f04d6d253ebb2f5b0fe38bdddcdcd5",
     "capture_environment": "Full suite installed in KDE neon 24.04, Plasma 6.8.1 / Qt 6.11.1 Wayland, virtio-gpu GL, 3840x2160 at 2x; lossless RGB scanout",
     "wallpaper": [
       {
@@ -4374,37 +4374,37 @@
       1660,
       1412
     ],
-    "source_frames": 86,
+    "source_frames": 178,
     "settings_events": [
       [
         "color",
         "red",
-        1.7065620180001133,
-        4.643987682997249
+        1.5243630629993277,
+        5.11119618799421
       ],
       [
         "icons",
         "clear",
-        8.796797235998383,
-        9.84764310400351
+        9.084238012997957,
+        10.975611945999844
       ],
       [
         "icons",
         "glass",
-        13.877559225002187,
-        14.934505306002393
+        14.55071786299959,
+        16.49087848999625
       ],
       [
         "color",
         "green",
-        18.946096672996646,
-        21.803315252000175
+        20.08224252799846,
+        24.464535555998737
       ],
       [
         "color",
         "blue",
-        25.909859945997596,
-        28.836483225997654
+        28.08258039499924,
+        32.45384494699829
       ]
     ],
     "animation_duration_factor": 1,
@@ -4483,29 +4483,56 @@
     "settled_states": [
       {
         "choice": "red",
-        "last_change": 5.4251670590019785,
-        "hold": 3.316950802000065
+        "last_change": 5.759086924997973,
+        "hold": 3.2826771569962148
       },
       {
         "choice": "clear",
-        "last_change": 10.535773702998995,
-        "hold": 3.2740603819984244
+        "last_change": 11.244222019995505,
+        "hold": 3.277631040000415
       },
       {
         "choice": "glass",
-        "last_change": 15.603629958000965,
-        "hold": 3.298086026996316
+        "last_change": 16.75091084899759,
+        "hold": 3.262029044002702
       },
       {
         "choice": "green",
-        "last_change": 22.57244203799928,
-        "hold": 3.2768496869975934
+        "last_change": 24.75040844999603,
+        "hold": 3.2873577880018274
       },
       {
         "choice": "blue",
-        "last_change": 29.789196796999022,
-        "hold": 3.2896613420016365
+        "last_change": 32.67202471999917,
+        "hold": 3.2586936369989417
       }
-    ]
+    ],
+    "pending_selection_timing": {
+      "red": {
+        "first_visible_dock_change": 4.511,
+        "selected_frame": 5.69,
+        "dock_fraction_at_selection": 1.0
+      },
+      "clear": {
+        "first_visible_dock_change": 10.426,
+        "selected_frame": 11.244,
+        "dock_fraction_at_selection": 1.0
+      },
+      "glass": {
+        "first_visible_dock_change": 15.417,
+        "selected_frame": 16.751,
+        "dock_fraction_at_selection": 1.0
+      },
+      "green": {
+        "first_visible_dock_change": 23.37,
+        "selected_frame": 24.75,
+        "dock_fraction_at_selection": 1.0
+      },
+      "blue": {
+        "first_visible_dock_change": 31.242,
+        "selected_frame": 32.454,
+        "dock_fraction_at_selection": 1.0
+      }
+    }
   }
 }
