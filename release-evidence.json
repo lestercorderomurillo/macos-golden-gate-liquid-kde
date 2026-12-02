@@ -1,25 +1,26 @@
 {
-  "version": "0.89.3",
+  "version": "0.90.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Control Center tile zoom and rim sweep in both editions, including upgrades over the older whole-popup animation.",
+  "scope": "Panel popup switching and light/dark glass contrast in global menus and submenus.",
   "checks": [
     {
-      "command": "Recorded two Control Center openings and dismissals in each edition in KDE neon Wayland. Maintainer approved both candidate recordings.",
+      "command": "Opened Dolphin File > Create New in Golden Gate light and dark in a disposable KDE neon Wayland session, reviewed the final captures and obtained maintainer release approval.",
       "result": "passed"
     },
     {
-      "command": "Upgraded a previous installed transition with the widget-only reinstall, compared installed applet and effect sources, and ran the unsupported-session enablement regression.",
+      "command": "Switched directly between Control Center, Battery, Wi-Fi, Bluetooth and Notification Center and checked the sole visible popup with KWin.",
       "result": "passed"
     },
     {
-      "command": "Verified pinned Tahoe source archive checksum, version and component hashes.",
+      "command": "Verified immutable Tahoe commit and archive checksum against the release tag.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Focused captures used KDE neon with KWin 6.8.1 on Wayland.",
+  "coverage_limits": "Local desktop captures used KDE neon Wayland. Remote CI runs separately.",
   "approved_previews": {
-    "tahoe.mp4": "157d577b2fbbaa82c766bed5a44e83771f8e37a8bd65e5871d536e98b3e45a0e",
-    "golden-gate.mp4": "df49476bad1a6af54762e2944ed143c3dead799e9c4da868df0cb7cdbde8c964"
+    "claro.png": "67c74e0a5e8c6a5b2b99f27c13c73d1bc6c72bb5c90043aa15c73e1c241fd18c",
+    "oscuro.png": "b9f0c8e3d11bc782bafcece9e56df281e186c5762026936227173da2d3fd26b3",
+    "switching.mp4": "d84f88110ea7d8f55ec7d19c9130e40f4f3bc39423da3311a004e4d98c037569"
   },
-  "source_sha256": "c6a2424f1beecf88bc13d5590d3153a265c3004cf022b06c854c840cfdbd0916"
+  "source_sha256": "fc95d87fbe781f52d6639dc9f772b6428e09f6e2ad75f61ebee85092762b7648"
 }
