@@ -35,4 +35,7 @@ jobs:
             title="$tag (Recommended)"
             release_flags=(--latest)
           fi
-          gh release create "$tag" --verify-tag --title "$title" --notes-file /tmp/release-notes.txt "${release_flags[@]}"
+          printf '\n[Download the shared prebuilt icon ZIP](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/download/%s/MacTahoeLiquidKde-Icons.zip)\n' "$tag" >> /tmp/release-notes.txt
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --verify-tag --title "$title" --notes-file /tmp/release-notes.txt "${release_flags[@]}"
+          fi
