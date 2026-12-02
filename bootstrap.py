@@ -168,13 +168,13 @@ def update_channel() -> str:
     try:
         value = (config / "mac-tahoe-liquid-kde/update-channel").read_text().strip()
     except OSError:
-        return "lts"
-    return "rolling" if value == "rolling" else "lts"
+        return "recommended"
+    return "experimental" if value in {"rolling", "experimental"} else "recommended"
 
 
 def latest_release(repository: str) -> str | None:
-    """Highest stable release marked LTS, empty if none, or None on lookup failure."""
-    rolling = update_channel() == "rolling"
+    """Highest eligible published version, empty if none, or None on lookup failure."""
+    experimental = update_channel() == "experimental"
     best = ""
     page = 1
     while True:
@@ -190,8 +190,9 @@ def latest_release(repository: str) -> str | None:
                 return None
             tag = release.get("tag_name")
             if (isinstance(tag, str) and re.fullmatch(r"v\d+\.\d+\.\d+", tag)
-                    and release.get("draft") is False and release.get("prerelease") is False
-                    and (rolling or release.get("name") == f"{tag} (LTS)") and _version(tag) > _version(best)):
+                    and release.get("draft") is False and isinstance(release.get("prerelease"), bool)
+                    and (experimental or (release["prerelease"] is False
+                        and release.get("name") in {f"{tag} (Recommended)", f"{tag} (LTS)"})) and _version(tag) > _version(best)):
                 best = tag
         if len(releases) < 100:
             return best
@@ -340,8 +341,8 @@ def prepare(*, lease: bool = False, progress=lambda message: None) -> Path:
         progress("Checking published Tahoe releases…")
     latest = latest_tahoe() if discover else None
     recipe = (ROOT / "bootstrap.py").read_bytes()
-    if not source and update_channel() == "rolling":
-        recipe += b"\0rolling"
+    if not source and update_channel() == "experimental":
+        recipe += b"\0experimental"
     files = local_files(source) if source else []
     cache = ROOT / "build"
     cache.mkdir(exist_ok=True)
