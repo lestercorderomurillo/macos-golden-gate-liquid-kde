@@ -1,25 +1,21 @@
 {
-  "version": "0.89.1",
+  "version": "0.89.2",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Stabilize panel text on stationary backgrounds and bound tint response. Handle sounds when grouped notifications arrive during opening.",
+  "scope": "Panel-launched installer survives a Plasma service restart (issue #179, contributor PR #180).",
   "checks": [
     {
-      "command": "Record Firefox on both edition wallpapers, then change the backdrop and measure the panel region across 180 frames per edition. The first 60 frames matched in each recording and changes settled within 0.92 seconds.",
+      "command": "77 installer UI and progress tests passed, including the Settings entry point and direct-launch fallbacks.",
       "result": "passed"
     },
     {
-      "command": "Check rapid successive backdrop changes and the final panel foreground.",
+      "command": "KDE neon Wayland VM reinstall launched with the Settings shortcut inside plasma-plasmashell.service. Verified the GUI moved into a user scope, Plasma restarted, the GUI reported success, installed-version advanced, and the timer and watcher were active.",
       "result": "passed"
     },
     {
-      "command": "Run the native desktop controls probe with a burst of grouped notifications and verify expansion preserves the sound history.",
+      "command": "Verified the pinned Tahoe release archive SHA-256, component hashes and version.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "Visual checks used KDE neon with KWin 6.8.1 on Wayland.",
-  "approved_previews": {
-    "firefox-golden-gate.mp4": "ff3125dff434cac7d819f57df226107adfa5b3a9f5f9d87e43b3bf9a778c94fd",
-    "firefox-tahoe.mp4": "9bd068b5e3a95c50103fc59e2e672bf0c50320a17d4433bf63ab5887b68f2bb6"
-  },
-  "source_sha256": "a2f1fe7f573aaf1067fb32f4514aae4f7ae5909ee606eafc7a8928a758edb54e"
+  "coverage_limits": "Focused reinstall exercised on a prepared KDE neon Wayland guest. The reported CachyOS system was not used.",
+  "source_sha256": "0845a1d9d1d877015e74dcd2f7aaf03f49e197a76049f16131d2cf2835eb1253"
 }
