@@ -1,25 +1,24 @@
 {
-  "version": "0.88.20",
+  "version": "0.88.21",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Keep the computer icon shadow drawable at fractional scales.",
+  "scope": "Recommended releases and opt-in experimental updates.",
   "checks": [
     {
-      "command": "Render the About This Computer row in Golden Gate Settings on KDE neon Wayland at 145% scale. The original emitted qt.svg.draw and the candidate completed navigation without that warning. The captured row matched pixel for pixel.",
+      "command": "Published-release selection tests, including default and experimental feeds, drafts and release candidates.",
       "result": "passed"
     },
     {
-      "command": "Stage the bundled computer.svg with apply_interface_icons and verify that only the approved filter bounds changed.",
+      "command": "Release workflow flag checks for recommended, intermediate, and release-candidate tags.",
       "result": "passed"
     },
     {
-      "command": "Verify the published Tahoe archive digest, embedded version and approved icon adaptation against the immutable tag.",
+      "command": "Verified the immutable Tahoe release archive version and computed its SHA-256 for the Golden Gate pin.",
       "result": "passed"
     }
   ],
-  "coverage_limits": "The visual comparison covered the computer icon in Settings and its enlarged rendering. The user approved paired publication.",
+  "coverage_limits": "Focused updater, release workflow and Settings validation. Full remote CI runs separately.",
   "approved_previews": {
-    "menu-candidate.png": "36473b6fa7960bdf8851803d23da7191ef10ad6938db9347b2920fe07e66c79f",
-    "comparison-256.png": "221234eaf44603ec8bcd9bb40bfeee8d2e23d76e46aabab671d2810fb2e0e1a4"
+    "experimental-updates-preview.png": "0b4972e7f4c802d1642b4cc7fdfa091279e87739d83bfe027244d73ad940947d"
   },
-  "source_sha256": "829bba8b0108cd6e93be61dc926712929de4a180dbfc7d5f2678ab6c240c6323"
+  "source_sha256": "0613fa7f38e272b6f5bd8514583aa0794e8e98d084be3a7426b0ce5bde4294e5"
 }
