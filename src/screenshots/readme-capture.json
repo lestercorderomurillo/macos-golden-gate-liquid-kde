@@ -4351,5 +4351,61 @@
     "capture_environment": "KDE neon 24.04, Plasma 6.8.1, Qt 6.11.1, Wayland, 3840x2160 at 2x",
     "icon_recipe_sha256": "b8ac9c8d5434c5957a2e0a06b9047569522d867a4ef50bb17e255562ac09238c",
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
+  },
+  "dock_settings_animation": {
+    "path": "previews/golden-gate-dock-settings-0dc23c38a896.gif",
+    "sha256": "0dc23c38a896b267d9e62395412dbdf5d663287d54c8c77a5e486c0ad2432eee",
+    "edition": "golden-gate",
+    "source_commit": "49cd0af0e261b8af31a69c199de9b93d70e5b00b",
+    "capture_environment": "KDE neon, Plasma 6.8.1 / Qt 6.11.1, Wayland, disposable overlay",
+    "wallpaper": [
+      {
+        "screen": 0,
+        "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
+      }
+    ],
+    "crop": [
+      868,
+      370,
+      2972,
+      2160
+    ],
+    "size": [
+      1052,
+      895
+    ],
+    "source_frames": 39,
+    "settings_events": [
+      [
+        "color",
+        "red",
+        1.571,
+        4.48
+      ],
+      [
+        "icons",
+        "clear",
+        6.246,
+        6.613
+      ],
+      [
+        "icons",
+        "glass",
+        8.375,
+        8.744
+      ],
+      [
+        "color",
+        "green",
+        10.509,
+        18.316
+      ],
+      [
+        "color",
+        "blue",
+        20.08,
+        22.224
+      ]
+    ]
   }
 }
