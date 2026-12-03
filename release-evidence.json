@@ -1,82 +1,26 @@
 {
-  "version": "0.91.7",
+  "version": "0.91.8",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Independent desktop and icon appearance, fixed Default and Dark tones, and the approved Golden Gate Showcase.",
+  "scope": "Settings inline updates, Dock sections, glass material anchors, media control spacing, installer artwork, Window and Help menus, panel contrast and Finder outlines.",
   "checks": [
     {
-      "command": "Native installer navigation in Tahoe and Golden Gate (two passed).",
+      "command": "Tahoe glass preset and translation tests (227 passed).",
       "result": "passed"
     },
     {
-      "command": "Installed icon style, tone and wallpaper switcher checks (17 passed).",
+      "command": "Installer preference round trip across privilege escalation (1 passed).",
       "result": "passed"
     },
     {
-      "command": "Verified twelve Settings and Dock states in KDE neon, including Default on a dark desktop, Dark on a light desktop and Tinted following desktop appearance.",
+      "command": "Tahoe component manifest verification and git diff --check across both editions.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe archive checksum, pinned version and immutable commit.",
+      "command": "Published Tahoe release, archive version, immutable commit and SHA-256 verified.",
       "result": "passed"
     }
   ],
-  "captures": [
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp",
-      "sha256": "4c32dba53a4bf00057d0d3fc00866e84b5b3aee188f731cb10f55ae01e75c342",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp",
-      "sha256": "30b6aa3ffa13deb3506b0a76f4829b86d60d0c501bbfb8dd80a1ef14a370ee62",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-light-general-acc594d026dc.webp",
-      "sha256": "acc594d026dc666930a437843ccd70f0f2de9ba77697189a26f7caeae1c9295d",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-dark-general-1a00798378cd.webp",
-      "sha256": "1a00798378cdf5fd42d653333a685102ac765a252d1d8d6a39d8bb23e6650685",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-light-theme-531e62c12c91.webp",
-      "sha256": "531e62c12c9103ed83068be013cc63519b51e11d8c8a1f8f3d9a7f565a9882b4",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-dark-theme-a007582127f1.webp",
-      "sha256": "a007582127f1ad0ce1be0e2a9e0aec192ce9c3a8557d5cee06d1e566cf71ebf8",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-light-spotlight-a04c19c3beb3.webp",
-      "sha256": "a04c19c3beb38ae40610c5a1c3cb7bb6c302aab5959d55ce78f956b23e328fee",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-dark-spotlight-dbfc7724af31.webp",
-      "sha256": "dbfc7724af3106b6d0f47e975a9408682b5bbc750f24719129343a448c9522fd",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp",
-      "sha256": "3ea94a057f2906aee8cc36cf1e1f5fc9ef602961d3201bf9f74440a23ba402b4",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp",
-      "sha256": "d017cc8b2098c5272a341f95045866638a67b7fbf13a84478005585f940298bf",
-      "reviewed": true
-    },
-    {
-      "path": "src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif",
-      "sha256": "a35a3cb29b48ce9864b3be71c5fa40714a586d8aeb18e9c8866a624a30537dcc",
-      "reviewed": true
-    }
-  ],
-  "approval": "The maintainer approved the Golden Gate GIF, requested it in the main README showcase and authorized a recommended release.",
-  "source_sha256": "159e2e0cee301a2f6fcf7879e834064d819aca3f300390238c26791114c413c9"
+  "captures": [],
+  "approval": "Maintainer requested release of the accumulated Settings changes and work from the other agents.",
+  "source_sha256": "467b21fd5a29c3086422d227a34b5883543a3bb12d37ffe2b8d234e690977648"
 }
