@@ -148,7 +148,7 @@ Colaboradores de código y personas que informan de errores en Tahoe y Golden Ga
 ### Demostración
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-showcase-7cbc4316226f.gif" alt="Demostración" width="1092">
+  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="Demostración" width="1092">
 </p>
 
 <br>

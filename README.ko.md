@@ -151,7 +151,7 @@
 ### 쇼케이스
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-showcase-7cbc4316226f.gif" alt="쇼케이스" width="1092">
+  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="쇼케이스" width="1092">
 </p>
 
 <br>

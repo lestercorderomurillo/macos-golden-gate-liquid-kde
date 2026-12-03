@@ -148,7 +148,7 @@ Contributeurs au code et personnes signalant des bogues dans Tahoe et Golden Gat
 ### Démonstration
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-showcase-7cbc4316226f.gif" alt="Démonstration" width="1092">
+  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="Démonstration" width="1092">
 </p>
 
 <br>

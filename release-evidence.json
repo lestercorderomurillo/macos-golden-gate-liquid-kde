@@ -1,18 +1,22 @@
 {
-  "version": "0.91.6",
+  "version": "0.91.7",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Installer and Settings icon appearance, shared macOS selectors, compact installation progress and localized application update counts.",
+  "scope": "Independent desktop and icon appearance, fixed Default and Dark tones, and the approved Golden Gate Showcase.",
   "checks": [
     {
-      "command": "Shared installer wizard navigation and icon appearance transitions passed for Golden Gate in KDE neon.",
+      "command": "Native installer navigation in Tahoe and Golden Gate (two passed).",
       "result": "passed"
     },
     {
-      "command": "tests/test_release_workflow.py and tests/test_release_update.py passed.",
+      "command": "Installed icon style, tone and wallpaper switcher checks (17 passed).",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe source archive version, pinned commit and SHA-256.",
+      "command": "Verified twelve Settings and Dock states in KDE neon, including Default on a dark desktop, Dark on a light desktop and Tinted following desktop appearance.",
+      "result": "passed"
+    },
+    {
+      "command": "Verified the published Tahoe archive checksum, pinned version and immutable commit.",
       "result": "passed"
     }
   ],
@@ -66,8 +70,13 @@
       "path": "src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp",
       "sha256": "d017cc8b2098c5272a341f95045866638a67b7fbf13a84478005585f940298bf",
       "reviewed": true
+    },
+    {
+      "path": "src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif",
+      "sha256": "a35a3cb29b48ce9864b3be71c5fa40714a586d8aeb18e9c8866a624a30537dcc",
+      "reviewed": true
     }
   ],
-  "approval": "The maintainer approved the icon selector previews and requested recommended publication of the accumulated changes in both editions.",
-  "source_sha256": "3a4026f99e4c597a3e8e7d52356f962e22e061f74c11be1ffd0c99a3860ff2d6"
+  "approval": "The maintainer approved the Golden Gate GIF, requested it in the main README showcase and authorized a recommended release.",
+  "source_sha256": "159e2e0cee301a2f6fcf7879e834064d819aca3f300390238c26791114c413c9"
 }

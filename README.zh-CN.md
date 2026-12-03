@@ -148,7 +148,7 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
 ### 功能展示
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-showcase-7cbc4316226f.gif" alt="功能展示" width="1092">
+  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="功能展示" width="1092">
 </p>
 
 <br>
