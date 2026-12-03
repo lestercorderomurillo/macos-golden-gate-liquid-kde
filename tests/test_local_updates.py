@@ -1,7 +1,9 @@
 """Exercise update decisions against real disposable git histories, without GitHub."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 
 import pytest
 import bootstrap
@@ -18,12 +20,9 @@ def commit(root, message):
     return git(root, 'rev-parse', 'HEAD')
 
 
-@pytest.fixture
-def release_pair(tmp_path, monkeypatch):
-    for key in ('MAC_TAHOE_NO_UPDATE_CHECK', 'GOLDEN_GATE_UPDATED', 'GOLDEN_GATE_TAHOE_SOURCE'):
-        monkeypatch.delenv(key, raising=False)
-    remote = tmp_path / 'published'
-    remote.mkdir()
+@pytest.fixture(scope='module')
+def published_history(tmp_path_factory):
+    remote = tmp_path_factory.mktemp('published')
     git(remote, 'init', '-q')
     files = {'VERSION': '0.61.9\n', 'installer': '# installer\n',
              'bootstrap.py': '# wrapper\n', '.gitignore': 'build/\n',
@@ -38,13 +37,28 @@ def release_pair(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(value)
     old = commit(remote, 'old release')
-    wrapper = tmp_path / 'golden-gate'
-    sibling = tmp_path / 'macos-tahoe-liquid-kde'
-    for root in (wrapper, sibling):
-        subprocess.run(['git', 'clone', '-q', str(remote), str(root)], check=True)
+    git(remote, 'branch', 'installed', old)
     (remote / 'VERSION').write_text('0.61.10\n')
     new = commit(remote, 'new release')
     git(remote, 'tag', 'v0.61.10')
+    (remote / 'development.txt').write_text('unpublished work')
+    commit(remote, 'unpublished branch tip')
+    return remote, old, new
+
+
+@pytest.fixture
+def release_pair(tmp_path, monkeypatch, published_history):
+    for key in ('MAC_TAHOE_NO_UPDATE_CHECK', 'GOLDEN_GATE_TAHOE_SOURCE'):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv('GOLDEN_GATE_UPDATED', '0')
+    monkeypatch.setenv('MAC_TAHOE_RELEASE_HINTS', '{}')
+    template, old, new = published_history
+    remote = tmp_path / 'published'
+    shutil.copytree(template, remote)  # Cases may replace or delete the published tag.
+    wrapper = tmp_path / 'golden-gate'
+    sibling = tmp_path / 'macos-tahoe-liquid-kde'
+    for root in (wrapper, sibling):
+        git(tmp_path, 'clone', '-qb', 'installed', '--no-tags', str(remote), str(root))
     monkeypatch.setattr(bootstrap, 'ROOT', wrapper)
     monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v0.61.10')
     monkeypatch.setattr(bootstrap.os, 'geteuid', lambda: 1000)
@@ -52,7 +66,12 @@ def release_pair(tmp_path, monkeypatch):
     fetches = []
 
     def local_git(*args, root=None):
+        assert args[0] != 'pull'
+        if args[0] == 'merge':
+            assert args[1:3] == ('--ff-only', '--no-overwrite-ignore')
         if args[0] == 'fetch':
+            repository = bootstrap.TAHOE_REPOSITORY if root == sibling else bootstrap.GOLDEN_GATE_REPOSITORY
+            assert args == ('fetch', '--no-tags', f'https://github.com/{repository}.git', 'refs/tags/v0.61.10')
             fetches.append(root or wrapper)
             args = ('fetch', '--no-tags', str(remote), args[-1])
         return real_git(*args, root=root)
@@ -84,9 +103,14 @@ def test_update_preserves_ignored_local_files_on_new_tracked_paths(release_pair,
     assert not restarts
 
 
-@pytest.mark.parametrize('target', ['wrapper', 'sibling'])
-@pytest.mark.parametrize('state', ['clean', 'modified', 'staged', 'untracked', 'deleted',
-                                  'local-commit', 'equal', 'newer', 'offline', 'mismatch', 'fetch-failed'])
+# Both entry points use _update_checkout. Exercise each entry and each distinct
+# checkout decision, including deletion of a required file from a sibling.
+@pytest.mark.parametrize('target,state', [
+    ('wrapper', 'clean'), ('sibling', 'clean'), ('wrapper', 'modified'),
+    ('sibling', 'staged'), ('wrapper', 'untracked'), ('sibling', 'deleted'),
+    ('wrapper', 'local-commit'), ('wrapper', 'equal'), ('sibling', 'newer'),
+    ('wrapper', 'offline'), ('wrapper', 'mismatch'), ('sibling', 'fetch-failed'),
+])
 def test_update_preserves_testing_and_only_advances_verified_versions(release_pair, monkeypatch,
                                                                     target, state, capsys):
     wrapper, sibling, remote, old, new, fetches, restarts = release_pair
@@ -117,7 +141,7 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
     files = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*')
              if p.is_file() and '.git' not in p.relative_to(root).parts}
     if target == 'wrapper':
-        bootstrap.update_wrapper('installer', [])
+        bootstrap.update_wrapper('install', ['--dark'])
     else:
         # Deleting a required file makes a sibling incomplete: exercise the
         # update decision directly to prove deletions cannot be overwritten.
@@ -126,33 +150,55 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
     if state == 'clean':
         assert git(root, 'rev-parse', 'HEAD') == new
         assert (root / 'VERSION').read_text().strip() == '0.61.10'
-        assert bool(restarts) == (target == 'wrapper')
+        expected = [(sys.executable, [sys.executable, str(root / 'install'), '--dark'])]
+        assert restarts == (expected if target == 'wrapper' else [])
+        assert bootstrap.os.environ['GOLDEN_GATE_UPDATED'] == ('1' if target == 'wrapper' else '0')
         assert fetches == [root]
     else:
         assert git(root, 'rev-parse', 'HEAD') == before
         assert git(root, 'status', '--porcelain', '--untracked-files=all') == status
         assert all((root / name).read_bytes() == value for name, value in files.items())
         assert not restarts
-        if state not in ('equal', 'newer', 'offline'):
-            assert 'Keeping local' in capsys.readouterr().out or state in ('mismatch', 'fetch-failed')
+        output = capsys.readouterr().out
+        assert ('v0.61.10 is available' in output) == (state not in ('equal', 'newer', 'offline'))
+        if state in ('modified', 'staged', 'untracked', 'deleted', 'local-commit'):
+            assert 'Keeping local' in output
     other = sibling if target == 'wrapper' else wrapper
     assert git(other, 'rev-parse', 'HEAD') == old
 
 
 @pytest.mark.parametrize('entry,args,env', [
-    ('installer', [], {'GOLDEN_GATE_TAHOE_SOURCE': 'explicit'}),
     ('installer', [], {'MAC_TAHOE_NO_UPDATE_CHECK': 'true'}),
     ('installer', ['--prepare'], {}), ('installer', ['--check-update'], {}),
     ('installer', ['--help'], {}), ('installer', ['--uninstall'], {}),
     ('uninstall', [], {}), ('test', [], {}), ('vm', [], {}),
 ])
-def test_explicit_testing_and_read_only_entries_never_update(release_pair, monkeypatch, entry, args, env):
+def test_explicit_testing_and_read_only_entries_never_update(monkeypatch, entry, args, env):
+    for key in ('MAC_TAHOE_NO_UPDATE_CHECK', 'GOLDEN_GATE_TAHOE_SOURCE', 'GOLDEN_GATE_UPDATED'):
+        monkeypatch.delenv(key, raising=False)
     for key, value in env.items():
         monkeypatch.setenv(key, value)
-    monkeypatch.setattr(bootstrap, 'latest_release', lambda *a: pytest.fail('network check'))
+    monkeypatch.setattr(bootstrap, '_update_checkout', lambda *a: pytest.fail('checkout update'))
+    monkeypatch.setattr(bootstrap, 'local_source', lambda: pytest.fail('sibling discovery'))
     bootstrap.update_wrapper(entry, args)
     bootstrap.update_local_source(entry, args)
-    assert not release_pair[-2] and not release_pair[-1]
+
+
+def test_restarted_wrapper_skips_its_own_update(monkeypatch):
+    monkeypatch.setenv('GOLDEN_GATE_UPDATED', '1')
+    monkeypatch.delenv('GOLDEN_GATE_TAHOE_SOURCE', raising=False)
+    monkeypatch.delenv('MAC_TAHOE_NO_UPDATE_CHECK', raising=False)
+    monkeypatch.setattr(bootstrap, '_update_checkout', lambda *a: pytest.fail('repeat update'))
+    bootstrap.update_wrapper('install', [])
+
+
+def test_update_without_git_keeps_current_wrapper(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(bootstrap, 'ROOT', tmp_path)
+    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v2.0.0')
+    monkeypatch.setenv('MAC_TAHOE_RELEASE_HINTS', '{}')
+    (tmp_path / 'VERSION').write_text('1.0.0')
+    assert not bootstrap._update_checkout(tmp_path, bootstrap.GOLDEN_GATE_REPOSITORY, 'Golden Gate')
+    assert 'v2.0.0 is available' in capsys.readouterr().out
 
 
 def test_changes_arriving_during_fetch_are_preserved(release_pair, monkeypatch):

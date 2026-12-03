@@ -24,7 +24,6 @@ ENTRY_POINTS = {"install", "uninstall", "installer", "test", "vm"}
 UPDATE_ENTRY_POINTS = {"install", "installer"}
 TAHOE_REPOSITORY = "lestercorderomurillo/macos-tahoe-liquid-kde"
 GOLDEN_GATE_REPOSITORY = "lestercorderomurillo/macos-golden-gate-liquid-kde"
-RELEASES_URL = f"https://github.com/{GOLDEN_GATE_REPOSITORY}/releases/latest"
 
 
 def active_prepared(cache: Path) -> set[Path] | None:
@@ -52,27 +51,30 @@ def prune_prepared(cache: Path, current: Path) -> None:
     A running entry point holds a shared lock on its ready marker. Never
     unlink a locked snapshot: the wizard and its backend still import it.
     """
-    active = active_prepared(cache)
+    obsolete = []
+    for previous in cache.iterdir():
+        if previous.is_symlink() or not previous.is_dir():
+            continue
+        # The caller owns .prepare.lock; no extraction can still be using
+        # these TemporaryDirectory names left behind by an interrupted run.
+        if re.fullmatch(r"\.prepare-[a-z0-9_]{8}", previous.name):
+            try:
+                shutil.rmtree(previous)
+            except OSError as exc:
+                print(f"Golden Gate: could not remove interrupted download {previous}: {exc}", file=sys.stderr)
+        elif previous != current and re.fullmatch(r"[0-9a-f]{20}", previous.name):
+            obsolete.append(previous)
+    active = active_prepared(cache) if obsolete else None
+    if active is None:
+        return
     state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
     record = state / "mac-tahoe-liquid-kde/settings-source"
     try:
         installed_settings = Path(os.fsdecode(record.read_bytes().removesuffix(b"\n")))
     except OSError:
         installed_settings = None
-    for previous in cache.iterdir():
-        # The caller owns .prepare.lock; no extraction can still be using
-        # these TemporaryDirectory names left behind by an interrupted run.
-        if (not previous.is_symlink() and previous.is_dir()
-                and re.fullmatch(r"\.prepare-[a-z0-9_]{8}", previous.name)):
-            try:
-                shutil.rmtree(previous)
-            except OSError as exc:
-                print(f"Golden Gate: could not remove interrupted download {previous}: {exc}", file=sys.stderr)
-            continue
-        if (active is None or previous in active or previous == installed_settings
-                or previous == current or previous.is_symlink()
-                or not previous.is_dir()
-                or not re.fullmatch(r"[0-9a-f]{20}", previous.name)):
+    for previous in obsolete:
+        if previous in active or previous == installed_settings:
             continue
         marker = previous / ".golden-gate-ready"
         try:
