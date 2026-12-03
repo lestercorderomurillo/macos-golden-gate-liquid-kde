@@ -4353,10 +4353,10 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-e6a204358525.gif",
-    "sha256": "e6a2043585256d01e52be71f238f09fd5ef038fc6b34cc3c09c69eb6991d7f5f",
+    "path": "previews/golden-gate-dock-settings-edd78c32125d.gif",
+    "sha256": "edd78c32125da8627902bfc8e3817077c0a806574c04e9624ecbcf3a0b54d52b",
     "edition": "golden-gate",
-    "source_commit": "aea57ce6f4f04d6d253ebb2f5b0fe38bdddcdcd5",
+    "source_commit": "36c8d363382a55a8e55f4ba5dee970129c93b509",
     "capture_environment": "Full suite installed in KDE neon 24.04, Plasma 6.8.1 / Qt 6.11.1 Wayland, virtio-gpu GL, 3840x2160 at 2x; lossless RGB scanout",
     "wallpaper": [
       {
@@ -4374,37 +4374,175 @@
       1660,
       1412
     ],
-    "source_frames": 178,
+    "source_frames": 658,
     "settings_events": [
       [
-        "color",
-        "red",
-        1.5243630629993277,
-        5.11119618799421
-      ],
-      [
-        "icons",
-        "clear",
-        9.084238012997957,
-        10.975611945999844
-      ],
-      [
-        "icons",
-        "glass",
-        14.55071786299959,
-        16.49087848999625
-      ],
-      [
-        "color",
-        "green",
-        20.08224252799846,
-        24.464535555998737
+        "appearance",
+        "light",
+        1.3655124840006465,
+        6.419609353004489
       ],
       [
         "color",
         "blue",
-        28.08258039499924,
-        32.45384494699829
+        10.331347443003324,
+        11.188776717004657
+      ],
+      [
+        "color",
+        "purple",
+        14.505751182005042,
+        18.731152375999955
+      ],
+      [
+        "color",
+        "pink",
+        22.077053203000105,
+        25.41655170100421
+      ],
+      [
+        "color",
+        "red",
+        29.408522934005305,
+        32.791930941006285
+      ],
+      [
+        "color",
+        "orange",
+        36.75872338100453,
+        40.18092666800658
+      ],
+      [
+        "color",
+        "yellow",
+        44.05884734100255,
+        47.41602575100114
+      ],
+      [
+        "color",
+        "green",
+        51.28632533100608,
+        54.55140627500077
+      ],
+      [
+        "color",
+        "gray",
+        58.58544341000379,
+        61.911178592003125
+      ],
+      [
+        "icons",
+        "regular",
+        65.90790324000409,
+        67.57077896700503
+      ],
+      [
+        "icons",
+        "dark",
+        71.23511398800474,
+        72.92020981400128
+      ],
+      [
+        "icons",
+        "clear",
+        76.58988917300303,
+        78.25755927300634
+      ],
+      [
+        "icons",
+        "glass",
+        81.92514881000534,
+        83.61907802700443
+      ],
+      [
+        "appearance",
+        "dark",
+        87.23090369600686,
+        92.3287736620041
+      ],
+      [
+        "color",
+        "blue",
+        96.39554323700577,
+        99.74310702000366
+      ],
+      [
+        "color",
+        "purple",
+        103.90141317100642,
+        107.29664221300482
+      ],
+      [
+        "color",
+        "pink",
+        110.9814317920027,
+        115.99093391800125
+      ],
+      [
+        "color",
+        "red",
+        119.63436049300071,
+        122.99792089500261
+      ],
+      [
+        "color",
+        "orange",
+        127.16684749700653,
+        130.56790486000682
+      ],
+      [
+        "color",
+        "yellow",
+        134.7184202740027,
+        138.05809677900106
+      ],
+      [
+        "color",
+        "green",
+        142.02281648300414,
+        145.33810729500692
+      ],
+      [
+        "color",
+        "gray",
+        149.2434164370061,
+        152.65380654900218
+      ],
+      [
+        "icons",
+        "regular",
+        156.624407289004,
+        158.29979929100227
+      ],
+      [
+        "icons",
+        "dark",
+        161.98262691900163,
+        163.64473447500495
+      ],
+      [
+        "icons",
+        "clear",
+        167.28634675700596,
+        168.98944029700215
+      ],
+      [
+        "icons",
+        "glass",
+        172.62962129700463,
+        174.2869010390059
+      ],
+      [
+        "color",
+        "blue",
+        177.94146504500532,
+        181.2701092480056
+      ],
+      [
+        "appearance",
+        "auto",
+        185.1527927510033,
+        190.2498514530016
       ]
     ],
     "animation_duration_factor": 1,
@@ -4482,57 +4620,182 @@
     },
     "settled_states": [
       {
-        "choice": "red",
-        "last_change": 5.759086924997973,
-        "hold": 3.2826771569962148
+        "mode": "light",
+        "choice": "light",
+        "last_change": 6.961190738002188,
+        "hold": 3.3157503359980183
       },
       {
-        "choice": "clear",
-        "last_change": 11.244222019995505,
-        "hold": 3.277631040000415
-      },
-      {
-        "choice": "glass",
-        "last_change": 16.75091084899759,
-        "hold": 3.262029044002702
-      },
-      {
-        "choice": "green",
-        "last_change": 24.75040844999603,
-        "hold": 3.2873577880018274
-      },
-      {
+        "mode": "light",
         "choice": "blue",
-        "last_change": 32.67202471999917,
-        "hold": 3.2586936369989417
+        "last_change": 10.331347443003324,
+        "hold": 4.121957930998178
+      },
+      {
+        "mode": "light",
+        "choice": "purple",
+        "last_change": 18.654712096002186,
+        "hold": 3.3498715739988256
+      },
+      {
+        "mode": "light",
+        "choice": "pink",
+        "last_change": 26.049998709000647,
+        "hold": 3.2966647089997423
+      },
+      {
+        "mode": "light",
+        "choice": "red",
+        "last_change": 33.36971837100282,
+        "hold": 3.3246645489998627
+      },
+      {
+        "mode": "light",
+        "choice": "orange",
+        "last_change": 40.66100288200687,
+        "hold": 3.320300920997397
+      },
+      {
+        "mode": "light",
+        "choice": "yellow",
+        "last_change": 47.892502082002466,
+        "hold": 3.328140716999769
+      },
+      {
+        "mode": "light",
+        "choice": "green",
+        "last_change": 55.262656441002036,
+        "hold": 3.2657670679982402
+      },
+      {
+        "mode": "light",
+        "choice": "gray",
+        "last_change": 62.59179010900698,
+        "hold": 3.258862788999977
+      },
+      {
+        "mode": "light",
+        "choice": "regular",
+        "last_change": 67.89876166000613,
+        "hold": 3.2689133399981074
+      },
+      {
+        "mode": "light",
+        "choice": "dark",
+        "last_change": 73.2329434150015,
+        "hold": 3.3061504229990533
+      },
+      {
+        "mode": "light",
+        "choice": "clear",
+        "last_change": 78.62879982200684,
+        "hold": 3.2577849029985373
+      },
+      {
+        "mode": "light",
+        "choice": "glass",
+        "last_change": 83.88483404400176,
+        "hold": 3.289617166003154
+      },
+      {
+        "mode": "dark",
+        "choice": "dark",
+        "last_change": 93.07403948400315,
+        "hold": 3.2704991130012786
+      },
+      {
+        "mode": "dark",
+        "choice": "blue",
+        "last_change": 100.51830250500643,
+        "hold": 3.314482780995604
+      },
+      {
+        "mode": "dark",
+        "choice": "purple",
+        "last_change": 107.68393560600089,
+        "hold": 3.2517893629992614
+      },
+      {
+        "mode": "dark",
+        "choice": "pink",
+        "last_change": 116.3039730810051,
+        "hold": 3.2630867729967576
+      },
+      {
+        "mode": "dark",
+        "choice": "red",
+        "last_change": 123.77748629900452,
+        "hold": 3.3228888449957594
+      },
+      {
+        "mode": "dark",
+        "choice": "orange",
+        "last_change": 131.32501039800263,
+        "hold": 3.3205118359983317
+      },
+      {
+        "mode": "dark",
+        "choice": "yellow",
+        "last_change": 138.67829117200017,
+        "hold": 3.2792615330035915
+      },
+      {
+        "mode": "dark",
+        "choice": "green",
+        "last_change": 145.8953593490005,
+        "hold": 3.2834780880002654
+      },
+      {
+        "mode": "dark",
+        "choice": "gray",
+        "last_change": 153.31009629900655,
+        "hold": 3.26447471499705
+      },
+      {
+        "mode": "dark",
+        "choice": "regular",
+        "last_change": 158.59351824300393,
+        "hold": 3.316082771998481
+      },
+      {
+        "mode": "dark",
+        "choice": "dark",
+        "last_change": 163.951311746001,
+        "hold": 3.2792206550002447
+      },
+      {
+        "mode": "dark",
+        "choice": "clear",
+        "last_change": 169.30933193000237,
+        "hold": 3.2632664819975616
+      },
+      {
+        "mode": "dark",
+        "choice": "glass",
+        "last_change": 174.6180573640013,
+        "hold": 3.2726753590031876
+      },
+      {
+        "mode": "dark",
+        "choice": "blue",
+        "last_change": 181.81329555600678,
+        "hold": 3.273169361993496
+      },
+      {
+        "mode": "light",
+        "choice": "auto",
+        "last_change": 191.40796905000025,
+        "hold": 3.307971862006525
       }
     ],
-    "pending_selection_timing": {
-      "red": {
-        "first_visible_dock_change": 4.511,
-        "selected_frame": 5.69,
-        "dock_fraction_at_selection": 1.0
-      },
-      "clear": {
-        "first_visible_dock_change": 10.426,
-        "selected_frame": 11.244,
-        "dock_fraction_at_selection": 1.0
-      },
-      "glass": {
-        "first_visible_dock_change": 15.417,
-        "selected_frame": 16.751,
-        "dock_fraction_at_selection": 1.0
-      },
-      "green": {
-        "first_visible_dock_change": 23.37,
-        "selected_frame": 24.75,
-        "dock_fraction_at_selection": 1.0
-      },
-      "blue": {
-        "first_visible_dock_change": 31.242,
-        "selected_frame": 32.454,
-        "dock_fraction_at_selection": 1.0
-      }
-    }
+    "baseline": {
+      "path": "previews/golden-gate-dock-baseline-2c0e9819d603.png",
+      "sha256": "2c0e9819d6037236c773ed105a367023057d717b0f129851e23f46c1cc4914b7",
+      "size": [
+        448,
+        1218
+      ]
+    },
+    "duration_seconds": 194.7803117500007
   }
 }

@@ -150,7 +150,7 @@ Code contributors and issue reporters across Tahoe and Golden Gate:
 Tint the Dock icons to match your desktop.
 
 <p align="center">
-  <a href="src/screenshots/previews/golden-gate-dock-settings-675c3dd39dcc.png"><img src="src/screenshots/previews/golden-gate-dock-settings-e6a204358525.gif" alt="Golden Gate Settings and Dock changing accent colors live and switching between Clear and Tinted icons" width="830"></a>
+  <a href="src/screenshots/previews/golden-gate-dock-settings-675c3dd39dcc.png"><img src="src/screenshots/previews/golden-gate-dock-settings-edd78c32125d.gif" alt="Golden Gate Settings and Dock cycling through eight colors and four icon styles in Light and Dark before returning to Auto" width="830"></a>
 </p>
 
 <br>
