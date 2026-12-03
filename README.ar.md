@@ -153,15 +153,15 @@
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="جولة في سطح المكتب" width="1092">
 </p>
 
-<details>
-<summary>ميزات أخرى في شريط القوائم</summary>
+<br>
 
-- [التقويم](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — افتح الساعة لعرض تقويم الشهر.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — اتصل بالأجهزة المقترنة وتحقق من مستوى بطارياتها.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — اعرض الشبكات المتاحة وحالة الاتصال.
-- [البطارية](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — تحقق من مستوى البطارية وحالة الشحن.
+### Quickbar
 
-</details>
+افتح قوائم التطبيق النشط من الشريط العلوي.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · الوضعان الفاتح والداكن" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@
 
 <br>
 
+### التقويم
+
+افتح الساعة لعرض تقويم الشهر.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="التقويم · الوضعان الفاتح والداكن" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+اتصل بالأجهزة المقترنة وتحقق من مستوى بطارياتها.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · الوضعان الفاتح والداكن" width="620">
+</p>
+
+### Wi-Fi
+
+اعرض الشبكات المتاحة وحالة الاتصال.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · الوضعان الفاتح والداكن" width="328">
+</p>
+
+<br>
+
+### البطارية
+
+تحقق من مستوى البطارية وحالة الشحن.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="البطارية · الوضعان الفاتح والداكن" width="620">
+</p>
+
+<br>
+
 ### سجل الحافظة
 
 انتقل من التطبيقات إلى الحافظة في القائمة نفسها للعثور على النصوص والصور المنسوخة واستخدامها مجددًا.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="سجل الحافظة · الوضعان الفاتح والداكن" width="1092">
+</p>
+
+<br>
+
+### سمة Plasma
+
+تتبع القوائم والنوافذ المنبثقة السمة الفاتحة أو الداكنة.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="سمة Plasma · الوضعان الفاتح والداكن" width="620">
 </p>
 
 <br>

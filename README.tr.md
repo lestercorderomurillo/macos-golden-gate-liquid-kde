@@ -153,15 +153,15 @@ Görünüm ayarlarında Dock rengini değiştirin, menü çubuğundan bilgisayar
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Masaüstü turu" width="1092">
 </p>
 
-<details>
-<summary>Diğer menü çubuğu özellikleri</summary>
+<br>
 
-- [Takvim](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Aylık takvimi görmek için saati açın.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Eşleştirilmiş cihazları bağlayın ve pil düzeylerini kontrol edin.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Kullanılabilir ağları ve bağlantı durumunu görün.
-- [Batarya](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Pil düzeyini ve şarj durumunu kontrol edin.
+### Quickbar
 
-</details>
+Etkin uygulamanın menülerine üst çubuktan erişin.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Açık ve koyu modlar" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@ Dosyalarınızı Finder tarzı bir pencerede inceleyin.
 
 <br>
 
+### Takvim
+
+Aylık takvimi görmek için saati açın.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Takvim · Açık ve koyu modlar" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Eşleştirilmiş cihazları bağlayın ve pil düzeylerini kontrol edin.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Açık ve koyu modlar" width="620">
+</p>
+
+### Wi-Fi
+
+Kullanılabilir ağları ve bağlantı durumunu görün.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Açık ve koyu modlar" width="328">
+</p>
+
+<br>
+
+### Batarya
+
+Pil düzeyini ve şarj durumunu kontrol edin.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batarya · Açık ve koyu modlar" width="620">
+</p>
+
+<br>
+
 ### Pano geçmişi
 
 Kopyaladığınız metin ve görselleri bulup yeniden kullanmak için aynı menüde uygulamalardan panoya geçin.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Pano geçmişi · Açık ve koyu modlar" width="1092">
+</p>
+
+<br>
+
+### Plasma teması
+
+Menüler ve açılır pencereler açık veya koyu temayı izler.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma teması · Açık ve koyu modlar" width="620">
 </p>
 
 <br>

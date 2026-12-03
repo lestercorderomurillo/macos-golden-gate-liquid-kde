@@ -150,15 +150,15 @@ Changez la teinte du Dock dans Apparence, ouvrez les informations système depui
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Visite du bureau" width="1092">
 </p>
 
-<details>
-<summary>Autres fonctions de la barre des menus</summary>
+<br>
 
-- [Calendrier](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Ouvrez l’horloge pour afficher le calendrier du mois.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Connectez vos appareils associés et vérifiez leur batterie.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Consultez les réseaux disponibles et l’état de la connexion.
-- [Batterie](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Vérifiez le niveau de la batterie et son état de charge.
+### Quickbar
 
-</details>
+Accédez aux menus de l’application active depuis la barre du haut.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modes clair et sombre" width="830">
+</p>
 
 <br>
 
@@ -202,12 +202,60 @@ Parcourez vos fichiers dans une fenêtre de style Finder.
 
 <br>
 
+### Calendrier
+
+Ouvrez l’horloge pour afficher le calendrier du mois.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendrier · Modes clair et sombre" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Connectez vos appareils associés et vérifiez leur batterie.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modes clair et sombre" width="620">
+</p>
+
+### Wi-Fi
+
+Consultez les réseaux disponibles et l’état de la connexion.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modes clair et sombre" width="328">
+</p>
+
+<br>
+
+### Batterie
+
+Vérifiez le niveau de la batterie et son état de charge.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batterie · Modes clair et sombre" width="620">
+</p>
+
+<br>
+
 ### Historique du presse-papiers
 
 Passez des apps au presse-papiers dans le même menu pour retrouver et réutiliser le texte et les images copiés.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historique du presse-papiers · Modes clair et sombre" width="1092">
+</p>
+
+<br>
+
+### Thème Plasma
+
+Les menus et les fenêtres contextuelles suivent le thème clair ou sombre.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Thème Plasma · Modes clair et sombre" width="620">
 </p>
 
 <br>

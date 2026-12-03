@@ -153,15 +153,15 @@ Change the Dock tint in Appearance, then open About This Computer from the menu 
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Desktop tour" width="1092">
 </p>
 
-<details>
-<summary>More menu bar features</summary>
+<br>
 
-- [Calendar](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Open the clock to browse the month.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Connect paired devices and check their battery levels.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — View available networks and connection status.
-- [Battery](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Check the battery level and charging status.
+### Quickbar
 
-</details>
+Use the active app’s menus from the top bar.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Light and dark modes" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@ Browse files in a Finder-style window.
 
 <br>
 
+### Calendar
+
+Open the clock to browse the month.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendar · Light and dark modes" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Connect paired devices and check their battery levels.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Light and dark modes" width="620">
+</p>
+
+### Wi-Fi
+
+View available networks and connection status.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Light and dark modes" width="328">
+</p>
+
+<br>
+
+### Battery
+
+Check the battery level and charging status.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Battery · Light and dark modes" width="620">
+</p>
+
+<br>
+
 ### Clipboard History
 
 Switch from Apps to Clipboard in the same menu to find and reuse copied text and images.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Clipboard History · Light and dark modes" width="1092">
+</p>
+
+<br>
+
+### Plasma Theme
+
+Menus and popups follow the light or dark theme.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma Theme · Light and dark modes" width="620">
 </p>
 
 <br>

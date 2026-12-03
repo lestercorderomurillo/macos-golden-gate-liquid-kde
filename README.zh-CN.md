@@ -150,15 +150,15 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="桌面演示" width="1092">
 </p>
 
-<details>
-<summary>更多菜单栏功能</summary>
+<br>
 
-- [历日](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — 点击时钟即可查看月历。
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — 连接已配对的设备并查看其剩余电量。
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — 查看可用网络和连接状态。
-- [电池](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — 查看电池电量和充电状态。
+### Quickbar
 
-</details>
+从顶栏打开当前应用的菜单。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · 浅色与深色模式" width="830">
+</p>
 
 <br>
 
@@ -202,12 +202,60 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
 
 <br>
 
+### 历日
+
+点击时钟即可查看月历。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="历日 · 浅色与深色模式" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+连接已配对的设备并查看其剩余电量。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · 浅色与深色模式" width="620">
+</p>
+
+### Wi-Fi
+
+查看可用网络和连接状态。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · 浅色与深色模式" width="328">
+</p>
+
+<br>
+
+### 电池
+
+查看电池电量和充电状态。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="电池 · 浅色与深色模式" width="620">
+</p>
+
+<br>
+
 ### 剪贴板历史记录
 
 在同一菜单中从应用切换到剪贴板，查找并再次使用复制过的文本和图片。
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="剪贴板历史记录 · 浅色与深色模式" width="1092">
+</p>
+
+<br>
+
+### Plasma 主题
+
+菜单和弹窗跟随浅色或深色主题。
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma 主题 · 浅色与深色模式" width="620">
 </p>
 
 <br>

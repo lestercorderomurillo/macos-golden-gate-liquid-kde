@@ -150,15 +150,15 @@ Code-Mitwirkende und Personen, die Fehler in Tahoe und Golden Gate melden:
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Rundgang über den Desktop" width="1092">
 </p>
 
-<details>
-<summary>Weitere Funktionen der Menüleiste</summary>
+<br>
 
-- [Kalender](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Öffne die Uhr für die Monatsansicht.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Verbinde gekoppelte Geräte und prüfe ihren Akkustand.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Sieh verfügbare Netzwerke und den Verbindungsstatus.
-- [Batterie](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Prüfe den Akkustand und den Ladestatus.
+### Quickbar
 
-</details>
+Greife über die obere Leiste auf die Menüs der aktiven App zu.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Heller und dunkler Modus" width="830">
+</p>
 
 <br>
 
@@ -202,12 +202,60 @@ Durchsuche Dateien in einem Fenster im Finder-Stil.
 
 <br>
 
+### Kalender
+
+Öffne die Uhr für die Monatsansicht.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Kalender · Heller und dunkler Modus" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Verbinde gekoppelte Geräte und prüfe ihren Akkustand.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Heller und dunkler Modus" width="620">
+</p>
+
+### Wi-Fi
+
+Sieh verfügbare Netzwerke und den Verbindungsstatus.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Heller und dunkler Modus" width="328">
+</p>
+
+<br>
+
+### Batterie
+
+Prüfe den Akkustand und den Ladestatus.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batterie · Heller und dunkler Modus" width="620">
+</p>
+
+<br>
+
 ### Zwischenablageverlauf
 
 Wechsle im selben Menü von Apps zur Zwischenablage, um kopierte Texte und Bilder zu finden und erneut zu verwenden.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Zwischenablageverlauf · Heller und dunkler Modus" width="1092">
+</p>
+
+<br>
+
+### Plasma-Design
+
+Menüs und Pop-ups übernehmen das helle oder dunkle Design.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma-Design · Heller und dunkler Modus" width="620">
 </p>
 
 <br>

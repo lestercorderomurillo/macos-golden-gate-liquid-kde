@@ -153,15 +153,15 @@
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Обзор рабочего стола" width="1092">
 </p>
 
-<details>
-<summary>Другие функции строки меню</summary>
+<br>
 
-- [Календарь](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Нажмите на часы, чтобы открыть календарь на месяц.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Подключайте сопряжённые устройства и проверяйте их заряд.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Просматривайте доступные сети и состояние подключения.
-- [Батарея](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Проверяйте уровень заряда батареи и состояние зарядки.
+### Quickbar
 
-</details>
+Открывайте меню активного приложения с верхней панели.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Светлый и тёмный режимы" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@
 
 <br>
 
+### Календарь
+
+Нажмите на часы, чтобы открыть календарь на месяц.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Календарь · Светлый и тёмный режимы" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Подключайте сопряжённые устройства и проверяйте их заряд.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Светлый и тёмный режимы" width="620">
+</p>
+
+### Wi-Fi
+
+Просматривайте доступные сети и состояние подключения.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Светлый и тёмный режимы" width="328">
+</p>
+
+<br>
+
+### Батарея
+
+Проверяйте уровень заряда батареи и состояние зарядки.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Батарея · Светлый и тёмный режимы" width="620">
+</p>
+
+<br>
+
 ### История буфера обмена
 
 Переключитесь с приложений на буфер обмена в том же меню, чтобы найти и снова использовать скопированный текст и изображения.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="История буфера обмена · Светлый и тёмный режимы" width="1092">
+</p>
+
+<br>
+
+### Тема Plasma
+
+Меню и всплывающие окна используют светлую или тёмную тему.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Тема Plasma · Светлый и тёмный режимы" width="620">
 </p>
 
 <br>

@@ -153,15 +153,15 @@ Cambia la tinta del Dock in Aspetto, apri le informazioni sul computer dalla bar
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Panoramica della scrivania" width="1092">
 </p>
 
-<details>
-<summary>Altre funzioni della barra dei menu</summary>
+<br>
 
-- [Calendario](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Apri l’orologio per consultare il calendario del mese.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Connetti i dispositivi associati e controlla la loro batteria.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Visualizza le reti disponibili e lo stato della connessione.
-- [Batteria](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Controlla il livello della batteria e lo stato di carica.
+### Quickbar
 
-</details>
+Accedi ai menu dell’app attiva dalla barra superiore.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modalità chiara e scura" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@ Sfoglia i file in una finestra in stile Finder.
 
 <br>
 
+### Calendario
+
+Apri l’orologio per consultare il calendario del mese.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendario · Modalità chiara e scura" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Connetti i dispositivi associati e controlla la loro batteria.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modalità chiara e scura" width="620">
+</p>
+
+### Wi-Fi
+
+Visualizza le reti disponibili e lo stato della connessione.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modalità chiara e scura" width="328">
+</p>
+
+<br>
+
+### Batteria
+
+Controlla il livello della batteria e lo stato di carica.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batteria · Modalità chiara e scura" width="620">
+</p>
+
+<br>
+
 ### Cronologia degli appunti
 
 Passa da Apps agli appunti nello stesso menu per ritrovare e riutilizzare testo e immagini copiati.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Cronologia degli appunti · Modalità chiara e scura" width="1092">
+</p>
+
+<br>
+
+### Tema Plasma
+
+I menu e le finestre a comparsa seguono il tema chiaro o scuro.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modalità chiara e scura" width="620">
 </p>
 
 <br>

@@ -1,28 +1,28 @@
 {
-  "version": "0.90.4",
+  "version": "0.91.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Ship the prebuilt UNIX icon ZIP and migrate previous installed icon libraries.",
+  "scope": "Dock-first appearance changes, Settings feedback and layout, the About window's Dock identity, Control Center tray delegate teardown and the consolidated desktop tour.",
   "checks": [
     {
-      "command": "510 icon, ownership, personalization, receipt and distro mapping checks passed. Prepared the Golden Gate source and installed its staged ZIP, verified all 24 theme indices and selected red, green and blue.",
+      "command": "Full-suite KDE neon Wayland capture in the edition VM: switch regular, dark, clear and tinted icons, change blue/yellow/red, open About from the system menu, toggle Dark in Control Center, close About and return to Light. Compared the Dock icon strip before and during About (zero changed pixels).",
       "result": "passed"
     },
     {
-      "command": "KDE neon 24.04 Wayland on a disposable overlay: installer backend --only --icons install, install and uninstall passed. Checked component upgrades from tag v0.17.5 (before receipts), v0.90.2 (24 full material themes), v0.90.3 (shared tints), a preinstalled unrecorded guest, and fresh installation. Changed tint on reinstall, checked 1402 SVGs per mode, double removal, preservation of personal themes and absence of the renderer in the installer process.",
+      "command": "Checked KWin skipTaskbar on the installed About dialog and _NET_WM_STATE_SKIP_TASKBAR on the shared native helper under guest Xvfb. PR #182 also reports teardown without TrayGlyphs exceptions on CachyOS Plasma 6.8.3 Wayland.",
       "result": "passed"
     },
     {
-      "command": "Compared 94090 ZIP files and links with the real v0.90.3 installer in the same reference guest. Artwork bytes and link targets matched; generation records were compared apart from the updated tool source hash.",
+      "command": "Checked that every local showcase image exists in the 15 README languages, the tour appears once, and all independent showcase items retain their original edition artwork.",
       "result": "passed"
     }
   ],
   "captures": [
     {
-      "path": "src/screenshots/previews/golden-gate-dock-8816e22aec33.gif",
-      "sha256": "8816e22aec334b17b15659b94c353420fa6057a16448550bfde21113b4b6946b",
+      "path": "src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif",
+      "sha256": "4564052eac674628c1c7d4f68cfb12a71fd5a7ca201a352ae74b11c7e9b0f155",
       "reviewed": true
     }
   ],
-  "approval": "User approved the reviewed icon previews for release on December 2, 2026.",
-  "source_sha256": "31417bba9bbac073438023bcff1f3df0f0f60ea96db609c165e5eeb37ce4d63b"
+  "approval": "Maintainer approved the final full-desktop tours and requested the paired 0.91 release on December 2, 2026.",
+  "source_sha256": "60b765b3c55bae190c44be3f4b0cd27e34950a26cfb3d58b1133e7f755a042c2"
 }

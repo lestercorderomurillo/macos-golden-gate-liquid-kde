@@ -153,15 +153,15 @@ Wijzig de tint van het Dock bij Weergave, open de computerinformatie via de menu
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Rondleiding op het bureaublad" width="1092">
 </p>
 
-<details>
-<summary>Meer functies van de menubalk</summary>
+<br>
 
-- [Kalender](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Open de klok om de maandkalender te bekijken.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Verbind gekoppelde apparaten en bekijk hun batterijniveau.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Bekijk beschikbare netwerken en de verbindingsstatus.
-- [Batterij](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Controleer het batterijniveau en de laadstatus.
+### Quickbar
 
-</details>
+Open de menu’s van de actieve app via de bovenbalk.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Lichte en donkere modus" width="830">
+</p>
 
 <br>
 
@@ -205,12 +205,60 @@ Blader door bestanden in een venster in Finder-stijl.
 
 <br>
 
+### Kalender
+
+Open de klok om de maandkalender te bekijken.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Kalender · Lichte en donkere modus" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Verbind gekoppelde apparaten en bekijk hun batterijniveau.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Lichte en donkere modus" width="620">
+</p>
+
+### Wi-Fi
+
+Bekijk beschikbare netwerken en de verbindingsstatus.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Lichte en donkere modus" width="328">
+</p>
+
+<br>
+
+### Batterij
+
+Controleer het batterijniveau en de laadstatus.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batterij · Lichte en donkere modus" width="620">
+</p>
+
+<br>
+
 ### Klembordgeschiedenis
 
 Schakel in hetzelfde menu van Apps naar het klembord om gekopieerde tekst en afbeeldingen terug te vinden en opnieuw te gebruiken.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Klembordgeschiedenis · Lichte en donkere modus" width="1092">
+</p>
+
+<br>
+
+### Plasma-thema
+
+Menu’s en pop-ups volgen het lichte of donkere thema.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma-thema · Lichte en donkere modus" width="620">
 </p>
 
 <br>

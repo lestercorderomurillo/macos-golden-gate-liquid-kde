@@ -150,15 +150,15 @@ Cambia el tinte del Dock en Apariencia. Desde la barra superior puedes abrir Ace
   <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Recorrido por el escritorio" width="1092">
 </p>
 
-<details>
-<summary>Más funciones de la barra superior</summary>
+<br>
 
-- [Calendario](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Abre el reloj para consultar el calendario del mes.
-- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Conecta tus dispositivos emparejados y consulta su batería.
-- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Consulta las redes disponibles y el estado de la conexión.
-- [Batería](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Consulta el nivel de batería y el estado de carga.
+### Quickbar
 
-</details>
+Accede a los menús de la aplicación activa desde la barra superior.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modos claro y oscuro" width="830">
+</p>
 
 <br>
 
@@ -202,12 +202,60 @@ Explora tus archivos en una ventana al estilo Finder.
 
 <br>
 
+### Calendario
+
+Abre el reloj para consultar el calendario del mes.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendario · Modos claro y oscuro" width="620">
+</p>
+
+<br>
+
+### Bluetooth
+
+Conecta tus dispositivos emparejados y consulta su batería.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modos claro y oscuro" width="620">
+</p>
+
+### Wi-Fi
+
+Consulta las redes disponibles y el estado de la conexión.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modos claro y oscuro" width="328">
+</p>
+
+<br>
+
+### Batería
+
+Consulta el nivel de batería y el estado de carga.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batería · Modos claro y oscuro" width="620">
+</p>
+
+<br>
+
 ### Historial del portapapeles
 
 Cambia de Apps al portapapeles en el mismo menú para buscar y reutilizar texto e imágenes que hayas copiado.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historial del portapapeles · Modos claro y oscuro" width="1092">
+</p>
+
+<br>
+
+### Tema Plasma
+
+Los menús y las ventanas emergentes siguen el tema claro u oscuro.
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modos claro y oscuro" width="620">
 </p>
 
 <br>
