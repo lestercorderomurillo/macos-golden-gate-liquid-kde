@@ -1,40 +1,41 @@
 {
-  "version": "0.91.2",
+  "version": "0.91.3",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Guided installer, live Liquid Glass blends and shader, Settings layouts, galleries, status menus, and the README Showcase.",
+  "scope": "Settings navigation and traffic lights, system menu update badge and width, and the native About window edge.",
   "checks": [
     {
-      "command": "pytest tests/test_installer_wizard.py tests/test_wifi_menu_dividers.py tests/test_glass_presets.py tests/test_multilanguage.py (280 passed); pytest tests/test_cli.py (91 passed)",
+      "command": "tests/test_installer_wizard.py::test_native_wizard_navigation_preserves_choices_and_waits_for_completion (both editions passed)",
       "result": "passed"
     },
     {
-      "command": "Golden Gate pytest tests (127 passed)",
+      "command": "tests/test_release_update.py tests/test_system_menu_style.py tests/test_multilanguage.py (191 passed)",
       "result": "passed"
     },
     {
-      "command": "Install each edition in an individual KDE neon 6.8.1 Wayland overlay. Exercise Appearance, About, and Control Center. Capture File, Edit, and Search in Kate. Decode the two final GIFs and verify the unchanged footage frame by frame.",
+      "command": "tests/test_rounded_corners_compat.py with the verified upstream archive (3 passed); tests/test_application_about.py (2 passed)",
       "result": "passed"
     },
     {
-      "command": "Compile Acrylic Glass against KWin 6.6.4 and 6.7.4 and in both neon 6.8.1 installs. Run test_acrylic_glass_x11_smoke.py (1 passed) and acrylic_glass_capture.py with --compositor x11 --identity org.gnome.Nautilus --expect changed (546240/614400 pixels changed).",
+      "command": "Installed panel menu in two disposable Plasma Wayland guests: checked painted width at scale 2 and badge presence with and without an update marker. Compared the Settings sidebar and traffic lights in both appearances.",
       "result": "passed"
     },
     {
-      "command": "Validate all local README image links, the three new contributor credits and showcase GIF hashes across 15 README languages per edition. Verify component ledger and edition screenshot provenance.",
-      "result": "passed"
-    },
-    {
-      "command": "pytest tests/test_personalization_settings.py tests/test_theme_switch.py::test_switch_step_removes_old_watcher_before_replacing_binary (6 passed in order)",
+      "command": "Compared About This Computer on the same guest desktop before and after installing each corner effect build and restarting the compositor; verified the active plasmashell window and captured its native edge.",
       "result": "passed"
     }
   ],
   "captures": [
     {
-      "path": "src/screenshots/previews/golden-gate-showcase-7cbc4316226f.gif",
-      "sha256": "7cbc4316226f6adc6889e4f78e6640c44461c6ff4340b4d0444f7d5decda1104",
+      "path": "src/screenshots/previews/golden-gate-about-edge-a3bdf81bd822.png",
+      "sha256": "a3bdf81bd822a40c6aae0c159e4622e9915e10f320d1f1f206fb95682f42f54f",
+      "reviewed": true
+    },
+    {
+      "path": "src/screenshots/previews/golden-gate-settings-sidebar-e26c3be30908.png",
+      "sha256": "e26c3be309081f413107ee3b61733a7c18114b4c7cff59ea826ef6b58a3b20cc",
       "reviewed": true
     }
   ],
-  "approval": "Maintainer approved the integrated candidate and the final Showcase recordings with Kate for paired publication.",
-  "source_sha256": "31a3b6970bfcdc0e2d5e59fd043451421cc254b45ccee21fff34350309740600"
+  "approval": "Maintainer approved the reviewed paired release after the About This Computer edge comparison.",
+  "source_sha256": "e5fb9f26b313f9d40bf7cf0caab19d091195e82ce952f73f5fd881eef577482d"
 }
