@@ -150,7 +150,7 @@
 غيّر لون شريط Dock من إعدادات المظهر، ثم افتح معلومات الكمبيوتر من شريط القوائم وبدّل بين المظهر الفاتح والداكن من مركز التحكم.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-desktop-tour-0c5f5a97e7cd.gif" alt="جولة في سطح المكتب" width="1092">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-78286415068a.gif" alt="جولة في سطح المكتب" width="1092">
 </p>
 
 <br>

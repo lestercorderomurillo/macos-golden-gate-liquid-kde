@@ -150,7 +150,7 @@
 Измените оттенок Dock в настройках оформления, откройте сведения о компьютере из строки меню и переключите светлую и тёмную темы в Пункте управления.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-desktop-tour-0c5f5a97e7cd.gif" alt="Обзор рабочего стола" width="1092">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-78286415068a.gif" alt="Обзор рабочего стола" width="1092">
 </p>
 
 <br>
