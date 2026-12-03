@@ -4814,7 +4814,7 @@
   },
   "desktop_tour": {
     "edition": "golden-gate",
-    "source_commit": "9807d2880c120ea4f2e79189805faa0d1de6fd31",
+    "source_commit": "520468c3af8415451fa0742d2b77bd7bae3647be",
     "capture_environment": "Full-suite KDE neon Wayland VM, 1920×1080 at 125%, lossless QEMU scanout",
     "wallpaper": [
       {
@@ -4822,90 +4822,112 @@
         "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
       }
     ],
-    "path": "previews/golden-gate-desktop-tour-9dfa216e3f21.gif",
-    "sha256": "9dfa216e3f2199b86601be49c5d34b201bc05b660a44386287f99c0cd0e6cca9",
+    "path": "previews/golden-gate-desktop-tour-848d678028c8.gif",
+    "sha256": "848d678028c8899a76e348caabff2eb60e7a64d56822b42834f9194346b1d126",
     "size": [
       1280,
       720
     ],
-    "frames": 461,
-    "duration_seconds": 42.75,
+    "frames": 777,
+    "duration_seconds": 54.76,
     "scenes": [
       {
-        "scene": "Desktop",
-        "seconds": 0.238,
-        "mode": "light"
+        "scene": "light original",
+        "seconds": 1.25,
+        "mode": "light",
+        "icon_style": "regular",
+        "tint": "blue"
       },
       {
-        "scene": "Appearance",
-        "seconds": 3.795,
-        "mode": "light"
+        "scene": "light dark",
+        "seconds": 4.896,
+        "mode": "light",
+        "icon_style": "dark",
+        "tint": "blue"
       },
       {
-        "scene": "glass",
-        "seconds": 6.982,
-        "mode": "light"
+        "scene": "light clear",
+        "seconds": 8.206,
+        "mode": "light",
+        "icon_style": "clear",
+        "tint": "blue"
       },
       {
-        "scene": "yellow",
-        "seconds": 10.201,
-        "mode": "light"
+        "scene": "light glass",
+        "seconds": 11.871,
+        "mode": "light",
+        "icon_style": "glass",
+        "tint": "blue"
       },
       {
-        "scene": "red",
-        "seconds": 13.082,
-        "mode": "light"
+        "scene": "light yellow",
+        "seconds": 15.562,
+        "mode": "light",
+        "icon_style": "glass",
+        "tint": "yellow"
       },
       {
-        "scene": "dark",
-        "seconds": 15.672,
-        "mode": "light"
+        "scene": "light red",
+        "seconds": 19.156,
+        "mode": "light",
+        "icon_style": "glass",
+        "tint": "red"
       },
       {
-        "scene": "clear",
-        "seconds": 18.238,
-        "mode": "light"
+        "scene": "About from menu",
+        "seconds": 22.183,
+        "mode": "light",
+        "icon_style": "glass",
+        "tint": "red"
       },
       {
-        "scene": "regular",
-        "seconds": 20.771,
-        "mode": "light"
+        "scene": "About in Dark",
+        "seconds": 29.428,
+        "mode": "dark",
+        "icon_style": "glass",
+        "tint": "red"
       },
       {
-        "scene": "blue",
-        "seconds": 22.759,
-        "mode": "light"
+        "scene": "dark red",
+        "seconds": 33.836,
+        "mode": "dark",
+        "icon_style": "glass",
+        "tint": "red"
       },
       {
-        "scene": "About This Computer",
-        "seconds": 24.409,
-        "mode": "light"
+        "scene": "dark yellow",
+        "seconds": 38.836,
+        "mode": "dark",
+        "icon_style": "glass",
+        "tint": "yellow"
       },
       {
-        "scene": "Control Center",
-        "seconds": 27.596,
-        "mode": "light"
+        "scene": "dark blue",
+        "seconds": 42.536,
+        "mode": "dark",
+        "icon_style": "glass",
+        "tint": "blue"
       },
       {
-        "scene": "About in dark",
-        "seconds": 32.521,
-        "mode": "dark"
+        "scene": "dark regular",
+        "seconds": 46.157,
+        "mode": "dark",
+        "icon_style": "regular",
+        "tint": "blue"
       },
       {
-        "scene": "Control Center",
-        "seconds": 35.117,
-        "mode": "dark"
-      },
-      {
-        "scene": "About in light",
-        "seconds": 39.913,
-        "mode": "light"
-      },
-      {
-        "scene": "Desktop restored",
-        "seconds": 41.633,
-        "mode": "light"
+        "scene": "light original restored",
+        "seconds": 54.404,
+        "mode": "light",
+        "icon_style": "regular",
+        "tint": "blue"
       }
-    ]
+    ],
+    "pointer": {
+      "theme": "MacTahoeLiquidKde",
+      "source": "Installed left_ptr artwork composited at the guest input coordinates using its native hotspot",
+      "height_at_1280": 28,
+      "distinct_sampled_positions": 150
+    }
   }
 }

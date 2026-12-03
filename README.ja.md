@@ -150,7 +150,7 @@
 外観設定で Dock の色を変え、メニューバーからコンピューターの情報を開いたまま、コントロールセンターでライトとダークを切り替えます。
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="デスクトップツアー" width="1092">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-848d678028c8.gif" alt="デスクトップツアー" width="1092">
 </p>
 
 <details>

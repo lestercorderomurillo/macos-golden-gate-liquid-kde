@@ -150,7 +150,7 @@ Code contributors and issue reporters across Tahoe and Golden Gate:
 Change the Dock tint in Appearance, then open About This Computer from the menu bar and switch between light and dark in Control Center.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Desktop tour" width="1092">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-848d678028c8.gif" alt="Desktop tour" width="1092">
 </p>
 
 <details>
