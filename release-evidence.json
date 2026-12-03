@@ -1,18 +1,18 @@
 {
-  "version": "0.91.5",
+  "version": "0.91.6",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Installer and Settings navigation, real shader preview, per-component gradients, slider layout and system menu app updates.",
+  "scope": "Installer and Settings icon appearance, shared macOS selectors, compact installation progress and localized application update counts.",
   "checks": [
     {
-      "command": "tests/test_installer_wizard.py -k native_wizard_navigation_preserves_choices (both editions passed).",
+      "command": "Shared installer wizard navigation and icon appearance transitions passed for Golden Gate in KDE neon.",
       "result": "passed"
     },
     {
-      "command": "tests/test_glass_presets.py -k gradient_targets_only_selected_component (both editions passed).",
+      "command": "tests/test_release_workflow.py and tests/test_release_update.py passed.",
       "result": "passed"
     },
     {
-      "command": "Installed the candidate in KDE neon and verified ten gallery images and their documentation references for this edition.",
+      "command": "Verified the published Tahoe source archive version, pinned commit and SHA-256.",
       "result": "passed"
     }
   ],
@@ -68,6 +68,6 @@
       "reviewed": true
     }
   ],
-  "approval": "Maintainer approved the final Tahoe and Golden Gate photo sheets and requested publication of both releases.",
-  "source_sha256": "b0fa8f0e04843f5bf92e4dba83ef2f573a1875049ddd1222df5b53befc4f62b4"
+  "approval": "The maintainer approved the icon selector previews and requested recommended publication of the accumulated changes in both editions.",
+  "source_sha256": "3a4026f99e4c597a3e8e7d52356f962e22e061f74c11be1ffd0c99a3860ff2d6"
 }
