@@ -4814,7 +4814,7 @@
   },
   "desktop_tour": {
     "edition": "golden-gate",
-    "source_commit": "a9045c055b78b6c057dde3b0583375d8a8620f5e",
+    "source_commit": "d160b36c1867c02b488cd02b9340656432f19515",
     "capture_environment": "Full-suite KDE neon Wayland VM, 1920×1080 at 125%, lossless QEMU scanout",
     "wallpaper": [
       {
@@ -4822,102 +4822,102 @@
         "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
       }
     ],
-    "path": "previews/golden-gate-desktop-tour-4564052eac67.gif",
-    "sha256": "4564052eac674628c1c7d4f68cfb12a71fd5a7ca201a352ae74b11c7e9b0f155",
+    "path": "previews/golden-gate-desktop-tour-0c5f5a97e7cd.gif",
+    "sha256": "0c5f5a97e7cd81e404c3de0889cd2f1762c2383a0eb99ccb51c4af83f39f35b4",
     "size": [
       1280,
       720
     ],
-    "frames": 792,
-    "duration_seconds": 55.95,
+    "frames": 1346,
+    "duration_seconds": 89.74,
     "scenes": [
       {
         "scene": "light original",
-        "seconds": 1.25,
+        "seconds": 4.626,
         "mode": "light",
         "icon_style": "regular",
         "tint": "blue"
       },
       {
         "scene": "light dark",
-        "seconds": 4.88,
+        "seconds": 10.861,
         "mode": "light",
         "icon_style": "dark",
         "tint": "blue"
       },
       {
         "scene": "light clear",
-        "seconds": 8.521,
+        "seconds": 17.082,
         "mode": "light",
         "icon_style": "clear",
         "tint": "blue"
       },
       {
         "scene": "light glass",
-        "seconds": 12.173,
+        "seconds": 23.29,
         "mode": "light",
         "icon_style": "glass",
         "tint": "blue"
       },
       {
         "scene": "light yellow",
-        "seconds": 15.798,
+        "seconds": 30.537,
         "mode": "light",
         "icon_style": "glass",
         "tint": "yellow"
       },
       {
         "scene": "light red",
-        "seconds": 19.871,
+        "seconds": 37.759,
         "mode": "light",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "About from menu",
-        "seconds": 22.87,
+        "seconds": 45.001,
         "mode": "light",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "About in Dark",
-        "seconds": 30.257,
+        "seconds": 55.101,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "dark red",
-        "seconds": 34.739,
+        "seconds": 60.944,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "dark yellow",
-        "seconds": 39.739,
+        "seconds": 68.141,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "yellow"
       },
       {
         "scene": "dark blue",
-        "seconds": 43.44,
+        "seconds": 75.451,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "blue"
       },
       {
         "scene": "dark regular",
-        "seconds": 47.061,
+        "seconds": 81.639,
         "mode": "dark",
         "icon_style": "regular",
         "tint": "blue"
       },
       {
         "scene": "light original restored",
-        "seconds": 55.587,
+        "seconds": 89.685,
         "mode": "light",
         "icon_style": "regular",
         "tint": "blue"
@@ -4926,8 +4926,7 @@
     "pointer": {
       "theme": "MacTahoeLiquidKde",
       "source": "Installed left_ptr artwork composited at the guest input coordinates using its native hotspot",
-      "height_at_1280": 28,
-      "distinct_sampled_positions": 151
+      "height_at_1280": 28
     },
     "dock": {
       "about_skip_taskbar": true,
@@ -4937,7 +4936,7 @@
           312,
           662,
           963,
-          710
+          708
         ],
         "changed_pixels_before_gif_encoding": 0
       }
