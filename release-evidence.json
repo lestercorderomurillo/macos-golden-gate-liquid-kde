@@ -1,26 +1,20 @@
 {
-  "version": "0.91.8",
+  "version": "0.91.9",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Settings inline updates, Dock sections, glass material anchors, media control spacing, installer artwork, Window and Help menus, panel contrast and Finder outlines.",
+  "scope": "Global desktop widget dimming, removal of per-widget material controls and legacy optics overrides.",
   "checks": [
     {
-      "command": "Tahoe glass preset and translation tests (227 passed).",
-      "result": "passed"
-    },
-    {
-      "command": "Installer preference round trip across privilege escalation (1 passed).",
-      "result": "passed"
-    },
-    {
-      "command": "Tahoe component manifest verification and git diff --check across both editions.",
-      "result": "passed"
-    },
-    {
-      "command": "Published Tahoe release, archive version, immutable commit and SHA-256 verified.",
+      "command": "pytest -q tests/test_desktop_widgets.py (9 passed)",
       "result": "passed"
     }
   ],
-  "captures": [],
-  "approval": "Maintainer requested release of the accumulated Settings changes and work from the other agents.",
-  "source_sha256": "467b21fd5a29c3086422d227a34b5883543a3bb12d37ffe2b8d234e690977648"
+  "captures": [
+    {
+      "path": "docs/evidence/widget-dimming-0b84f71b941b.png",
+      "sha256": "0b84f71b941bbc7dae5ca636c9d6f6dbbabd9771d9cf7d7a0a9ea008da26f8ae",
+      "reviewed": true
+    }
+  ],
+  "approval": "Maintainer explicitly approved the captured installer selector and requested paired publication.",
+  "source_sha256": "8de8aeb8bdb0a23ff84192638f48e14e520a544c4e5cbf0ce97c85cf54a73889"
 }
