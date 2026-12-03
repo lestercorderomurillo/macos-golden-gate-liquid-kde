@@ -4814,7 +4814,7 @@
   },
   "desktop_tour": {
     "edition": "golden-gate",
-    "source_commit": "a7ba4ee6e30e57ec80191441ae7a79db055bb917",
+    "source_commit": "22eb631737df85b73c26ccb0df9735c1df2ae5ba",
     "capture_environment": "Full-suite KDE neon Wayland VM, 1920×1080 at 125%, lossless QEMU scanout",
     "wallpaper": [
       {
@@ -4822,102 +4822,123 @@
         "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
       }
     ],
-    "path": "previews/golden-gate-desktop-tour-78286415068a.gif",
-    "sha256": "78286415068a96daaa460bd4a8f0fe66519b0e81b995a7482466ced8b8e6d243",
+    "path": "previews/golden-gate-showcase-7cbc4316226f.gif",
+    "sha256": "7cbc4316226f6adc6889e4f78e6640c44461c6ff4340b4d0444f7d5decda1104",
     "size": [
       1280,
       720
     ],
-    "frames": 1350,
-    "duration_seconds": 90.0,
+    "frames": 1302,
+    "duration_seconds": 86.8,
     "scenes": [
       {
         "scene": "light original",
-        "seconds": 4.622,
+        "seconds": 3.512,
+        "mode": "light",
+        "icon_style": "regular",
+        "tint": "blue"
+      },
+      {
+        "scene": "Kate menu: File",
+        "seconds": 6.83,
+        "mode": "light",
+        "icon_style": "regular",
+        "tint": "blue"
+      },
+      {
+        "scene": "Kate menu: Edit",
+        "seconds": 10.048,
+        "mode": "light",
+        "icon_style": "regular",
+        "tint": "blue"
+      },
+      {
+        "scene": "Kate menu: Search",
+        "seconds": 13.264,
         "mode": "light",
         "icon_style": "regular",
         "tint": "blue"
       },
       {
         "scene": "light dark",
-        "seconds": 11.362,
+        "seconds": 21.31,
         "mode": "light",
         "icon_style": "dark",
         "tint": "blue"
       },
       {
         "scene": "light clear",
-        "seconds": 17.623,
+        "seconds": 26.97,
         "mode": "light",
         "icon_style": "clear",
         "tint": "blue"
       },
       {
         "scene": "light glass",
-        "seconds": 24.042,
+        "seconds": 32.054,
         "mode": "light",
         "icon_style": "glass",
         "tint": "blue"
       },
       {
         "scene": "light yellow",
-        "seconds": 31.246,
+        "seconds": 37.763,
         "mode": "light",
         "icon_style": "glass",
         "tint": "yellow"
       },
       {
         "scene": "light red",
-        "seconds": 38.524,
+        "seconds": 43.511,
         "mode": "light",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "About from menu",
-        "seconds": 45.719,
+        "seconds": 49.679,
         "mode": "light",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "About in Dark",
-        "seconds": 55.803,
+        "seconds": 58.83,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "dark red",
-        "seconds": 61.631,
+        "seconds": 63.57,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "red"
       },
       {
         "scene": "dark yellow",
-        "seconds": 68.876,
+        "seconds": 69.248,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "yellow"
       },
       {
         "scene": "dark blue",
-        "seconds": 75.999,
+        "seconds": 74.941,
         "mode": "dark",
         "icon_style": "glass",
         "tint": "blue"
       },
       {
         "scene": "dark regular",
-        "seconds": 82.146,
+        "seconds": 80.046,
         "mode": "dark",
         "icon_style": "regular",
         "tint": "blue"
       },
       {
         "scene": "light original restored",
-        "seconds": 89.964,
+        "seconds": 86.763,
         "mode": "light",
         "icon_style": "regular",
         "tint": "blue"

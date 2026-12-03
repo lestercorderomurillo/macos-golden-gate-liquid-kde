@@ -1,20 +1,6 @@
 # Installer testing
 
-**v0.88.19**. The installer and Liquid KDE Settings appear separately in the Dock with distinct icons. [Dock qualification](release-evidence.json).
-
-**v0.88.15**. After replacing the top panel, the installer reloads the saved layout so the retired KDE notification widget stops displaying duplicate banners. [Installer qualification](release-evidence.json).
-
-**v0.88.13**. Golden Gate pins the shared Dock upgrade and Control Center blur fixes with complete installer error translations. [Qualification and limits](release-evidence.json).
-
-**v0.88.12**. Golden Gate includes the shared keep-layout Dock repair and the default-on Control Center backdrop blur switch in the installer and Theme Settings.
-
-**v0.88.10**. Verified the Golden Gate pin against the published Tahoe archive containing the Dock and Apple menu fixes. The shared desktop behavior was checked on Tahoe with KDE neon Wayland.
-
-**v0.88.8**. Verified fresh Golden Gate defaults on Fedora 45, the upgrade from v0.88.2 on KDE neon, installed light and dark panel ink, and global-theme names. [Installer qualification](release-evidence.json).
-
-**v0.88.7**. Both editions completed Kubuntu installer stress runs with zero final-check warnings, including interrupted dependency installation, unsynchronized time and a sleeping display. [Installer stress evidence](release-evidence.json).
-
-**v0.88.5**. All 15 desktop widgets have startup and dependency coverage across Plasma 6.6–6.8, X11 and Wayland. [Tested distributions, versions and limits](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.88.5/release-evidence.json).
+**v0.91.1**. The paired release passed 280 installer, material, Wi-Fi and localization tests, 91 CLI tests and 127 Golden Gate repository tests. Both editions installed successfully in disposable KDE neon Wayland guests running KWin 6.8.1. Acrylic Glass compiled against KWin 6.6.4, 6.7.4 and 6.8.1. An isolated KWin 6.7.4 X11 render changed 546,240 of 614,400 pixels with the effect enabled. [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
