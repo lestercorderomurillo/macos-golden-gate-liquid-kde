@@ -142,23 +142,23 @@ Contributeurs au code et personnes signalant des bogues dans Tahoe et Golden Gat
 
 ![Fonctionnalités et captures](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Dock multicolore
+### Visite du bureau
 
-Accordez la teinte des icônes du Dock à votre bureau.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="Dock Golden Gate montrant des icônes multicolores en mode clair et sombre, puis en vélo à travers les teintes de l&#x27;arc-en-ciel" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Accédez aux menus de l’application active depuis la barre du haut.
+Changez la teinte du Dock dans Apparence, ouvrez les informations système depuis la barre des menus, puis passez du clair au sombre dans le centre de contrôle.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modes clair et sombre" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Visite du bureau" width="1092">
 </p>
+
+<details>
+<summary>Autres fonctions de la barre des menus</summary>
+
+- [Calendrier](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Ouvrez l’horloge pour afficher le calendrier du mois.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Connectez vos appareils associés et vérifiez leur batterie.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Consultez les réseaux disponibles et l’état de la connexion.
+- [Batterie](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Vérifiez le niveau de la batterie et son état de charge.
+
+</details>
 
 <br>
 
@@ -178,16 +178,6 @@ Ouvrez Apps depuis le Dock pour rechercher une application par son nom, lancer u
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Modes clair et sombre" width="1092">
-</p>
-
-<br>
-
-### Centre de contrôle
-
-Réglez le Wi-Fi, le son et la luminosité dans un seul menu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Centre de contrôle · Modes clair et sombre" width="360">
 </p>
 
 <br>
@@ -212,70 +202,12 @@ Parcourez vos fichiers dans une fenêtre de style Finder.
 
 <br>
 
-### Calendrier
-
-Ouvrez l’horloge pour afficher le calendrier du mois.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendrier · Modes clair et sombre" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Connectez vos appareils associés et vérifiez leur batterie.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modes clair et sombre" width="620">
-</p>
-
-### Wi-Fi
-
-Consultez les réseaux disponibles et l’état de la connexion.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modes clair et sombre" width="328">
-</p>
-
-<br>
-
-### Batterie
-
-Vérifiez le niveau de la batterie et son état de charge.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batterie · Modes clair et sombre" width="620">
-</p>
-
-<br>
-
 ### Historique du presse-papiers
 
 Passez des apps au presse-papiers dans le même menu pour retrouver et réutiliser le texte et les images copiés.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historique du presse-papiers · Modes clair et sombre" width="1092">
-</p>
-
-<br>
-
-### Informations sur le système
-
-Consultez les détails du matériel, des logiciels et du thème.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Informations sur le système · Modes clair et sombre" width="392">
-</p>
-
-<br>
-
-### Thème Plasma
-
-Les menus et les fenêtres contextuelles suivent le thème clair ou sombre.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Thème Plasma · Modes clair et sombre" width="620">
 </p>
 
 <br>

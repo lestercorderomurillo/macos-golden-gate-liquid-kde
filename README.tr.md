@@ -145,23 +145,23 @@ Tahoe ve Golden Gate'daki kod katılımcıları ve gazeteci yayınları:
 
 ![Özellikler ve ekran görüntüleri](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Çok Renkli Dock
+### Masaüstü turu
 
-Dock simgelerinin rengini masaüstünüze uydurun.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="Golden Gate Dock, ışık ve karanlık modunda çok renkli simgeler gösterir, sonra gökkuşağı renklerini tararken bisikletle" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Etkin uygulamanın menülerine üst çubuktan erişin.
+Görünüm ayarlarında Dock rengini değiştirin, menü çubuğundan bilgisayar bilgilerini açın ve Denetim Merkezi’nde açık ve koyu modlar arasında geçiş yapın.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Açık ve koyu modlar" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Masaüstü turu" width="1092">
 </p>
+
+<details>
+<summary>Diğer menü çubuğu özellikleri</summary>
+
+- [Takvim](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Aylık takvimi görmek için saati açın.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Eşleştirilmiş cihazları bağlayın ve pil düzeylerini kontrol edin.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Kullanılabilir ağları ve bağlantı durumunu görün.
+- [Batarya](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Pil düzeyini ve şarj durumunu kontrol edin.
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@ Ada göre aramak, sık kullanılan bir uygulamayı açmak veya kategorilere ızg
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Açık ve koyu modlar" width="1092">
-</p>
-
-<br>
-
-### Kontrol Merkezi
-
-Wi-Fi, ses ve parlaklığı tek menüden ayarlayın.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Kontrol Merkezi · Açık ve koyu modlar" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@ Dosyalarınızı Finder tarzı bir pencerede inceleyin.
 
 <br>
 
-### Takvim
-
-Aylık takvimi görmek için saati açın.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Takvim · Açık ve koyu modlar" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Eşleştirilmiş cihazları bağlayın ve pil düzeylerini kontrol edin.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Açık ve koyu modlar" width="620">
-</p>
-
-### Wi-Fi
-
-Kullanılabilir ağları ve bağlantı durumunu görün.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Açık ve koyu modlar" width="328">
-</p>
-
-<br>
-
-### Batarya
-
-Pil düzeyini ve şarj durumunu kontrol edin.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batarya · Açık ve koyu modlar" width="620">
-</p>
-
-<br>
-
 ### Pano geçmişi
 
 Kopyaladığınız metin ve görselleri bulup yeniden kullanmak için aynı menüde uygulamalardan panoya geçin.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Pano geçmişi · Açık ve koyu modlar" width="1092">
-</p>
-
-<br>
-
-### Sistem Bilgisi
-
-Donanım, yazılım ve tema ayrıntılarını görüntüleyin.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Sistem Bilgisi · Açık ve koyu modlar" width="392">
-</p>
-
-<br>
-
-### Plasma teması
-
-Menüler ve açılır pencereler açık veya koyu temayı izler.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma teması · Açık ve koyu modlar" width="620">
 </p>
 
 <br>

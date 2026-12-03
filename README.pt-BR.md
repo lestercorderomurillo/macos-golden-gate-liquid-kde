@@ -142,23 +142,23 @@ Colaboradores de código e pessoas que relatam problemas no Tahoe e Golden Gate:
 
 ![Recursos e capturas](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Dock multicolorido
+### Tour pela área de trabalho
 
-Combine a cor dos ícones do Dock com sua área de trabalho.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="Golden Gate Dock mostrando ícones multicolores em modo claro e escuro, depois ciclismo através de tons do arco-íris" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Acesse os menus do aplicativo ativo pela barra superior.
+Mude a cor do Dock em Aparência, abra as informações do computador na barra de menus e alterne entre os modos claro e escuro na Central de Controle.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modos claro e escuro" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Tour pela área de trabalho" width="1092">
 </p>
+
+<details>
+<summary>Mais recursos da barra de menus</summary>
+
+- [Calendário](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Abra o relógio para ver o calendário do mês.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Conecte dispositivos pareados e confira o nível da bateria de cada um.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Veja as redes disponíveis e o estado da conexão.
+- [Bateria](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Confira o nível da bateria e o estado de carregamento.
+
+</details>
 
 <br>
 
@@ -178,16 +178,6 @@ Abra Apps pelo Dock para buscar por nome, abrir um aplicativo favorito ou explor
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Modos claro e escuro" width="1092">
-</p>
-
-<br>
-
-### Centro de Controle
-
-Ajuste o Wi-Fi, o som e o brilho em um só menu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Centro de Controle · Modos claro e escuro" width="360">
 </p>
 
 <br>
@@ -212,70 +202,12 @@ Navegue pelos arquivos em uma janela no estilo Finder.
 
 <br>
 
-### Calendário
-
-Abra o relógio para ver o calendário do mês.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendário · Modos claro e escuro" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Conecte dispositivos pareados e confira o nível da bateria de cada um.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modos claro e escuro" width="620">
-</p>
-
-### Wi-Fi
-
-Veja as redes disponíveis e o estado da conexão.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modos claro e escuro" width="328">
-</p>
-
-<br>
-
-### Bateria
-
-Confira o nível da bateria e o estado de carregamento.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Bateria · Modos claro e escuro" width="620">
-</p>
-
-<br>
-
 ### Histórico da área de transferência
 
 Alterne de Apps para a área de transferência no mesmo menu para encontrar e reutilizar textos e imagens copiados.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Histórico da área de transferência · Modos claro e escuro" width="1092">
-</p>
-
-<br>
-
-### Informações do sistema
-
-Confira os detalhes do hardware, do software e do tema.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Informações do sistema · Modos claro e escuro" width="392">
-</p>
-
-<br>
-
-### Tema Plasma
-
-Os menus e as janelas pop-up acompanham o tema claro ou escuro.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modos claro e escuro" width="620">
 </p>
 
 <br>

@@ -145,23 +145,23 @@
 
 ![기능 및 스크린샷](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### 멀티컬러 Dock
+### 데스크톱 둘러보기
 
-Dock 아이콘 색상을 바탕 화면에 맞춰 바꿀 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="골든 게이트 도크는 다채로운 아이콘을 밝고 어두운 모드로 보여주며, 그 다음 무지개 색상을 통해 자전거를 타고" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-상단 막대에서 현재 앱의 메뉴를 열 수 있습니다.
+모양 설정에서 Dock 색상을 바꾸고 메뉴 막대에서 컴퓨터 정보를 연 다음, 제어 센터에서 라이트 모드와 다크 모드를 전환합니다.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · 밝은 모드와 어두운 모드" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="데스크톱 둘러보기" width="1092">
 </p>
+
+<details>
+<summary>메뉴 막대의 다른 기능</summary>
+
+- [달력](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — 시계를 열면 월간 달력이 표시됩니다.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — 페어링된 기기를 연결하고 배터리 잔량을 확인할 수 있습니다.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — 사용 가능한 네트워크와 연결 상태를 확인할 수 있습니다.
+- [배터리](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — 배터리 잔량과 충전 상태를 확인할 수 있습니다.
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@ Dock에서 Apps를 열어 이름으로 검색하거나 즐겨찾는 앱을 실�
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · 밝은 모드와 어두운 모드" width="1092">
-</p>
-
-<br>
-
-### 제어 센터
-
-한 메뉴에서 Wi-Fi, 음량, 밝기를 조절할 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="제어 센터 · 밝은 모드와 어두운 모드" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@ Finder 스타일의 창에서 파일을 탐색할 수 있습니다.
 
 <br>
 
-### 달력
-
-시계를 열면 월간 달력이 표시됩니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="달력 · 밝은 모드와 어두운 모드" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-페어링된 기기를 연결하고 배터리 잔량을 확인할 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · 밝은 모드와 어두운 모드" width="620">
-</p>
-
-### Wi-Fi
-
-사용 가능한 네트워크와 연결 상태를 확인할 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · 밝은 모드와 어두운 모드" width="328">
-</p>
-
-<br>
-
-### 배터리
-
-배터리 잔량과 충전 상태를 확인할 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="배터리 · 밝은 모드와 어두운 모드" width="620">
-</p>
-
-<br>
-
 ### 클립보드 기록
 
 같은 메뉴에서 앱 보기와 클립보드 사이를 전환해 복사한 텍스트와 이미지를 찾아 다시 사용할 수 있습니다.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="클립보드 기록 · 밝은 모드와 어두운 모드" width="1092">
-</p>
-
-<br>
-
-### 시스템 정보
-
-하드웨어, 소프트웨어 및 테마 정보를 확인할 수 있습니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="시스템 정보 · 밝은 모드와 어두운 모드" width="392">
-</p>
-
-<br>
-
-### Plasma 테마
-
-메뉴와 팝업에 밝은 테마 또는 어두운 테마가 적용됩니다.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma 테마 · 밝은 모드와 어두운 모드" width="620">
 </p>
 
 <br>

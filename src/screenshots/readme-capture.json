@@ -4811,5 +4811,101 @@
         "settled_seconds": 3.195
       }
     }
+  },
+  "desktop_tour": {
+    "edition": "golden-gate",
+    "source_commit": "9807d2880c120ea4f2e79189805faa0d1de6fd31",
+    "capture_environment": "Full-suite KDE neon Wayland VM, 1920×1080 at 125%, lossless QEMU scanout",
+    "wallpaper": [
+      {
+        "screen": 0,
+        "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
+      }
+    ],
+    "path": "previews/golden-gate-desktop-tour-9dfa216e3f21.gif",
+    "sha256": "9dfa216e3f2199b86601be49c5d34b201bc05b660a44386287f99c0cd0e6cca9",
+    "size": [
+      1280,
+      720
+    ],
+    "frames": 461,
+    "duration_seconds": 42.75,
+    "scenes": [
+      {
+        "scene": "Desktop",
+        "seconds": 0.238,
+        "mode": "light"
+      },
+      {
+        "scene": "Appearance",
+        "seconds": 3.795,
+        "mode": "light"
+      },
+      {
+        "scene": "glass",
+        "seconds": 6.982,
+        "mode": "light"
+      },
+      {
+        "scene": "yellow",
+        "seconds": 10.201,
+        "mode": "light"
+      },
+      {
+        "scene": "red",
+        "seconds": 13.082,
+        "mode": "light"
+      },
+      {
+        "scene": "dark",
+        "seconds": 15.672,
+        "mode": "light"
+      },
+      {
+        "scene": "clear",
+        "seconds": 18.238,
+        "mode": "light"
+      },
+      {
+        "scene": "regular",
+        "seconds": 20.771,
+        "mode": "light"
+      },
+      {
+        "scene": "blue",
+        "seconds": 22.759,
+        "mode": "light"
+      },
+      {
+        "scene": "About This Computer",
+        "seconds": 24.409,
+        "mode": "light"
+      },
+      {
+        "scene": "Control Center",
+        "seconds": 27.596,
+        "mode": "light"
+      },
+      {
+        "scene": "About in dark",
+        "seconds": 32.521,
+        "mode": "dark"
+      },
+      {
+        "scene": "Control Center",
+        "seconds": 35.117,
+        "mode": "dark"
+      },
+      {
+        "scene": "About in light",
+        "seconds": 39.913,
+        "mode": "light"
+      },
+      {
+        "scene": "Desktop restored",
+        "seconds": 41.633,
+        "mode": "light"
+      }
+    ]
   }
 }

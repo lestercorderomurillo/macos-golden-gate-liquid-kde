@@ -145,23 +145,23 @@
 
 ![機能とスクリーンショット](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### マルチカラードック
+### デスクトップツアー
 
-Dock のアイコンをデスクトップに合う色に変更できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="ゴールデンゲートドックには,多彩なアイコンが光と暗黒モードで表示され,その後虹色を循環します" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-上部のバーから使用中のアプリのメニューを開けます。
+外観設定で Dock の色を変え、メニューバーからコンピューターの情報を開いたまま、コントロールセンターでライトとダークを切り替えます。
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · ライトモードとダークモード" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="デスクトップツアー" width="1092">
 </p>
+
+<details>
+<summary>その他のメニューバー機能</summary>
+
+- [カレンダー](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — 時計を開くと月間カレンダーが表示されます。
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — ペアリング済みの機器を接続し、電池残量を確認できます。
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — 利用可能なネットワークと接続状態を確認できます。
+- [バッテリー](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — バッテリー残量と充電状態を確認できます。
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@ Dock から「Apps」を開くと、名前で検索したり、お気に入り�
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · ライトモードとダークモード" width="1092">
-</p>
-
-<br>
-
-### 制御センター
-
-Wi-Fi、音量、明るさをひとつのメニューで調整できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="制御センター · ライトモードとダークモード" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@ Finder 風のウィンドウでファイルを閲覧できます。
 
 <br>
 
-### カレンダー
-
-時計を開くと月間カレンダーが表示されます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="カレンダー · ライトモードとダークモード" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-ペアリング済みの機器を接続し、電池残量を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · ライトモードとダークモード" width="620">
-</p>
-
-### Wi-Fi
-
-利用可能なネットワークと接続状態を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · ライトモードとダークモード" width="328">
-</p>
-
-<br>
-
-### バッテリー
-
-バッテリー残量と充電状態を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="バッテリー · ライトモードとダークモード" width="620">
-</p>
-
-<br>
-
 ### クリップボード履歴
 
 同じメニューでアプリからクリップボードに切り替え、コピーしたテキストや画像を探して再利用できます。
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="クリップボード履歴 · ライトモードとダークモード" width="1092">
-</p>
-
-<br>
-
-### システム情報
-
-ハードウェア、ソフトウェア、テーマの詳細を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="システム情報 · ライトモードとダークモード" width="392">
-</p>
-
-<br>
-
-### Plasma テーマ
-
-メニューやポップアップはライトテーマとダークテーマに対応します。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma テーマ · ライトモードとダークモード" width="620">
 </p>
 
 <br>

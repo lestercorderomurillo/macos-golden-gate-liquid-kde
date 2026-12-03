@@ -145,23 +145,23 @@ Współpracownicy kodów i reporterzy w Tahoe i Golden Gate:
 
 ![Funkcje i zdjęcia ekranu](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Wielokolorowy Dock
+### Przegląd pulpitu
 
-Dopasuj kolor ikon Docka do pulpitu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="Dock Golden Gate pokazujący wielofarebne ikony w trybie jasnym i ciemnym, a następnie rowerując przez odcienie tęczy" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Otwieraj menu aktywnej aplikacji z górnego paska.
+Zmień odcień Docka w ustawieniach wyglądu, otwórz informacje o komputerze z paska menu i przełącz jasny lub ciemny wygląd w centrum sterowania.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Tryb jasny i ciemny" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Przegląd pulpitu" width="1092">
 </p>
+
+<details>
+<summary>Więcej funkcji paska menu</summary>
+
+- [Kalendarz](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Otwórz zegar, aby wyświetlić kalendarz miesięczny.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Łącz się ze sparowanymi urządzeniami i sprawdzaj poziom ich baterii.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Sprawdź dostępne sieci i stan połączenia.
+- [Bateria](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Sprawdź poziom baterii i stan ładowania.
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@ Otwórz Apps w Docku, aby wyszukać aplikację po nazwie, uruchomić ulubioną a
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Tryb jasny i ciemny" width="1092">
-</p>
-
-<br>
-
-### Centrum sterowania
-
-Steruj siecią Wi-Fi, dźwiękiem i jasnością z jednego menu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Centrum sterowania · Tryb jasny i ciemny" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@ Przeglądaj pliki w oknie w stylu Findera.
 
 <br>
 
-### Kalendarz
-
-Otwórz zegar, aby wyświetlić kalendarz miesięczny.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Kalendarz · Tryb jasny i ciemny" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Łącz się ze sparowanymi urządzeniami i sprawdzaj poziom ich baterii.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Tryb jasny i ciemny" width="620">
-</p>
-
-### Wi-Fi
-
-Sprawdź dostępne sieci i stan połączenia.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Tryb jasny i ciemny" width="328">
-</p>
-
-<br>
-
-### Bateria
-
-Sprawdź poziom baterii i stan ładowania.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Bateria · Tryb jasny i ciemny" width="620">
-</p>
-
-<br>
-
 ### Historia schowka
 
 W tym samym menu przejdź z aplikacji do schowka, aby znaleźć i ponownie wykorzystać skopiowany tekst lub obrazy.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historia schowka · Tryb jasny i ciemny" width="1092">
-</p>
-
-<br>
-
-### Informacje o systemie
-
-Sprawdź szczegóły sprzętu, oprogramowania i motywu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Informacje o systemie · Tryb jasny i ciemny" width="392">
-</p>
-
-<br>
-
-### Motyw Plasma
-
-Menu i wyskakujące okna dopasowują się do jasnego lub ciemnego motywu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Motyw Plasma · Tryb jasny i ciemny" width="620">
 </p>
 
 <br>

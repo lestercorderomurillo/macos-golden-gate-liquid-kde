@@ -142,23 +142,23 @@ Colaboradores de código y personas que informan de errores en Tahoe y Golden Ga
 
 ![Funciones y capturas](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Dock multicolor
+### Recorrido por el escritorio
 
-Dale a los iconos del Dock el color de tu escritorio.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="El muelle de Golden Gate muestra iconos multicolores en modo claro y oscuro, luego recorre a través de los tonos del arco iris" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Accede a los menús de la aplicación activa desde la barra superior.
+Cambia el tinte del Dock en Apariencia. Desde la barra superior puedes abrir Acerca de este equipo y alternar entre claro y oscuro en el Centro de control.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Modos claro y oscuro" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Recorrido por el escritorio" width="1092">
 </p>
+
+<details>
+<summary>Más funciones de la barra superior</summary>
+
+- [Calendario](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Abre el reloj para consultar el calendario del mes.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Conecta tus dispositivos emparejados y consulta su batería.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Consulta las redes disponibles y el estado de la conexión.
+- [Batería](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Consulta el nivel de batería y el estado de carga.
+
+</details>
 
 <br>
 
@@ -178,16 +178,6 @@ Abre Apps desde el Dock para buscar por nombre, abrir una app favorita o explora
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Modos claro y oscuro" width="1092">
-</p>
-
-<br>
-
-### Centro de control
-
-Ajusta el Wi-Fi, el sonido y el brillo desde un solo menú.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Centro de control · Modos claro y oscuro" width="360">
 </p>
 
 <br>
@@ -212,70 +202,12 @@ Explora tus archivos en una ventana al estilo Finder.
 
 <br>
 
-### Calendario
-
-Abre el reloj para consultar el calendario del mes.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendario · Modos claro y oscuro" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Conecta tus dispositivos emparejados y consulta su batería.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modos claro y oscuro" width="620">
-</p>
-
-### Wi-Fi
-
-Consulta las redes disponibles y el estado de la conexión.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modos claro y oscuro" width="328">
-</p>
-
-<br>
-
-### Batería
-
-Consulta el nivel de batería y el estado de carga.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batería · Modos claro y oscuro" width="620">
-</p>
-
-<br>
-
 ### Historial del portapapeles
 
 Cambia de Apps al portapapeles en el mismo menú para buscar y reutilizar texto e imágenes que hayas copiado.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historial del portapapeles · Modos claro y oscuro" width="1092">
-</p>
-
-<br>
-
-### Información del sistema
-
-Consulta los detalles del hardware, el software y el tema.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Información del sistema · Modos claro y oscuro" width="392">
-</p>
-
-<br>
-
-### Tema Plasma
-
-Los menús y las ventanas emergentes siguen el tema claro u oscuro.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modos claro y oscuro" width="620">
 </p>
 
 <br>

@@ -142,23 +142,23 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
 
 ![功能与截图](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### 多彩 Dock
+### 桌面演示
 
-为程序坞图标选择与桌面相配的颜色。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="黄金门码头显示多色图标在光和黑暗模式下,然后通过彩虹色调进行自行车" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-从顶栏打开当前应用的菜单。
+在“外观”中更改程序坞的色调，从菜单栏打开“关于本机”，然后在控制中心切换浅色和深色模式。
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · 浅色与深色模式" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="桌面演示" width="1092">
 </p>
+
+<details>
+<summary>更多菜单栏功能</summary>
+
+- [历日](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — 点击时钟即可查看月历。
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — 连接已配对的设备并查看其剩余电量。
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — 查看可用网络和连接状态。
+- [电池](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — 查看电池电量和充电状态。
+
+</details>
 
 <br>
 
@@ -178,16 +178,6 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · 浅色与深色模式" width="1092">
-</p>
-
-<br>
-
-### 控制中心
-
-在同一菜单中调节无线网络、音量和亮度。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="控制中心 · 浅色与深色模式" width="360">
 </p>
 
 <br>
@@ -212,70 +202,12 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
 
 <br>
 
-### 历日
-
-点击时钟即可查看月历。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="历日 · 浅色与深色模式" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-连接已配对的设备并查看其剩余电量。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · 浅色与深色模式" width="620">
-</p>
-
-### Wi-Fi
-
-查看可用网络和连接状态。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · 浅色与深色模式" width="328">
-</p>
-
-<br>
-
-### 电池
-
-查看电池电量和充电状态。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="电池 · 浅色与深色模式" width="620">
-</p>
-
-<br>
-
 ### 剪贴板历史记录
 
 在同一菜单中从应用切换到剪贴板，查找并再次使用复制过的文本和图片。
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="剪贴板历史记录 · 浅色与深色模式" width="1092">
-</p>
-
-<br>
-
-### 系统信息
-
-查看硬件、软件和主题信息。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="系统信息 · 浅色与深色模式" width="392">
-</p>
-
-<br>
-
-### Plasma 主题
-
-菜单和弹窗跟随浅色或深色主题。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma 主题 · 浅色与深色模式" width="620">
 </p>
 
 <br>

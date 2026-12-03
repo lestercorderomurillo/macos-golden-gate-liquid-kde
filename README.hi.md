@@ -145,23 +145,23 @@
 
 ![विशेषताएं और स्क्रीनशॉट](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### बहुरंगी डॉक
+### डेस्कटॉप की झलक
 
-Dock के आइकन का रंग अपने डेस्कटॉप से मिलाएँ।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="गोल्डन गेट डॉक प्रकाश और अंधेरे मोड में बहुरंगी आइकन दिखा रहा है, फिर इंद्रधनुष रंगों के माध्यम से साइकिल चल रहा है" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-ऊपरी पट्टी से सक्रिय ऐप के मेन्यू खोलें।
+रूप-रंग की सेटिंग में Dock का रंग बदलें। मेन्यू बार से कंप्यूटर की जानकारी खोलें और कंट्रोल सेंटर से लाइट और डार्क मोड बदलें।
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · लाइट और डार्क मोड" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="डेस्कटॉप की झलक" width="1092">
 </p>
+
+<details>
+<summary>मेन्यू बार की अन्य सुविधाएँ</summary>
+
+- [कैलेंडर](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — महीने का कैलेंडर देखने के लिए घड़ी खोलें।
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — पेयर किए गए डिवाइस जोड़ें और उनकी बैटरी का स्तर देखें।
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — उपलब्ध नेटवर्क और कनेक्शन की स्थिति देखें।
+- [बैटरी](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — बैटरी का स्तर और चार्जिंग की स्थिति जाँचें।
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@ Dock के आइकन का रंग अपने डेस्कटॉप 
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · लाइट और डार्क मोड" width="1092">
-</p>
-
-<br>
-
-### नियंत्रण केंद्र
-
-एक ही मेन्यू से वाई-फ़ाई, आवाज़ और चमक नियंत्रित करें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="नियंत्रण केंद्र · लाइट और डार्क मोड" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@ Finder जैसी विंडो में अपनी फ़ाइलें
 
 <br>
 
-### कैलेंडर
-
-महीने का कैलेंडर देखने के लिए घड़ी खोलें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="कैलेंडर · लाइट और डार्क मोड" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-पेयर किए गए डिवाइस जोड़ें और उनकी बैटरी का स्तर देखें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · लाइट और डार्क मोड" width="620">
-</p>
-
-### Wi-Fi
-
-उपलब्ध नेटवर्क और कनेक्शन की स्थिति देखें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · लाइट और डार्क मोड" width="328">
-</p>
-
-<br>
-
-### बैटरी
-
-बैटरी का स्तर और चार्जिंग की स्थिति जाँचें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="बैटरी · लाइट और डार्क मोड" width="620">
-</p>
-
-<br>
-
 ### क्लिपबोर्ड इतिहास
 
 कॉपी किए गए टेक्स्ट और चित्रों को ढूँढने और फिर से इस्तेमाल करने के लिए उसी मेनू में Apps से क्लिपबोर्ड पर जाएँ।
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="क्लिपबोर्ड इतिहास · लाइट और डार्क मोड" width="1092">
-</p>
-
-<br>
-
-### सिस्टम सूचना
-
-हार्डवेयर, सॉफ़्टवेयर और थीम का विवरण देखें।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="सिस्टम सूचना · लाइट और डार्क मोड" width="392">
-</p>
-
-<br>
-
-### Plasma थीम
-
-मेन्यू और पॉप-अप चुनी हुई लाइट या डार्क थीम अपनाते हैं।
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma थीम · लाइट और डार्क मोड" width="620">
 </p>
 
 <br>

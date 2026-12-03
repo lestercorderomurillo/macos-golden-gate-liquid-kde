@@ -145,23 +145,23 @@
 
 ![الميزات والصور الشاشية](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Dock متعدد الألوان
+### جولة في سطح المكتب
 
-اختر لأيقونات Dock لونًا يناسب سطح المكتب.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="المرفأ من بوابة الذهبية يظهر رموز متعددة الألوان في وضع ضوء ومظلم، ثم الدراجة من خلال ألوان القوس قزح" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-افتح قوائم التطبيق النشط من الشريط العلوي.
+غيّر لون شريط Dock من إعدادات المظهر، ثم افتح معلومات الكمبيوتر من شريط القوائم وبدّل بين المظهر الفاتح والداكن من مركز التحكم.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · الوضعان الفاتح والداكن" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="جولة في سطح المكتب" width="1092">
 </p>
+
+<details>
+<summary>ميزات أخرى في شريط القوائم</summary>
+
+- [التقويم](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — افتح الساعة لعرض تقويم الشهر.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — اتصل بالأجهزة المقترنة وتحقق من مستوى بطارياتها.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — اعرض الشبكات المتاحة وحالة الاتصال.
+- [البطارية](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — تحقق من مستوى البطارية وحالة الشحن.
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · الوضعان الفاتح والداكن" width="1092">
-</p>
-
-<br>
-
-### مركز التحكم
-
-اضبط الشبكة اللاسلكية والصوت والسطوع من قائمة واحدة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="مركز التحكم · الوضعان الفاتح والداكن" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@
 
 <br>
 
-### التقويم
-
-افتح الساعة لعرض تقويم الشهر.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="التقويم · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-اتصل بالأجهزة المقترنة وتحقق من مستوى بطارياتها.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · الوضعان الفاتح والداكن" width="620">
-</p>
-
-### Wi-Fi
-
-اعرض الشبكات المتاحة وحالة الاتصال.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · الوضعان الفاتح والداكن" width="328">
-</p>
-
-<br>
-
-### البطارية
-
-تحقق من مستوى البطارية وحالة الشحن.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="البطارية · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<br>
-
 ### سجل الحافظة
 
 انتقل من التطبيقات إلى الحافظة في القائمة نفسها للعثور على النصوص والصور المنسوخة واستخدامها مجددًا.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="سجل الحافظة · الوضعان الفاتح والداكن" width="1092">
-</p>
-
-<br>
-
-### معلومات النظام
-
-اطّلع على تفاصيل الأجهزة والبرامج والسمة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="معلومات النظام · الوضعان الفاتح والداكن" width="392">
-</p>
-
-<br>
-
-### سمة Plasma
-
-تتبع القوائم والنوافذ المنبثقة السمة الفاتحة أو الداكنة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="سمة Plasma · الوضعان الفاتح والداكن" width="620">
 </p>
 
 <br>

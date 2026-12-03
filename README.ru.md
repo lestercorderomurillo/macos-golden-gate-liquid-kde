@@ -145,23 +145,23 @@
 
 ![Особенности и скриншоты](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
 
-### Многоцветная панель Dock
+### Обзор рабочего стола
 
-Подберите цвет значков Dock под рабочий стол.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-cb79eda877c7.gif" alt="Док Золотой Ворот, показывающий многоцветные иконы в светло-темном режиме, затем проходящий по колесам радуги" width="830">
-</p>
-
-<br>
-
-### Quickbar
-
-Открывайте меню активного приложения с верхней панели.
+Измените оттенок Dock в настройках оформления, откройте сведения о компьютере из строки меню и переключите светлую и тёмную темы в Пункте управления.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-quickbar-light-dark-1fe49c74f750.gif" alt="Quickbar · Светлый и тёмный режимы" width="830">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-9dfa216e3f21.gif" alt="Обзор рабочего стола" width="1092">
 </p>
+
+<details>
+<summary>Другие функции строки меню</summary>
+
+- [Календарь](src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif) — Нажмите на часы, чтобы открыть календарь на месяц.
+- [Bluetooth](src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif) — Подключайте сопряжённые устройства и проверяйте их заряд.
+- [Wi-Fi](src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif) — Просматривайте доступные сети и состояние подключения.
+- [Батарея](src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif) — Проверяйте уровень заряда батареи и состояние зарядки.
+
+</details>
 
 <br>
 
@@ -181,16 +181,6 @@
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Светлый и тёмный режимы" width="1092">
-</p>
-
-<br>
-
-### Центр управления
-
-Настраивайте Wi-Fi, звук и яркость в одном меню.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-control-center-light-dark-1ad41fdd339c.gif" alt="Центр управления · Светлый и тёмный режимы" width="360">
 </p>
 
 <br>
@@ -215,70 +205,12 @@
 
 <br>
 
-### Календарь
-
-Нажмите на часы, чтобы открыть календарь на месяц.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Календарь · Светлый и тёмный режимы" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Подключайте сопряжённые устройства и проверяйте их заряд.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Светлый и тёмный режимы" width="620">
-</p>
-
-### Wi-Fi
-
-Просматривайте доступные сети и состояние подключения.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Светлый и тёмный режимы" width="328">
-</p>
-
-<br>
-
-### Батарея
-
-Проверяйте уровень заряда батареи и состояние зарядки.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Батарея · Светлый и тёмный режимы" width="620">
-</p>
-
-<br>
-
 ### История буфера обмена
 
 Переключитесь с приложений на буфер обмена в том же меню, чтобы найти и снова использовать скопированный текст и изображения.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="История буфера обмена · Светлый и тёмный режимы" width="1092">
-</p>
-
-<br>
-
-### Информационная система
-
-Просматривайте сведения об оборудовании, программах и теме оформления.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-system-information-light-dark-b1fa68fd95b6.gif" alt="Информационная система · Светлый и тёмный режимы" width="392">
-</p>
-
-<br>
-
-### Тема Plasma
-
-Меню и всплывающие окна используют светлую или тёмную тему.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Тема Plasma · Светлый и тёмный режимы" width="620">
 </p>
 
 <br>
