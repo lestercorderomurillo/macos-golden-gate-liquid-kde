@@ -470,7 +470,7 @@ Proje referansları ve üçüncü taraf bileşenleri:
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** ve **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: Better Blur ve cam çatal: Akrilik Cam tarafından kullanılan akıntı kodu.
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`, panelleri renklemek için çevrimdışı bir paketle.
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` Liquid Glass masaüstü widgetlerinin toplu koleksiyonunu sağlar (GPL-3.0, lisansı dahil).
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [Fotoğraf widget](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) Masaüstünde fotoğraflar gösterir. [Otomatik Katı/Süper geçiş](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) Ekranda bir pencere açık olduğunda widgetleri cam'a çevirir.
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [Fotoğraf widget](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) Masaüstünde fotoğraflar gösterir. [Otomatik Katı/Süper geçiş](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) bir uygulama odaktayken Glass, masaüstü odaktayken Solid stilini kullanır.
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, KWin yuvarlak penceresi etkisi ev sahibi KWin SDK'ye karşı inşa edildi.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: alternatif kursor tasarım referansı.
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: SF Pro / SF Mono paketinin kaynağı.

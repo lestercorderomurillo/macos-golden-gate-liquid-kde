@@ -470,7 +470,7 @@ macOS 27 का चिह्न, शामिल वॉलपेपर, सि�
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** और **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: बेटर ब्लर और इसके ग्लास फोर्कः अपस्ट्रीम कोड जो एक्रिलिक ग्लास द्वारा उपयोग किया जाता है।
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`पैनलों को रंग देने के लिए ऑफ़लाइन बंडल किया गया।
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` लिक्विड ग्लास डेस्कटॉप विजेट (जीपीएल-3.0 लाइसेंस सहित) का बंडल संग्रह प्रदान करता है।
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [फ़ोटो विजेट](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) डेस्कटॉप पर तस्वीरें प्रदर्शित करता है। [ठोस/ग्लास स्विच स्वचालित](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) स्क्रीन पर एक खिड़की खुली है जब विगेट्स को ग्लास पर स्विच करता है।
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [फ़ोटो विजेट](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) डेस्कटॉप पर तस्वीरें प्रदर्शित करता है। [ठोस/ग्लास स्विच स्वचालित](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) ऐप पर फ़ोकस होने पर Glass और डेस्कटॉप पर फ़ोकस होने पर Solid शैली लागू करता है।
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, KWin गोल खिड़की प्रभाव मेजबान KWin SDK के खिलाफ बनाया गया है.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: वैकल्पिक कर्सर डिजाइन संदर्भ।
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: SF प्रो / SF मोनो बंडल का स्रोत।

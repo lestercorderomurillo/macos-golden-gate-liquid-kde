@@ -470,7 +470,7 @@ Referenze di progetto e componenti di terzi:
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** e **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: Better Blur e la sua forchetta di vetro: codice upstream utilizzato da Acrylic Glass.
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`, combinato offline per colorare i pannelli.
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` fornisce la collezione bundled di widget desktop Liquid Glass (GPL-3.0, licenza inclusa).
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [Widget foto](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) visualizza le foto sul desktop. [Scensione automatica di solido/ vetro](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) cambia i widget a Glass quando una finestra è aperta sullo schermo.
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [Widget foto](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) visualizza le foto sul desktop. [Scensione automatica di solido/ vetro](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) usa Glass quando il focus è su un’app e Solid quando il focus è sul desktop.
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, l'effetto KWin a finestra arrotondata costruito contro il KWin SDK ospitante.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: riferimento al design del cursore alternativo.
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: fonte del pacchetto SF Pro / SF Mono.

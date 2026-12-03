@@ -466,7 +466,7 @@ macOS 27 徽标、随附壁纸、系统声音及 SF Pro / SF Mono 字体仍属�
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** 和 **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: Better Blur 及其玻璃分支：Acrylic Glass 使用的上游代码。
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`, 离线随附，用于为面板着色。
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**：`liquidglass-kde-widgets` 提供主题随附的 Liquid Glass 桌面小部件套件（GPL-3.0，附带许可证）。
-- **[RoxasYTB](https://github.com/RoxasYTB)**：[照片小部件](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41)可在桌面上显示照片。[Solid/Glass 样式自动切换](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40)会在屏幕上有窗口打开时启用 Glass 样式。
+- **[RoxasYTB](https://github.com/RoxasYTB)**：[照片小部件](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41)可在桌面上显示照片。[Solid/Glass 样式自动切换](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40)会在应用获得焦点时使用 Glass 样式，在桌面获得焦点时使用 Solid 样式。
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, 基于宿主 KWin SDK 构建的 KWin 窗口圆角特效。
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: 替代光标设计参考。
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: SF Pro / SF Mono 包的来源。

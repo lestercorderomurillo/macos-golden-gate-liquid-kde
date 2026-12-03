@@ -470,7 +470,7 @@ OpenRC و dinit يتطلبون إشعار cron يعمل [نتائج اختبار
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** و **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: أفضل ضباب وفرك الزجاج: رمز صعودي يستخدم من قبل زجاج أكريليك.
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`، تم تجميعها خارج الاتصال لتلوين الألواح
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` يقدم مجموعة متجمعة من أجهزة الكمبيوتر المكتبية لـ Liquid Glass (شملت رخصة GPL-3.0).
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [ويدج الصور](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) يعرض الصور على سطح المكتب. [التبديل الآلي بين الصلب والزجاج](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) يغير الوسائط إلى الزجاج عندما تكون نافذة مفتوحة على الشاشة.
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [ويدج الصور](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) يعرض الصور على سطح المكتب. [التبديل الآلي بين الصلب والزجاج](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) يفعّل نمط Glass عندما يكون التركيز على تطبيق، ونمط Solid عندما يكون التركيز على سطح المكتب.
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`، تأثير KWin النافذة المستديرة التي تم بناؤها ضد SDK KWin المضيف.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: إشارة تصميم السير البديل.
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: مصدر حزمة SF Pro / SF Mono.

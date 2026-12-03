@@ -470,7 +470,7 @@ Projectreferenties en componenten van derden:
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** en **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: Better Blur en zijn glasvork: upstream code gebruikt door Acrylic Glass.
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`, gebundeld offline om de panelen te tinten.
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` biedt de bundelde collectie van Liquid Glass desktop widgets (GPL-3.0, licentie inbegrepen).
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [Widget foto ' s](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) Foto's op het bureau weergeven. [Automatische wisseling van vaste/glas](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) schakelt de widgets naar Glass wanneer een venster op het scherm is geopend.
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [Widget foto ' s](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) Foto's op het bureau weergeven. [Automatische wisseling van vaste/glas](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) gebruikt Glass als een app de focus heeft en Solid als het bureaublad de focus heeft.
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, het KWin afgeronde venster-effect gebouwd tegen de gastheer KWin SDK.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: alternatieve cursorontwerpreferentie.
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: bron van de SF Pro/SF Mono bundel.

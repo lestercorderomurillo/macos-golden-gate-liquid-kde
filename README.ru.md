@@ -470,7 +470,7 @@ OpenRC и dinit требуют работы cron daemon. [Результаты �
 - **[taj-ny](https://github.com/taj-ny/kwin-effects-forceblur)** и **[4v3ngR](https://github.com/4v3ngR/kwin-effects-glass)**: Better Blur и его стеклянная вилка: код вверх поток, используемый акриловым стеклом.
 - **[luisbocanegra](https://github.com/luisbocanegra/plasma-panel-colorizer)**: `plasma-panel-colorizer`, сделанные в пакете для оттенка панелей.
 - **[jaxparrow07](https://github.com/jaxparrow07/liquidglass-kde-widgets)**: `liquidglass-kde-widgets` предоставляет сборную рабочих столовых виджетов Liquid Glass (включая лицензию GPL-3.0).
-- **[RoxasYTB](https://github.com/RoxasYTB)**: [Виджет Фотографии](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) показывает фотографии на рабочем столе. [Автоматический переключатель твердых и стеклянных](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) переключает виджеты на стекло, когда окно открыто на экране.
+- **[RoxasYTB](https://github.com/RoxasYTB)**: [Виджет Фотографии](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/41) показывает фотографии на рабочем столе. [Автоматический переключатель твердых и стеклянных](https://github.com/jaxparrow07/liquidglass-kde-widgets/pull/40) выбирает Glass, когда в фокусе приложение, и Solid, когда в фокусе рабочий стол.
 - **[Matin Lotfaliei](https://github.com/matinlotfali/KDE-Rounded-Corners)**: `KDE-Rounded-Corners`, эффект KWin закругленного окна, созданный против SDK KWin хозяина.
 - **[ful1e5](https://github.com/ful1e5)**: `apple_cursor`: альтернативная ссылка на конструкцию курсора.
 - **[sahibjotsaggu](https://github.com/sahibjotsaggu)**: `San-Francisco-Pro-Fonts`: источник пакета SF Pro / SF Mono.
