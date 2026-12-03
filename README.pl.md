@@ -150,7 +150,7 @@ Współpracownicy kodów i reporterzy w Tahoe i Golden Gate:
 Zmień odcień Docka w ustawieniach wyglądu, otwórz informacje o komputerze z paska menu i przełącz jasny lub ciemny wygląd w centrum sterowania.
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-desktop-tour-848d678028c8.gif" alt="Przegląd pulpitu" width="1092">
+  <img src="src/screenshots/previews/golden-gate-desktop-tour-4564052eac67.gif" alt="Przegląd pulpitu" width="1092">
 </p>
 
 <details>
