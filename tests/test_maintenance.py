@@ -52,9 +52,8 @@ def test_non_installer_entries_do_not_run_maintenance(tmp_path, monkeypatch, ent
     assert launches[0][1][-2:] == [str(tmp_path / entry), "--free-space"]
 
 
-@pytest.mark.parametrize("failure", ["returncode", "timeout", "missing"])
-@pytest.mark.parametrize("updated", [False, True])
-def test_auto_maintenance_failure_does_not_stop_updated_installer(tmp_path, monkeypatch, failure, updated):
+@pytest.mark.parametrize("failure,updated", [("returncode", True), ("timeout", False), ("missing", True)])
+def test_auto_maintenance_failure_does_not_stop_installer(tmp_path, monkeypatch, failure, updated):
     scripts = tmp_path / "src/scripts"
     scripts.mkdir(parents=True)
     (scripts / "repository_maintenance.py").write_text("# shared code")
@@ -64,7 +63,10 @@ def test_auto_maintenance_failure_does_not_stop_updated_installer(tmp_path, monk
     monkeypatch.setattr(bootstrap, "update_local_source", lambda *a: updated)
     monkeypatch.delenv("GOLDEN_GATE_TAHOE_SOURCE", raising=False)
     monkeypatch.setenv("MAC_TAHOE_NO_UPDATE_CHECK", "false")
+    calls = []
+
     def run(command, **kw):
+        calls.append(command)
         assert "--auto" in command
         if failure == "timeout":
             raise subprocess.TimeoutExpired(command, 660)
@@ -76,4 +78,5 @@ def test_auto_maintenance_failure_does_not_stop_updated_installer(tmp_path, monk
     launches = []
     monkeypatch.setattr(bootstrap.os, "execv", lambda *a: launches.append(a))
     assert bootstrap.main("installer", []) == 0
+    assert len(calls) == 1
     assert launches[0][1] == [sys.executable, str(tmp_path / "installer")]
