@@ -246,7 +246,7 @@ Switch from Apps to Clipboard in the same menu to find and reuse copied text and
 
 ### Plasma Theme
 
-Menus and popups follow the light or dark theme.
+Menus and popups follow the light or dark theme. The App Store row shows how many installed desktop applications have updates available.
 
 <p align="center">
   <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma Theme · Light and dark modes" width="620">
@@ -277,7 +277,7 @@ Text adjusts to the background so labels stay readable.
 ![Features](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Appearance:** Coordinated light and dark themes for the desktop, apps, icons and window decorations, with automatic switching and per-monitor wallpapers. [App-specific window decoration settings](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
-- **Glass effects:** Adjustable blur, refraction and tint, with text that adapts to the background in supported menus.
+- **Glass effects:** The Liquid Glass slider blends the three editable presets. The preview renders the shader as you adjust it, and each component has its own gradient switch.
 - **Dock:** Pinned apps, hover zoom, notification badges and configurable hiding. The Dock follows you between displays.
 - **Menu bar and Control Center:** Global app menus and quick system controls, with shared menu bar settings across displays.
 - **Launchpad:** Search apps, browse categories and save favorites.
@@ -303,7 +303,7 @@ cd macos-golden-gate-liquid-kde
 ./installer
 ```
 
-Open **Settings → General** to check for updates or turn on **Enable experimental update channel** to receive intermediate releases.
+Open **Settings → General → Software Update** to check for theme updates or turn on **Enable experimental update channel** to receive intermediate releases.
 
 To free disk space while keeping your Git checkout and local work:
 
