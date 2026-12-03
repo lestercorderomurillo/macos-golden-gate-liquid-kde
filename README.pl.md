@@ -312,7 +312,7 @@ cd macos-golden-gate-liquid-kde
 ./installer
 ```
 
-Wybierz **Express**, aby zainstalować. Aby zaktualizować lub odinstalować, ponownie uruchom `./installer`.
+Aby zaktualizować lub odinstalować, ponownie uruchom `./installer`.
 
 Aby zwolnić miejsce na dysku i zachować kopię roboczą Git oraz zmiany lokalne:
 

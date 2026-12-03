@@ -309,7 +309,7 @@ cd macos-golden-gate-liquid-kde
 ./installer
 ```
 
-Zum Installieren **Express** wählen. Zum Aktualisieren oder Deinstallieren `./installer` erneut öffnen.
+Zum Aktualisieren oder Deinstallieren `./installer` erneut öffnen.
 
 Speicherplatz freigeben und dabei Git-Arbeitskopie und lokale Arbeit erhalten:
 

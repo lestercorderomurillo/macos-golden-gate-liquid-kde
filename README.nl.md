@@ -312,7 +312,7 @@ cd macos-golden-gate-liquid-kde
 ./installer
 ```
 
-Kies **Express** om te installeren. Open `./installer` opnieuw om bij te werken of te verwijderen.
+Open `./installer` opnieuw om bij te werken of te verwijderen.
 
 Zo maak je schijfruimte vrij met behoud van je Git-werkkopie en lokale wijzigingen:
 
