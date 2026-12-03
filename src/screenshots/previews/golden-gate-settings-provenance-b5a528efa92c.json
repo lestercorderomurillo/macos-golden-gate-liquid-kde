@@ -1,0 +1,156 @@
+{
+  "edition": "golden-gate",
+  "source_commit": "7800ada6962d8d7aa5444d25f2fee0b45db5d8fd",
+  "profile_sha256": "2a3bd2d31ca0dfdd65c45a09a3c8c2bbe35a122ab2ca7961f1c33edf8b9a3b09",
+  "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703",
+  "frames": {
+    "light-menu": {
+      "crop": [
+        0,
+        0,
+        620,
+        644
+      ],
+      "window": {
+        "id": "{63f2fd8e-a942-4d82-9a8f-66e95c50dd76}",
+        "caption": "",
+        "resourceClass": "plasmashell",
+        "type": -1,
+        "appletPopup": false,
+        "skipTaskbar": false,
+        "hidden": false,
+        "active": false,
+        "geometry": {
+          "x": 8,
+          "y": 30,
+          "width": 292,
+          "height": 282
+        }
+      },
+      "mean_channel_difference": [
+        0.00304548186736125,
+        0.002502003606491685,
+        0.0018182728912041674
+      ],
+      "appearance": {
+        "Window controls": "__aurorae__svg__MacGoldenGateLiquidKde-Light",
+        "Plasma": "MacTahoeLiquidKde-Light",
+        "Qt": "MacTahoeLiquidKdeLight",
+        "Kvantum": "mac-tahoe-liquid-kde",
+        "GTK preference": "'prefer-light'",
+        "GTK theme": "'MacTahoeLiquidKde-Light'",
+        "GTK 4 stylesheet": "MacTahoeLiquidKde-Light"
+      },
+      "wallpaper": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+      "sha256": "e827fc03bd262d188a6607dc558198e75cbd989703713c2b0fa9279c42d90961",
+      "path": "src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp",
+      "webp_sha256": "4c32dba53a4bf00057d0d3fc00866e84b5b3aee188f731cb10f55ae01e75c342"
+    },
+    "dark-menu": {
+      "crop": [
+        0,
+        0,
+        620,
+        644
+      ],
+      "window": {
+        "id": "{b1136355-1ac5-4d25-b95a-2948774f8ba7}",
+        "caption": "",
+        "resourceClass": "plasmashell",
+        "type": -1,
+        "appletPopup": false,
+        "skipTaskbar": false,
+        "hidden": false,
+        "active": false,
+        "geometry": {
+          "x": 8,
+          "y": 30,
+          "width": 292,
+          "height": 282
+        }
+      },
+      "mean_channel_difference": [
+        0.0031581847325185333,
+        0.0031832298136645963,
+        0.002947806050891605
+      ],
+      "appearance": {
+        "Window controls": "__aurorae__svg__MacGoldenGateLiquidKde-Dark",
+        "Plasma": "MacTahoeLiquidKde-Dark",
+        "Qt": "MacTahoeLiquidKdeDark",
+        "Kvantum": "mac-tahoe-liquid-kdeDark",
+        "GTK preference": "'prefer-dark'",
+        "GTK theme": "'MacTahoeLiquidKde-Dark'",
+        "GTK 4 stylesheet": "MacTahoeLiquidKde-Dark"
+      },
+      "wallpaper": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+      "sha256": "cfcd269e032a9ec803b45365ef3659a7476f5b96c81d27e569b908b2c90fdd11",
+      "path": "src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp",
+      "webp_sha256": "30b6aa3ffa13deb3506b0a76f4829b86d60d0c501bbfb8dd80a1ef14a370ee62"
+    },
+    "light-general": {
+      "edition": "golden-gate",
+      "mode": "light",
+      "page": "general",
+      "sha256": "84e7744b8d06f023ecdf5a2c4dd629979cc19351ee2f691880b023b2d84b7810",
+      "path": "src/screenshots/previews/golden-gate-settings-light-general-acc594d026dc.webp",
+      "webp_sha256": "acc594d026dc666930a437843ccd70f0f2de9ba77697189a26f7caeae1c9295d"
+    },
+    "dark-general": {
+      "edition": "golden-gate",
+      "mode": "dark",
+      "page": "general",
+      "sha256": "1d260f7eb75623dab991186a32ac10f352d74f2ae90efa93ee0e9efd9187a8cb",
+      "path": "src/screenshots/previews/golden-gate-settings-dark-general-1a00798378cd.webp",
+      "webp_sha256": "1a00798378cdf5fd42d653333a685102ac765a252d1d8d6a39d8bb23e6650685"
+    },
+    "light-theme": {
+      "edition": "golden-gate",
+      "mode": "light",
+      "page": "theme",
+      "sha256": "d96d2ccef18733fc5c4529549492c9b11e312ee57c5d8af21167dcff97fd4fea",
+      "path": "src/screenshots/previews/golden-gate-settings-light-theme-531e62c12c91.webp",
+      "webp_sha256": "531e62c12c9103ed83068be013cc63519b51e11d8c8a1f8f3d9a7f565a9882b4"
+    },
+    "dark-theme": {
+      "edition": "golden-gate",
+      "mode": "dark",
+      "page": "theme",
+      "sha256": "a7605bde03600cc7174173c33213a279bccf8f7713605e7725836d3789c4a1dd",
+      "path": "src/screenshots/previews/golden-gate-settings-dark-theme-a007582127f1.webp",
+      "webp_sha256": "a007582127f1ad0ce1be0e2a9e0aec192ce9c3a8557d5cee06d1e566cf71ebf8"
+    },
+    "light-spotlight": {
+      "edition": "golden-gate",
+      "mode": "light",
+      "page": "spotlight",
+      "sha256": "e0f761e2573abdc146de7eff04a237aa9d81575acf89d61feb9d9e308c64aa28",
+      "path": "src/screenshots/previews/golden-gate-settings-light-spotlight-a04c19c3beb3.webp",
+      "webp_sha256": "a04c19c3beb38ae40610c5a1c3cb7bb6c302aab5959d55ce78f956b23e328fee"
+    },
+    "dark-spotlight": {
+      "edition": "golden-gate",
+      "mode": "dark",
+      "page": "spotlight",
+      "sha256": "b2528a393c869d5ed443a01f8d34af16f8cdb3e735a273191dffdad2196d4216",
+      "path": "src/screenshots/previews/golden-gate-settings-dark-spotlight-dbfc7724af31.webp",
+      "webp_sha256": "dbfc7724af3106b6d0f47e975a9408682b5bbc750f24719129343a448c9522fd"
+    },
+    "light-volume": {
+      "edition": "golden-gate",
+      "mode": "light",
+      "page": "volume",
+      "sha256": "a7c7d386ad28ee53e766d7b44a181d5b872c9a5058dc1b1429649e63b3c44a31",
+      "path": "src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp",
+      "webp_sha256": "3ea94a057f2906aee8cc36cf1e1f5fc9ef602961d3201bf9f74440a23ba402b4"
+    },
+    "dark-volume": {
+      "edition": "golden-gate",
+      "mode": "dark",
+      "page": "volume",
+      "sha256": "da33697443c33e3499ab5b9c4e4169d4f8c29150e63e317f199ef2254fece7f6",
+      "path": "src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp",
+      "webp_sha256": "d017cc8b2098c5272a341f95045866638a67b7fbf13a84478005585f940298bf"
+    }
+  }
+}

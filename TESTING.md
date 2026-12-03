@@ -4,6 +4,18 @@
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
+## Settings
+
+<table>
+<tr><th>Page</th><th>Light and dark</th></tr>
+<tr><th>General</th><td><a href="src/screenshots/previews/golden-gate-settings-light-general-acc594d026dc.webp"><img src="src/screenshots/previews/golden-gate-settings-light-general-acc594d026dc.webp" width="320" alt="General · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-general-1a00798378cd.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-general-1a00798378cd.webp" width="320" alt="General · dark"></a></td></tr>
+<tr><th>Appearance</th><td><a href="src/screenshots/previews/golden-gate-settings-light-theme-531e62c12c91.webp"><img src="src/screenshots/previews/golden-gate-settings-light-theme-531e62c12c91.webp" width="320" alt="Appearance · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-theme-a007582127f1.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-theme-a007582127f1.webp" width="320" alt="Appearance · dark"></a></td></tr>
+<tr><th>Spotlight</th><td><a href="src/screenshots/previews/golden-gate-settings-light-spotlight-a04c19c3beb3.webp"><img src="src/screenshots/previews/golden-gate-settings-light-spotlight-a04c19c3beb3.webp" width="320" alt="Spotlight · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-spotlight-dbfc7724af31.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-spotlight-dbfc7724af31.webp" width="320" alt="Spotlight · dark"></a></td></tr>
+<tr><th>Sound</th><td><a href="src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp"><img src="src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp" width="320" alt="Sound · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp" width="320" alt="Sound · dark"></a></td></tr>
+</table>
+
+[Settings and system menu photo evidence](src/screenshots/previews/golden-gate-settings-provenance-b5a528efa92c.json).
+
 ## Installation steps
 
 The Welcome page uses the [current edition emblem](README.md).
