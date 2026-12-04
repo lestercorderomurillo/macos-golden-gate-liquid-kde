@@ -1,14 +1,14 @@
 {
-  "version": "0.91.10",
+  "version": "0.92.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Development promotion covering desktop widgets, glass controls, panel foregrounds, Files, Dock labels, launcher dragging, the optional lock screen and Spotlight.",
+  "scope": "Promote both development branches with live glass controls, desktop widget spacing, AI Assistance, guided glass effects and the desktop focus animation.",
   "checks": [
     {
-      "command": "python3 -m pytest -q tests (101 passed)",
+      "command": "python3 -m pytest -q tests (102 passed)",
       "result": "passed"
     },
     {
-      "command": "check_pair.py --archive against the published Tahoe commit archive",
+      "command": "check_pair.py --archive verified v0.92.0 against the Tahoe commit archive; checked GitHub tag, publication and archived VERSION",
       "result": "passed"
     }
   ],
@@ -19,7 +19,7 @@
       "reviewed": true
     }
   ],
-  "approval": "The maintainer confirmed the existing captures were already approved and requested publication of both dev branches.",
-  "source_sha256": "f1de3087924d1fb22734e111157b2a8c0af2478eca08a4684009ec5dfd73f649",
-  "coverage_limits": "Publication checks reused the approved visual review. No new desktop captures, multi-SDK rendering checks or full guest installation were run for this release."
+  "approval": "The maintainer approved both v0.92.0 editions for main and publication after being shown the desktop-focus clip, Tahoe and Golden Gate glass controls, widget spacing, Appearance page and AI Assistance previews for development sources 155b4055 and c0707eb.",
+  "source_sha256": "23ecb8aa7795f1b1f191898869b5458839672ececc788a3d284e9494115654f7",
+  "coverage_limits": "Wrapper tests and the release archive were checked locally. Shared native and installer checks are recorded by Tahoe. Visual approval used existing candidate previews. The historical gallery retains its original provenance."
 }

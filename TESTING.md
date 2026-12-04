@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.91.10** passed all 101 wrapper tests. [Release evidence](release-evidence.json).
+**v0.92.0** passed all 102 wrapper tests. The pinned Tahoe archive matched its published commit and version. [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
