@@ -1,19 +1,34 @@
 {
-  "version": "0.95.1",
+  "version": "0.95.2",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Close the Control Center popup before invoking KWin Overview.",
+  "scope": "Recommended Golden Gate release using the verified Tahoe menu and glass changes.",
   "checks": [
     {
-      "command": "Using the installed Golden Gate Control Center in a disposable KDE neon Wayland guest, clicked Overview and checked KWin’s active effects and popup window state. The original popup retained focus after Esc. With the fix, two click/Esc cycles closed both Overview and the popup. The Apple menu opened and dismissed after each cycle.",
+      "command": "Verified the published Tahoe tag, recommended release, icon asset digest, archived VERSION and all changed regular files against the release checkout. Calculated the codeload archive SHA-256.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag and commit, the codeload source archive SHA-256, the archived VERSION and the exact ControlView.qml bytes against the installed candidate.",
+      "command": "Ran ./installer --prepare against the clean approved Tahoe checkout, compared edition defaults, VERSION and component ledger, and checked that the pending Spotlight sources were absent.",
+      "result": "passed"
+    },
+    {
+      "command": "Reviewed the installed Golden Gate View menu, Recent Items, Finder opacity, widget blur, popup tint and Dock label previews with the maintainer.",
       "result": "passed"
     }
   ],
-  "captures": [],
-  "approval": "The maintainer requested the verified focus fix on the desktop and in the repository.",
-  "coverage_limits": "The before-and-after input sequence was exercised on Wayland in a KDE neon Plasma 6.8.1 guest. The updated widget was also installed and Plasma restarted on the maintainer’s Plasma 6.7.4 desktop. The original shell shutdown timeout could not be attributed to the focus bug.",
-  "source_sha256": "6858be3e9f9f6461e97d7afe418da577e2d1c9c21f763bc4ae8cc8469057661d"
+  "captures": [
+    {
+      "path": "docs/evidence/golden-gate-dock-label-refraction-2e216cc74ba1.png",
+      "sha256": "2e216cc74ba170ba03e8d10b8b95a6e86974e2a7b7d19d5593a0d83781fd9087",
+      "reviewed": true
+    },
+    {
+      "path": "docs/evidence/golden-gate-widget-blur-5087cff187e4.webp",
+      "sha256": "5087cff187e4fef83eeb42a2afc6a6c6b6884e113bd5f65ab81c9ca3d8fa6fc0",
+      "reviewed": true
+    }
+  ],
+  "approval": "The maintainer approved the linked v0.95.2 visual candidate and requested recommended publication in both editions, excluding pending Siri and Spotlight work.",
+  "coverage_limits": "Edition staging was checked locally. Existing component captures and focused Tahoe tests are reused. No new full installation or upgrade was run for this combined release.",
+  "source_sha256": "58623fdf71ddadafcab41f2cf44b11371d2d01ec9e1cbf976cedc2ccf78953dc"
 }
