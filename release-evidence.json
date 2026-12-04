@@ -1,33 +1,35 @@
 {
-  "version": "0.94.0",
+  "version": "0.94.1",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Release the dark About fix and the maintainer’s active Golden Gate (Official) material settings.",
+  "scope": "Prevent concurrent first-time XMP initialization in the KDE wallpaper chooser when using the Tahoe or Golden Gate Qt style.",
   "checks": [
     {
-      "command": "python3 -m pytest -q tests (102 passed)",
+      "command": "Checked two CachyOS plasmashell crash records in the KDE wallpaper worker. In an isolated kcmshell6 startup the candidate called Exiv2::XmpParser::initialize from QApplication initialization before the wallpaper model loaded.",
       "result": "passed"
     },
     {
-      "command": "check_pair.py verified the published Tahoe tag, immutable commit, archived version and SHA-256.",
+      "command": "Installed the candidate on the maintainer's CachyOS Wayland desktop and opened Desktop and Wallpaper Settings. The shell retained its PID with zero automatic restarts and the maintainer confirmed the picker worked.",
       "result": "passed"
     },
     {
-      "command": "The installed global menu opened About on CachyOS Wayland after loading the candidate plugin. The maintainer confirmed the fix. A separate same-window measurement on that desktop covered 0%, 40% and 100% transparency.",
+      "command": "Ran installer_backend.py install --only --kvantum --no-apply-theme in a disposable KDE neon guest. Dependency checks, build and installation passed using libexiv2-dev 0.27.6. After activating the installed style, the desktop opened the chooser and the shell retained its PID with zero automatic restarts.",
       "result": "passed"
     },
     {
-      "command": "On KDE neon, the installer wrote all ten selected Golden Gate (Official) material groups into kwinrc. Opened the installed About window from the guest system menu in dark appearance.",
+      "command": "Golden Gate bootstrap.prepare staged the shared style sources and installer recipe with the MacGoldenGate wallpaper and launcher preset 1.",
+      "result": "passed"
+    },
+    {
+      "command": "102 Golden Gate wrapper tests passed.",
+      "result": "passed"
+    },
+    {
+      "command": "Checked the matching published Tahoe tag, commit, archive VERSION and SHA-256.",
       "result": "passed"
     }
   ],
-  "captures": [
-    {
-      "path": "docs/evidence/golden-gate-about-dark-97e4e00d3fa8.png",
-      "sha256": "97e4e00d3fa87c26654cee1f9522309dee296e9a9bb52780ca07ee7d42f1c8ba",
-      "reviewed": true
-    }
-  ],
-  "approval": "The maintainer confirmed the installed About fix on their own desktop and requested v0.94 as recommended with their current Golden Gate Official settings.",
-  "source_sha256": "4f26f576b6f62a189ca63d1096c937300bee0e25063d91e5b8c446aad14471cb",
-  "coverage_limits": "The comparison uses the real About window with fixture hardware details at 0% dark transparency. The Official preset ships 48.75% for About in dark appearance. The focused guest check exercised material setup and the system menu."
+  "captures": [],
+  "approval": "The maintainer confirmed the fix in their installed wallpaper picker and requested publication through the installer.",
+  "source_sha256": "81b9290084b7fa0cd1ecebf28cdc7a79ee9040545a55386959582e71027c89cc",
+  "coverage_limits": "Desktop validation covered the project Qt style on CachyOS and KDE neon Wayland. The guest exercised the Kvantum installer feature with its development dependency preinstalled. Other styles and desktops were outside the focused check."
 }

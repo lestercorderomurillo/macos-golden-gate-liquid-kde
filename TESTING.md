@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.94.0** passed 102 wrapper tests and matched the published Tahoe archive. The installed About window was confirmed on CachyOS Wayland. The Golden Gate (Official) installer preset reproduced all ten approved material groups in KDE neon. [Dark About comparison](docs/evidence/golden-gate-about-dark-97e4e00d3fa8.png) · [Release evidence](release-evidence.json).
+**v0.94.1** fixes a Plasma restart when opening the KDE wallpaper chooser with the theme active. The maintainer confirmed the fix on CachyOS Wayland. The installer built and installed the corrected style in a KDE neon guest, where the chooser opened without restarting the shell. [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
