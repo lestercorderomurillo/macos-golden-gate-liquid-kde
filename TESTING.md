@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.92.0** passed all 102 wrapper tests. The pinned Tahoe archive matched its published commit and version. [Release evidence](release-evidence.json).
+**v0.93.0** passed all 102 wrapper tests. The pinned Tahoe archive matched the published release commit, version and SHA-256. The empty Photos caption measured 17.2:1 contrast in both appearances on KDE neon. [Photos comparison](docs/evidence/golden-gate-photos-placeholder-25f02698f502.png) · [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
