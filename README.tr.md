@@ -268,16 +268,6 @@ Başlangıçta temaya uygun bir açılış ekranı görünür.
 
 <br>
 
-### Uyarlanabilir Kontrast
-
-Metin rengi arka plana uyum sağlayarak etiketlerin okunaklı kalmasını sağlar.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Uyarlanabilir Kontrast · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Özellikler](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Görünüm:** Masaüstü, uygulamalar, simgeler ve pencere dekorasyonları için otomatik olarak değiştirilen ve monitörlük duvar kağıtları ile birlikte koordinasyonlu ışık ve karanlık temeler. [Uygulama özel pencerelerin dekorasyonu ayarları](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

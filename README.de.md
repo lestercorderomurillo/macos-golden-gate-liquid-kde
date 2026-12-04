@@ -265,16 +265,6 @@ Beim Start erscheint ein zum Design passender Bildschirm.
 
 <br>
 
-### Adaptiver Kontrast
-
-Die Textfarbe passt sich dem Hintergrund an, damit Beschriftungen lesbar bleiben.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Adaptiver Kontrast · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Funktionen](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Erscheinungsbild:** Abgestimmte helle und dunkle Designs für Desktop, Anwendungen, Symbole und Fensterdekorationen, mit automatischem Wechsel und eigenen Hintergrundbildern pro Monitor.

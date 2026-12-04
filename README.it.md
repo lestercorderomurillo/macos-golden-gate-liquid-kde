@@ -268,16 +268,6 @@ All’avvio appare una schermata coordinata con il tema.
 
 <br>
 
-### Contrasto adattivo
-
-Il colore del testo si adatta allo sfondo per mantenere leggibili le etichette.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Contrasto adattivo · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Caratteristiche](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Apparizione:** Tematiche di luce e scura coordinate per desktop, app, icone e decorazioni delle finestre, con commutazione automatica e wallpaper per monitor. [Impostazioni specifiche per la decorazione delle finestre](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
