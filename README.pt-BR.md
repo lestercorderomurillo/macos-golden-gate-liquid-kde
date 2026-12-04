@@ -323,24 +323,16 @@ Para liberar espaço em disco mantendo sua cópia Git e o trabalho local:
 <details>
 <summary><b>Requisitos</b></summary>
 
-Ambiente de trabalho, ferramentas de compilação e pacotes do sistema necessários.
+- Entre no KDE Plasma 6.6 ou posterior com uma conta que possa usar `sudo` para instalar pacotes.
+- Instale o Python 3.10 ou posterior e o PyQt6 para abrir o instalador gráfico.
+- Conecte-se à internet para que o instalador baixe o tema, os pacotes que faltam e, se você escolher, o efeito de cantos arredondados.
 
-- KDE Plasma 6.6+
-- Python 3.10+ e PyQt6
-- `sudo`
-- Ferramentas de desenvolvimento Qt 6
-- Pacotes de desenvolvimento KDE e Qt 6 para os plasmoides compilados e efeitos KWin
-- `cmake`, `g++`, e `pkg-config` quando recursos compilados são selecionados
-- `dbus-send`
-- `systemctl` ou `crontab` para recursos agendados
+Se você usa OpenRC ou dinit, ative o cron para agendar a troca entre os modos claro e escuro ou a proteção OLED. No Artix com dinit, execute estes dois comandos uma vez.
 
-É necessário acesso à internet para downloads, dependências ausentes e KDE Rounded Corners opcional.
-
-| Distribuição | Ferramentas Qt 6 | Pacotes de desenvolvimento KDE Plasma 6 |
-|--------|------------|-----------------------------------|
-| Família Arch | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Família Fedora | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

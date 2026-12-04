@@ -326,26 +326,16 @@ Git çalışma kopyanızı ve yerel değişikliklerinizi koruyarak diskte yer a�
 <details>
 <summary><b>Gereksinimler</b></summary>
 
-Gerekli masaüstü, araç ve sistem paketleri oluşturmak.
+- KDE Plasma 6.6 veya üzeri bir oturumda, `sudo` ile paket kurabilen bir hesap kullanın.
+- Grafik yükleyiciyi açmak için Python 3.10 veya üzerini ve PyQt6'yı kurun.
+- Yükleyicinin temayı, eksik paketleri ve seçerseniz yuvarlatılmış köşe efektini indirebilmesi için internete bağlanın.
 
-- KDE Plasma 6.6+
-- Python 3.10+ ve PyQt6
-- `sudo`
-- Qt 6 Geliştirme araçları
-- Toplanan plasmoidler ve KWin efektleri için KDE ve Qt 6 geliştirme paketleri
-- `cmake`, `g++`ve `pkg-config` oluşturulan özellikler seçilirken
-- `dbus-send`
-- `systemctl` veya `crontab` Geçici özellikler için
+OpenRC veya dinit kullanıyorsanız açık ve koyu tema arasında otomatik geçiş ya da OLED koruması için cron hizmetini etkinleştirin. Artix üzerinde dinit kullanıyorsanız bu iki komutu bir kez çalıştırın.
 
-İndirmeler, eksik bağımlılıklar ve seçmeli KDE Dözenli Köşeleri için İnternet erişimi gereklidir.
-
-| Distro | Qt 6 Araçlar | KDE Plasma 6 geliştirme paketleri |
-|--------|------------|-----------------------------------|
-| Ark ailesi | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Fedora ailesi | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
-
-Fedora'da, yükleyici Fedora GTK 3 global menü ihracatçısını yükler. `unity-gtk3-module`, ve GTK 3 uygulamaları için giriş noktasında yükler.
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 
