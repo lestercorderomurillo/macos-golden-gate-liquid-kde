@@ -1,5 +1,6 @@
 """Exercise navigation through imports, literal paths, cycles and QML types."""
 import importlib.util
+import gzip
 from pathlib import Path
 import subprocess
 
@@ -28,3 +29,23 @@ def test_transitive_impact_with_cycles_and_unindexed_files(tmp_path):
     assert result['affected']['tests/test_view.py'] == 'View.qml'
     assert result['unindexed'] == ['unknown.py']
     assert 'unrelated.py' not in result['affected']
+
+
+def test_precompiled_references_follow_worktree_edits_and_new_targets(tmp_path):
+    subprocess.run(['git', 'init', '-q', str(tmp_path)], check=True)
+    caller = tmp_path / 'caller.py'
+    caller.write_text('import original\n')
+    subprocess.run(['git', 'add', 'caller.py'], cwd=tmp_path, check=True)
+    index = tmp_path / graph.INDEX
+    index.parent.mkdir(parents=True)
+    graph.graph(tmp_path, rebuild=True)
+    saved = index.read_bytes()
+    for module in ('original', 'replacement'):
+        (tmp_path / (module + '.py')).touch()
+    subprocess.run(['git', 'add', '*.py'], cwd=tmp_path, check=True)
+    assert graph.graph(tmp_path)[1]['caller.py'] == {'original.py'}
+    caller.write_text('import replacement\n')
+    assert graph.graph(tmp_path)[1]['caller.py'] == {'replacement.py'}
+    assert index.read_bytes() == saved
+    index.write_bytes(gzip.compress(b'old format'))
+    assert graph.graph(tmp_path)[1]['caller.py'] == {'replacement.py'}

@@ -17,6 +17,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/src/screenshots/*
+            /src/screenshots/release-capture.json
+      - name: Fetch the photographs referenced by release evidence
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import subprocess
+
+          gallery = Path("src/screenshots")
+          images = json.loads((gallery / "release-capture.json").read_text())["images"]
+          captures = json.loads(Path("release-evidence.json").read_text()).get("captures", [])
+          paths = [str(gallery / name) for name in images]
+          paths.extend(item["path"] for item in captures)
+          if paths:
+              subprocess.run(["git", "--literal-pathspecs", "checkout", "--ignore-skip-worktree-bits",
+                              "HEAD", "--", *paths], check=True)
+          PY
       - name: Verify immutable Tahoe release and fetch its evidence checker
         env:
           GH_TOKEN: ${{ github.token }}

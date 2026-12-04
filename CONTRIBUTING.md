@@ -109,8 +109,10 @@ archive once, without waiting for or querying the GitHub release page.
 
 `python3 tools/repo_graph.py bootstrap.py --limit 10` lists inferred callers
 and relevant tests. Use `--repo ../macos-tahoe-liquid-kde` for shared code.
-The index reads tracked source locally and never changes files or contacts an
-AI service. Output is bounded by default; `--all` emits the full graph. Dynamic
+Each checkout ships compressed source references. Queries read the working tree
+and reuse references for files with matching SHA-256 digests. Edits are parsed
+immediately, and added or removed tracked targets are resolved on every query.
+Refresh the packaged references with `python3 tools/repo_graph.py --repo <checkout> --write-index` after large source changes. Output is bounded by default; `--all` emits the full graph. Dynamic
 imports and native dependencies still require review. This is a navigation
 tool, not an automatic test-skipping gate.
 
