@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.93.0** passed all 102 wrapper tests. The pinned Tahoe archive matched the published release commit, version and SHA-256. The empty Photos caption measured 17.2:1 contrast in both appearances on KDE neon. [Photos comparison](docs/evidence/golden-gate-photos-placeholder-25f02698f502.png) · [Release evidence](release-evidence.json).
+**v0.93.1** passed all 102 wrapper tests. The pinned Tahoe archive matched the published tag, version and SHA-256. On KDE neon, the same Files window followed sidebar transparency changes in light and dark appearances. [Before and after](docs/evidence/golden-gate-finder-comparison-215d6c57a728.png) · [Live adjustment](docs/evidence/golden-gate-finder-live-3dae7099bc8b.gif) · [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 

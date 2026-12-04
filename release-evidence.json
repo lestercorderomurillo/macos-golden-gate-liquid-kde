@@ -1,25 +1,34 @@
 {
-  "version": "0.93.0",
+  "version": "0.93.1",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Ship the approved development branches as recommended releases, including the shared Photos placeholder, focus halo, Settings and opaque glass changes.",
+  "scope": "Ship the shared Finder live transparency correction with an immutable Tahoe archive.",
   "checks": [
     {
       "command": "python3 -m pytest -q tests (102 passed)",
       "result": "passed"
     },
     {
-      "command": "check_pair.py --tahoe <tahoe> --golden <golden> --archive <commit-archive> passed. Confirmed published Tahoe v0.93.0 (Recommended), remote tag, commit, archived VERSION and SHA-256.",
+      "command": "check_pair.py --tahoe <tahoe> --golden <golden> --archive <commit-archive> passed. Confirmed published Tahoe v0.93.1 (Recommended), remote tag and commit, archived VERSION and SHA-256.",
+      "result": "passed"
+    },
+    {
+      "command": "On KDE neon Wayland with GTK 4.14.5, the installed Golden Gate Finder sidebar updated in the open window at 0%, 50% and 80% in both appearances. Returning to 80% reproduced the initial pixels.",
       "result": "passed"
     }
   ],
   "captures": [
     {
-      "path": "docs/evidence/golden-gate-photos-placeholder-25f02698f502.png",
-      "sha256": "25f02698f5026533c6d6365eeb23466fbfef07a916c3693aaeb13925b7c5a52a",
+      "path": "docs/evidence/golden-gate-finder-comparison-215d6c57a728.png",
+      "sha256": "215d6c57a728fd6769c50b6c4ef6ef041faf1c0c0ff7f14d8b5725ff5e91e216",
+      "reviewed": true
+    },
+    {
+      "path": "docs/evidence/golden-gate-finder-live-3dae7099bc8b.gif",
+      "sha256": "3dae7099bc8b2be47661e5253b7293255b9ccaf68df1780d9610907ea5717944",
       "reviewed": true
     }
   ],
-  "approval": "The maintainer approved this Photos comparison and requested a recommended release of all current dev changes. The capture shows the installed Golden Gate Photos widget on KDE neon Plasma 6.8.1 Wayland before and after the shared fix.",
-  "source_sha256": "5bf957c9c62dac1b665fb3334d9011660ba8cc3c1158f6e9a32672f3c040aaaa",
-  "coverage_limits": "The comparison covers the solid empty state in light and dark appearances. The Tahoe release records focused native and installer checks. The historical installer gallery retains its original provenance."
+  "approval": "The maintainer approved the actual Finder comparison and live adjustment preview from candidate a36847f0 and requested a paired recommended v0.93.1 release.",
+  "source_sha256": "1ac334848de258a248d272e69f05afdc26fd5dc3a566b0d83bb2cd1c3a1080fd",
+  "coverage_limits": "The captures show Golden Gate on KDE neon with Nautilus 46.4. Tahoe records the additional X11 and GTK 4.22 check. An existing Files process needs a one-time restart after installation to load the extension."
 }
