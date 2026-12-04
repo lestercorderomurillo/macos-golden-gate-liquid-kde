@@ -1,35 +1,60 @@
 {
-  "version": "0.94.1",
+  "version": "0.95.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Prevent concurrent first-time XMP initialization in the KDE wallpaper chooser when using the Tahoe or Golden Gate Qt style.",
+  "scope": "Application menus with per-app recent files, shared Finder File and Go commands, the streamlined Files sidebar, and matching KDE title-bar corners.",
   "checks": [
     {
-      "command": "Checked two CachyOS plasmashell crash records in the KDE wallpaper worker. In an isolated kcmshell6 startup the candidate called Exiv2::XmpParser::initialize from QApplication initialization before the wallpaper model loaded.",
+      "command": "59 focused tests passed across the native global menu, installer dependencies, Nautilus, Aurorae controls and shadows, and localization. The Plasma 6.7.4 native test rebuilt the applet and exercised its model, popup and composition on a private X11 display and session bus.",
       "result": "passed"
     },
     {
-      "command": "Installed the candidate on the maintainer's CachyOS Wayland desktop and opened Desktop and Wallpaper Settings. The shell retained its PID with zero automatic restarts and the maintainer confirmed the picker worked.",
+      "command": "Built the global menu with the Plasma 6.6.4 SDK, its native X11 libraries and supplemental X11 development headers. Installed and exercised the Plasma 6.8 applet in a disposable KDE neon Wayland guest with the Golden Gate panel. Reviewed the idle and active Finder menus and a Kate Recent Files submenu.",
       "result": "passed"
     },
     {
-      "command": "Ran installer_backend.py install --only --kvantum --no-apply-theme in a disposable KDE neon guest. Dependency checks, build and installation passed using libexiv2-dev 0.27.6. After activating the installed style, the desktop opened the chooser and the shell retained its PID with zero automatic restarts.",
+      "command": "Installed the Nautilus override in a KDE neon guest. Opened two windows, verified the sidebar cleanup in light and dark mode, invoked keyboard search and closed a window with the title-bar control.",
       "result": "passed"
     },
     {
-      "command": "Golden Gate bootstrap.prepare staged the shared style sources and installer recipe with the MacGoldenGate wallpaper and launcher preset 1.",
+      "command": "Reviewed the installed Kate and Dolphin frames in Golden Gate. Checked Kate at 150% and 200% scaling on Wayland and rendered the Aurorae decoration on X11. The diagonal fill regression failed on the old assets and passed for active and inactive top corners in both appearances.",
       "result": "passed"
     },
     {
-      "command": "102 Golden Gate wrapper tests passed.",
+      "command": "Verified the shared component manifest and the release diff.",
       "result": "passed"
     },
     {
-      "command": "Checked the matching published Tahoe tag, commit, archive VERSION and SHA-256.",
+      "command": "102 Golden Gate wrapper tests passed. An isolated bootstrap.prepare run staged the shared menu, Nautilus extension and Aurorae assets with the Golden Gate wallpaper and launcher preset 1.",
+      "result": "passed"
+    },
+    {
+      "command": "Verified the published recommended Tahoe release, tag target, archive VERSION, and SHA-256 against the Golden Gate pin.",
       "result": "passed"
     }
   ],
-  "captures": [],
-  "approval": "The maintainer confirmed the fix in their installed wallpaper picker and requested publication through the installer.",
-  "source_sha256": "81b9290084b7fa0cd1ecebf28cdc7a79ee9040545a55386959582e71027c89cc",
-  "coverage_limits": "Desktop validation covered the project Qt style on CachyOS and KDE neon Wayland. The guest exercised the Kvantum installer feature with its development dependency preinstalled. Other styles and desktops were outside the focused check."
+  "captures": [
+    {
+      "path": "src/screenshots/previews/golden-gate-finder-app-menu-61e3a51691ae.png",
+      "sha256": "61e3a51691aed9cd2297852bc7e724809224d5cdb8affe4daa12b850af2a7132",
+      "reviewed": true
+    },
+    {
+      "path": "src/screenshots/previews/golden-gate-kate-recent-files-b85a39d4f88f.png",
+      "sha256": "b85a39d4f88ff5f6ad87039e1f3bcbb98913eba8639c3b31f69ac6bac9584ea9",
+      "reviewed": true
+    },
+    {
+      "path": "src/screenshots/previews/golden-gate-finder-sidebar-fdc4808c7d4f.png",
+      "sha256": "fdc4808c7d4faf2cee57b6b469de715475a3a0a39a58f9b2d1aabd86e37314a7",
+      "reviewed": true
+    },
+    {
+      "path": "src/screenshots/previews/golden-gate-kate-corner-comparison-794301079c32.png",
+      "sha256": "794301079c32d004515f3d7b224a3138605ddc662af98264f0f1caa3de10544d",
+      "reviewed": true
+    }
+  ],
+  "approval": "The maintainer reviewed the Finder and Kate previews in this session, approved the result and requested a Recommended release.",
+  "coverage_limits": "Visible desktop checks used the Golden Gate KDE neon guest. The X11 frame check covered Aurorae without the external rounded-corners effect. Per-app recent files depend on entries that applications report to KDE Activities or the desktop XBEL history. The sidebar customization requires nautilus-python.",
+  "source_sha256": "cfb71448f6b29ae76aea3eab6eaccce7b116818df6556c7c3e550d04ef8ff6f8"
 }
