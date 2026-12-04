@@ -265,16 +265,6 @@ Un écran assorti au thème s’affiche au démarrage.
 
 <br>
 
-### Contraste adaptatif
-
-La couleur du texte s’adapte au fond pour garder les libellés lisibles.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Contraste adaptatif · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Fonctionnalités](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Apparence :** Thèmes clairs et sombres coordonnés pour le bureau, les applications, les icônes et les décorations de fenêtres, avec basculement automatique et fonds d’écran par moniteur.

@@ -268,16 +268,6 @@ Podczas uruchamiania pojawia się ekran zgodny z motywem.
 
 <br>
 
-### Kontrast adaptacyjny
-
-Kolor tekstu dostosowuje się do tła, by etykiety pozostały czytelne.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Kontrast adaptacyjny · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Części](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Wygląd:** Koordynowane tematy światła i ciemności dla komputera, aplikacji, ikon i dekoracji okna, z automatycznym przełączeniem i tapetami monitorów. [Ustawienia dekoracji okna dla aplikacji](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

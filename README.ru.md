@@ -268,16 +268,6 @@
 
 <br>
 
-### Адаптивный контраст
-
-Цвет текста подстраивается под фон, чтобы надписи оставались разборчивыми.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Адаптивный контраст · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Особенности](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **По внешнему виду:** Координированные светлые и темные темы для рабочего стола, приложений, икон и украшений окон с автоматическим переключением и обоев на мониторе. [Настройки отделки окон для приложений](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

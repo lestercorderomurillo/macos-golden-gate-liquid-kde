@@ -268,16 +268,6 @@ A themed splash screen appears at startup.
 
 <br>
 
-### Adaptive Contrast
-
-Text adjusts to the background so labels stay readable.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Adaptive Contrast · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Features](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Appearance:** Coordinated light and dark themes for the desktop, apps, icons and window decorations, with automatic switching and per-monitor wallpapers. [App-specific window decoration settings](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

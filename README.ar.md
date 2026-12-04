@@ -268,16 +268,6 @@
 
 <br>
 
-### التباين التكيفي
-
-يتكيف لون النص مع الخلفية لتبقى التسميات مقروءة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="التباين التكيفي · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![الميزات](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **مظهر:** مواضيع خفيفة ومظلمة منسقة للمكتب، والتطبيقات، والعلامات، وتزيين النوافذ، مع التبديل الآلي ورق خلفية لكل جهاز. [إعدادات تزيين النوافذ الخاصة بالتطبيق](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

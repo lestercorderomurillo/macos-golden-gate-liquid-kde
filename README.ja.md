@@ -268,16 +268,6 @@ Finder 風のウィンドウでファイルを閲覧できます。
 
 <br>
 
-### 適応コントラスト
-
-背景に合わせて文字色が変わり、ラベルが読みやすくなります。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="適応コントラスト · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![特徴](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **顔:** デスクトップ,アプリ,アイコン,ウィンドウ装飾のための調整された光と暗いテーマ,自動切り替えとモニターごとに壁紙. [アプリの特定で窓飾り設定](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

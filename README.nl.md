@@ -268,16 +268,6 @@ Bij het opstarten verschijnt een scherm dat past bij het thema.
 
 <br>
 
-### Adaptief contrast
-
-De tekstkleur past zich aan de achtergrond aan zodat labels leesbaar blijven.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Adaptief contrast · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Features](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Uiterlijk:** Gecoördineerde licht- en donkere thema's voor de desktop, apps, icoons en vensterdekoratie, met automatische schakeling en behangpapers per monitor. [App-specifieke ingestelde vensterdekoratie](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)

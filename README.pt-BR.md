@@ -265,16 +265,6 @@ Uma tela que combina com o tema aparece na inicialização.
 
 <br>
 
-### Contraste adaptativo
-
-A cor do texto se adapta ao fundo para manter os rótulos legíveis.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-adaptive-contrast-off-on-a409c5c73b4a.png" alt="Contraste adaptativo · Golden Gate · OFF / ON" width="900">
-</p>
-
-<br>
-
 ![Recursos](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
 - **Aparência:** Temas claros e escuros coordenados para a área de trabalho, aplicativos, ícones e decorações de janelas, com alternância automática e papéis de parede por monitor.
