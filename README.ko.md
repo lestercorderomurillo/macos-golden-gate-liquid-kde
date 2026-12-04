@@ -326,26 +326,16 @@ Git 작업 사본과 로컬 변경 사항을 유지하면서 디스크 공간을
 <details>
 <summary><b>요구 사항</b></summary>
 
-데스크톱, 도구 및 시스템 패키지를 구축하는 데 필요한
+- `sudo`로 패키지를 설치할 수 있는 계정으로 KDE Plasma 6.6 이상에 로그인하세요.
+- 그래픽 설치 프로그램을 열려면 Python 3.10 이상과 PyQt6를 설치하세요.
+- 설치 프로그램이 테마와 필요한 패키지를 다운로드할 수 있도록 인터넷에 연결하세요. 둥근 모서리 효과를 선택하면 해당 효과도 다운로드합니다.
 
-- KDE Plasma 6.6+
-- 파이썬 3.10+ 및 PyQt6
-- `sudo`
-- Qt 6 개발 도구
-- 컴파일된 플라즈마이드 및 KWin 효과에 대한 KDE 및 Qt 6 개발 패키지
-- `cmake`, `g++`, 그리고 `pkg-config` 컴파일된 기능이 선택될 때
-- `dbus-send`
-- `systemctl` 또는 `crontab` 일정한 기능
+OpenRC나 dinit에서 밝은 테마와 어두운 테마 자동 전환 또는 OLED 보호 기능을 사용하려면 cron을 활성화하세요. Artix에서 dinit을 사용한다면 다음 두 명령을 한 번 실행하세요.
 
-다운로드, 결실된 의존성 및 선택적 KDE 둥근 코너에 인터넷 접속이 필요합니다.
-
-| 디스트로 | Qt 6 도구 | KDE 플라즈마 6 개발 패키지 |
-|--------|------------|-----------------------------------|
-| 아치 가족 | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| 페도라 가족 | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
-
-Fedora에서 설치자는 Fedora GTK 3 글로벌 메뉴 수출자를 설치합니다. `unity-gtk3-module`, 그리고 GTK 3 애플리케이션에 로그인하면 로드 됩니다.
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

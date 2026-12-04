@@ -323,24 +323,16 @@ Pour libérer de l’espace disque tout en conservant votre copie Git et votre t
 <details>
 <summary><b>Prérequis</b></summary>
 
-Bureau, outils de compilation et paquets système requis.
+- Ouvrez une session KDE Plasma 6.6 ou ultérieure avec un compte autorisé à installer des paquets avec `sudo`.
+- Installez Python 3.10 ou une version ultérieure ainsi que PyQt6 pour ouvrir le programme d’installation graphique.
+- Connectez-vous à Internet pour que le programme puisse télécharger le thème, les paquets manquants et, si vous le souhaitez, l’effet de coins arrondis.
 
-- KDE Plasma 6.6+
-- Python 3.10+ et PyQt6
-- `sudo`
-- Outils de développement Qt 6
-- Paquets de développement KDE et Qt 6 pour les plasmoïdes compilés et les effets KWin
-- `cmake`, `g++` et `pkg-config` lorsque des fonctionnalités compilées sont sélectionnées
-- `dbus-send`
-- `systemctl` ou `crontab` pour les fonctionnalités planifiées
+Si vous utilisez OpenRC ou dinit, activez cron pour programmer le passage du thème clair au thème sombre et inversement, ou pour utiliser la protection OLED. Sur Artix avec dinit, exécutez ces deux commandes une seule fois.
 
-Un accès à internet est nécessaire pour les téléchargements, les dépendances manquantes et KDE Rounded Corners facultatif.
-
-| Distribution | Outils Qt 6 | Paquets de développement KDE Plasma 6 |
-|--------|------------|-----------------------------------|
-| Famille Arch | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Famille Fedora | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

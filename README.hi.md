@@ -326,26 +326,16 @@ Git की कार्यशील प्रति और अपने स्�
 <details>
 <summary><b>आवश्यकताएँ</b></summary>
 
-आवश्यक डेस्कटॉप, निर्माण उपकरण और सिस्टम पैकेज।
+- KDE Plasma 6.6 या इसके बाद के संस्करण में ऐसे खाते से लॉग इन करें जो `sudo` से पैकेज इंस्टॉल कर सके।
+- ग्राफ़िकल इंस्टॉलर खोलने के लिए Python 3.10 या इसके बाद का संस्करण और PyQt6 इंस्टॉल करें।
+- इंटरनेट से जुड़ें ताकि इंस्टॉलर थीम और ज़रूरी पैकेज डाउनलोड कर सके। अगर आप गोल कोनों वाला इफ़ेक्ट चुनते हैं, तो वह भी डाउनलोड होगा।
 
-- KDE Plasma 6.6+
-- पायथन 3.10+ और PyQt6
-- `sudo`
-- Qt 6 विकास उपकरण
-- कम्पाइल किए गए प्लाज्माइड्स और KWin प्रभावों के लिए KDE और Qt 6 विकास पैकेज
-- `cmake`, `g++`और `pkg-config` जब संकलित सुविधाओं को चुना जाता है
-- `dbus-send`
-- `systemctl` या `crontab` अनुसूचित सुविधाओं के लिए
+अगर आप OpenRC या dinit इस्तेमाल करते हैं, तो लाइट और डार्क थीम अपने आप बदलने या OLED सुरक्षा के लिए cron चालू करें। Artix पर dinit के साथ ये दोनों कमांड एक बार चलाएँ।
 
-डाउनलोड, गायब निर्भरता और वैकल्पिक KDE गोल कोनों के लिए इंटरनेट एक्सेस की आवश्यकता होती है।
-
-| डिस्ट्रो | Qt 6 उपकरण | KDE प्लाज्मा 6 विकास पैकेज |
-|--------|------------|-----------------------------------|
-| आर्क परिवार | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| फेडोरा परिवार | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
-
-Fedora पर, इंस्टॉलर Fedora  ⁇ s GTK 3 वैश्विक मेनू निर्यातक स्थापित करता है, `unity-gtk3-module`, और GTK 3 अनुप्रयोगों के लिए लॉगिन पर लोड करता है.
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

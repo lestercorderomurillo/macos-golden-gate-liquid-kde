@@ -326,27 +326,16 @@ To free disk space while keeping your Git checkout and local work:
 <details>
 <summary><b>Requirements</b></summary>
 
-Required desktop, build tools and system packages.
+- Sign in to KDE Plasma 6.6 or later with an account that can use `sudo` to install packages.
+- Install Python 3.10 or later and PyQt6 to open the graphical installer.
+- Connect to the internet so the installer can download the theme, missing packages and, if you select it, the Rounded Corners effect.
 
-- KDE Plasma 6.6+
-- Python 3.10+ and PyQt6
-- `sudo`
-- Qt 6 development tools
-- KDE and Qt 6 development packages for the compiled plasmoids and KWin effects
-- `cmake`, `g++`, and `pkg-config` when compiled features are selected
-- `dbus-send`
-- `systemctl` or `crontab` for scheduled features
+If you use OpenRC or dinit, enable cron for automatic light/dark switching or OLED care. On Artix with dinit, run these two commands once.
 
-Internet access is required for downloads, missing dependencies and optional KDE Rounded Corners.
-
-| Distro | Qt 6 tools | KDE Plasma 6 development packages |
-|--------|------------|-----------------------------------|
-| Arch family | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Fedora family | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
-
-On Fedora, the installer installs Fedora’s GTK 3 global menu exporter,
-`unity-gtk3-module`, and loads it at login for GTK 3 applications.
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

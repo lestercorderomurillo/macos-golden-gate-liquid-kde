@@ -323,24 +323,16 @@ cd macos-golden-gate-liquid-kde
 <details>
 <summary><b>系统要求</b></summary>
 
-所需的桌面环境、构建工具和系统软件包。
+- 使用有权通过 `sudo` 安装软件包的账户登录 KDE Plasma 6.6 或更高版本。
+- 安装 Python 3.10 或更高版本以及 PyQt6，以便启动图形安装程序。
+- 连接互联网，以便安装程序下载主题和缺少的软件包。如果选用圆角效果，安装程序也会下载该效果。
 
-- KDE Plasma 6.6+
-- Python 3.10+ 和 PyQt6
-- `sudo`
-- Qt 6 开发工具
-- 用于编译型 Plasma 组件和 KWin 特效的 KDE 与 Qt 6 开发包
-- `cmake`, `g++`，以及 `pkg-config`（选择编译功能时）
-- `dbus-send`
-- `systemctl` 或 `crontab`（用于计划功能）
+如果使用 OpenRC 或 dinit，并且需要自动切换浅色和深色主题或使用 OLED 保护功能，请启用 cron。在使用 dinit 的 Artix 系统上，只需执行一次以下两条命令。
 
-下载文件、缺失依赖和可选的 KDE Rounded Corners 需要网络连接。
-
-| 发行版 | Qt 6 工具 | KDE Plasma 6 开发包 |
-|--------|------------|-----------------------------------|
-| Arch 系列 | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Fedora 系列 | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 

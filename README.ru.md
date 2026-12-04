@@ -326,26 +326,16 @@ cd macos-golden-gate-liquid-kde
 <details>
 <summary><b>Требования</b></summary>
 
-Требуется рабочий стол, инструменты и системные пакеты.
+- Войдите в сеанс KDE Plasma 6.6 или новее под учётной записью с правом установки пакетов через `sudo`.
+- Установите Python 3.10 или новее и PyQt6 для запуска графического установщика.
+- Подключитесь к интернету, чтобы установщик мог скачать тему, недостающие пакеты и, по вашему выбору, эффект скругления углов.
 
-- KDE Plasma 6.6+
-- Python 3.10+ и PyQt6
-- `sudo`
-- Qt 6 Инструменты развития
-- Комплексы KDE и Qt 6 для разработки скомпилированных плазмоидов и эффектов KWin
-- `cmake`, `g++`, и `pkg-config` при выборе составленных функций
-- `dbus-send`
-- `systemctl` или `crontab` для расписания
+Если вы используете OpenRC или dinit, включите службу cron для автоматической смены светлой и тёмной тем или защиты OLED. На Artix с dinit достаточно один раз выполнить обе команды.
 
-Доступ к Интернету необходим для загрузки, отсутствующих зависимостей и дополнительных KDE Rounded Corners.
-
-| Дистро | Qt 6 инструменты | KDE Plasma 6 пакеты разработки |
-|--------|------------|-----------------------------------|
-| Семейство Арка | `pacman -S qt6-tools` | `pacman -S extra-cmake-modules plasma-workspace kdecoration libplasma libnotificationmanager libksysguard plasma-activities-stats` |
-| Семейство Федоры | `dnf install qt6-qttools-devel` | `dnf install extra-cmake-modules plasma-workspace-devel kdecoration-devel libplasma-devel knotifications-devel libksysguard-devel kf6-plasma-activities-devel` |
-| openSUSE Tumbleweed | `zypper install qt6-tools-devel` | `zypper install extra-cmake-modules plasma6-workspace-devel kdecoration-devel libKF6Plasma-devel libnotificationmanager6-devel libksysguard6-devel libKF6PlasmaActivitiesStats6-devel` |
-
-На Fedora установщик устанавливает Fedora  ⁇ s GTK 3 глобальный экспортер меню, `unity-gtk3-module`, и загружает его на логин для приложений GTK 3.
+```bash
+sudo pacman -S --needed cronie cronie-dinit
+sudo dinitctl --system enable cronie
+```
 
 </details>
 
