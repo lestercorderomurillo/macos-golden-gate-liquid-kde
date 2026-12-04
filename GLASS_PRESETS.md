@@ -6,11 +6,11 @@ The Dock retains v0.62.0 optics in every view. These are independent community t
 
 ## Component settings
 
-Select a preset, then a component: general windows, Finder, menus, other Plasma popups, Apps + Clipboard, search, Control Center, About, Dock or menu bar. Every component has the same optical controls. Each preset retains its own component edits; **Restore this preset** resets only that preset. Existing defaults are unchanged, including Dock blur 5 and its disabled gradient in all three presets.
+Select a preset, then a component: general windows, Finder, menus, other Plasma popups, Apps + Clipboard, search, Control Center, About, Dock or menu bar. Every component has the same optical controls. Each preset retains its own component edits. In Liquid KDE Settings, **Reset to Defaults** restores all three settings sections to the edition defaults.
 
-**Blur coverage** controls how much blurred backdrop fills the centre. **Transparency — light/dark** edits background SVG fills in Plasma/Kvantum and the QML fills in About and Control Center. It leaves text, icons, masks and borders intact. GTK client CSS is separate from SVG transparency; its windows still receive the selected compositor optics.
+Blur covers the entire glass surface. **Light transparency** and **Dark transparency** adjust the background fill from opaque (0%) to transparent (100%). Text, icons and borders keep their opacity.
 
-**Apply** saves all components in the preset, patches installed backgrounds and reloads the affected surfaces. Cancel discards pending changes. Switching appearance keeps each component's optics and uses its corresponding light/dark fill.
+Liquid KDE Settings applies changes after a brief pause and reloads the affected surfaces. Switching appearance keeps each component’s optics and uses the fill for that appearance.
 
 ## Tahoe (Clear)
 
