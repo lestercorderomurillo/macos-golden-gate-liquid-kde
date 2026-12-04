@@ -36,12 +36,22 @@ def verify_upstream_release(repo: Path, output: Path) -> None:
     ])
     if hashlib.sha256(archive).hexdigest() != pin['sha256']:
         raise ValueError('Tahoe archive checksum mismatch')
-    with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as source:
-        root = 'macos-tahoe-liquid-kde-' + commit + '/'
-        if source.extractfile(root + 'VERSION').read().decode().strip() != version:
-            raise ValueError('Tahoe archive version differs from pin')
-        checker = source.extractfile(root + '.github/scripts/release_evidence.py').read()
-    output.write_bytes(checker)
+    root = 'macos-tahoe-liquid-kde-' + commit + '/'
+    version_path = root + 'VERSION'
+    checker_path = root + '.github/scripts/release_evidence.py'
+    found = {}
+    # Both files precede the large install payloads in the verified Git archive.
+    with tarfile.open(fileobj=io.BytesIO(archive), mode='r|gz') as source:
+        for member in source:
+            if member.name in (version_path, checker_path) and member.isfile():
+                found[member.name] = source.extractfile(member).read()
+                if len(found) == 2:
+                    break
+    if found.get(version_path, b'').decode().strip() != version:
+        raise ValueError('Tahoe archive version differs from pin')
+    if checker_path not in found:
+        raise ValueError('Missing Tahoe evidence checker')
+    output.write_bytes(found[checker_path])
 
 
 if __name__ == '__main__':

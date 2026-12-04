@@ -21,6 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/src/screenshots/
+            !/docs/evidence/
       - name: Install test dependencies
         run: python3 -m pip install pytest
       - name: Test wrapper behavior
@@ -28,31 +34,52 @@ jobs:
 
   staged-icons:
     runs-on: ubuntu-latest
-    container: debian:testing-slim
     steps:
-      - name: Install the native KDE icon test dependencies
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
-            ca-certificates git python3-pytest python3-pil python3-pyqt6 \
-            qt6-base-dev qt6-svg-plugins libkf6iconthemes-dev \
-            librsvg2-bin zstd cmake g++ make pkgconf
       - uses: actions/checkout@v5
-      - name: Render icons from the pinned Golden Gate installation source
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/src/screenshots/
+            !/docs/evidence/
+      - name: Select weekly Debian testing snapshot
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore native icon test dependencies
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/icon-sdk.tar
+          key: icon-sdk-${{ runner.os }}-${{ runner.arch }}-${{ steps.week.outputs.week }}-${{ hashFiles('.github/icon-sdk.Dockerfile') }}
+      - name: Prepare the pinned edition and native test dependencies
         env:
           MAC_TAHOE_NO_UPDATE_CHECK: 'true'
+          SDK_CACHE_HIT: ${{ steps.sdk.outputs.cache-hit }}
         run: |
-          output=$(./installer --prepare)
-          source_dir=$(printf '%s\n' "$output" | tail -n 1)
+          set -euo pipefail
+          ./installer --prepare > "$RUNNER_TEMP/prepared-source.log" &
+          prepare_pid=$!
+          if [[ "$SDK_CACHE_HIT" == true ]]; then
+            docker load --input "$RUNNER_TEMP/icon-sdk.tar"
+          else
+            docker build --pull --tag golden-icon-sdk - < .github/icon-sdk.Dockerfile
+            docker save --output "$RUNNER_TEMP/icon-sdk.tar" golden-icon-sdk
+          fi
+          wait "$prepare_pid" || { cat "$RUNNER_TEMP/prepared-source.log"; exit 1; }
+      - name: Render icons from the pinned Golden Gate installation source
+        run: |
+          source_dir=$(tail -n 1 "$RUNNER_TEMP/prepared-source.log")
           cmp defaults.json "$source_dir/src/scripts/defaults.json"
-          cd "$source_dir"
-          python3 -m pytest -q tests/test_reserved_menu_icons.py \
-            tests/test_status_icons.py --junitxml="$RUNNER_TEMP/staged-icons.xml"
+          mkdir -p "$RUNNER_TEMP/icon-reports"
+          docker run --rm -v "$source_dir:/repo" -w /repo \
+            -v "$RUNNER_TEMP/icon-reports:/reports" golden-icon-sdk \
+            python3 -m pytest -q tests/test_reserved_menu_icons.py \
+              tests/test_status_icons.py --junitxml=/reports/staged-icons.xml
           python3 - <<'PY'
           import os
           from pathlib import Path
           from xml.etree import ElementTree
-          report = Path(os.environ["RUNNER_TEMP"]) / "staged-icons.xml"
+          report = Path(os.environ["RUNNER_TEMP"]) / "icon-reports/staged-icons.xml"
           cases = ElementTree.parse(report).findall(".//testcase")
           skipped = [case.get("name") for case in cases if case.find("skipped") is not None]
           if not cases or skipped:

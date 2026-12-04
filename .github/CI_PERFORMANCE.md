@@ -1,5 +1,29 @@
 # CI/CD performance
 
+## December 3 tooling and release rehearsal
+
+| Operation | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| Golden Gate impact query for `bootstrap.py` | 98 ms | 42 ms | 57% |
+| Tahoe impact query for `src/installer/wizard_window.py` | 927 ms | 91 ms | 90% |
+| Fresh Golden Gate checkout and 102 wrapper tests | 14.16 s | 2.79 s | 80% |
+| Fresh Golden Gate checkout through the final release evidence check | 39.31 s | 23.88 s | 39% |
+
+Graph times are medians of five local queries per implementation. The full
+adjacency maps and both impact reports matched the previous reader. The wrapper
+comparison used separate shallow GitHub fetches of the same commit and the same
+installed pytest. Both runs passed all 102 cases.
+
+The release rehearsal fetched the public v0.91.10 tag into fresh directories
+and validated the same 474,550,097-byte Tahoe archive, gallery and release
+evidence in each run. The candidate fetched evidence inputs concurrently with
+the archive verification. These single-run network timings exclude GitHub's
+runner queue and the publication step. The icon job caches its Debian test
+environment by week and recipe. Its native test time is separate from the
+wrapper suite above.
+
+## November 16 GitHub Actions measurements
+
 Measured on 2026-11-16 using GitHub-hosted Ubuntu runners. Durations below
 measure job execution, including setup and cache transfers; queue time is
 excluded. Full-CI duration spans the first job start to the last job finish.
