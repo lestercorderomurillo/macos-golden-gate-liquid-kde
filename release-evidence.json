@@ -1,34 +1,33 @@
 {
-  "version": "0.93.1",
+  "version": "0.94.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Ship the shared Finder live transparency correction with an immutable Tahoe archive.",
+  "scope": "Release the dark About fix and the maintainer’s active Golden Gate (Official) material settings.",
   "checks": [
     {
       "command": "python3 -m pytest -q tests (102 passed)",
       "result": "passed"
     },
     {
-      "command": "check_pair.py --tahoe <tahoe> --golden <golden> --archive <commit-archive> passed. Confirmed published Tahoe v0.93.1 (Recommended), remote tag and commit, archived VERSION and SHA-256.",
+      "command": "check_pair.py verified the published Tahoe tag, immutable commit, archived version and SHA-256.",
       "result": "passed"
     },
     {
-      "command": "On KDE neon Wayland with GTK 4.14.5, the installed Golden Gate Finder sidebar updated in the open window at 0%, 50% and 80% in both appearances. Returning to 80% reproduced the initial pixels.",
+      "command": "The installed global menu opened About on CachyOS Wayland after loading the candidate plugin. The maintainer confirmed the fix. A separate same-window measurement on that desktop covered 0%, 40% and 100% transparency.",
+      "result": "passed"
+    },
+    {
+      "command": "On KDE neon, the installer wrote all ten selected Golden Gate (Official) material groups into kwinrc. Opened the installed About window from the guest system menu in dark appearance.",
       "result": "passed"
     }
   ],
   "captures": [
     {
-      "path": "docs/evidence/golden-gate-finder-comparison-215d6c57a728.png",
-      "sha256": "215d6c57a728fd6769c50b6c4ef6ef041faf1c0c0ff7f14d8b5725ff5e91e216",
-      "reviewed": true
-    },
-    {
-      "path": "docs/evidence/golden-gate-finder-live-3dae7099bc8b.gif",
-      "sha256": "3dae7099bc8b2be47661e5253b7293255b9ccaf68df1780d9610907ea5717944",
+      "path": "docs/evidence/golden-gate-about-dark-97e4e00d3fa8.png",
+      "sha256": "97e4e00d3fa87c26654cee1f9522309dee296e9a9bb52780ca07ee7d42f1c8ba",
       "reviewed": true
     }
   ],
-  "approval": "The maintainer approved the actual Finder comparison and live adjustment preview from candidate a36847f0 and requested a paired recommended v0.93.1 release.",
-  "source_sha256": "1ac334848de258a248d272e69f05afdc26fd5dc3a566b0d83bb2cd1c3a1080fd",
-  "coverage_limits": "The captures show Golden Gate on KDE neon with Nautilus 46.4. Tahoe records the additional X11 and GTK 4.22 check. An existing Files process needs a one-time restart after installation to load the extension."
+  "approval": "The maintainer confirmed the installed About fix on their own desktop and requested v0.94 as recommended with their current Golden Gate Official settings.",
+  "source_sha256": "4f26f576b6f62a189ca63d1096c937300bee0e25063d91e5b8c446aad14471cb",
+  "coverage_limits": "The comparison uses the real About window with fixture hardware details at 0% dark transparency. The Official preset ships 48.75% for About in dark appearance. The focused guest check exercised material setup and the system menu."
 }

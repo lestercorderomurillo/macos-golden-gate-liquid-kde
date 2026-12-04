@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.93.1** passed all 102 wrapper tests. The pinned Tahoe archive matched the published tag, version and SHA-256. On KDE neon, the same Files window followed sidebar transparency changes in light and dark appearances. [Before and after](docs/evidence/golden-gate-finder-comparison-215d6c57a728.png) · [Live adjustment](docs/evidence/golden-gate-finder-live-3dae7099bc8b.gif) · [Release evidence](release-evidence.json).
+**v0.94.0** passed 102 wrapper tests and matched the published Tahoe archive. The installed About window was confirmed on CachyOS Wayland. The Golden Gate (Official) installer preset reproduced all ten approved material groups in KDE neon. [Dark About comparison](docs/evidence/golden-gate-about-dark-97e4e00d3fa8.png) · [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
