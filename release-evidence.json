@@ -1,20 +1,25 @@
 {
-  "version": "0.91.9",
+  "version": "0.91.10",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Global desktop widget dimming, removal of per-widget material controls and legacy optics overrides.",
+  "scope": "Development promotion covering desktop widgets, glass controls, panel foregrounds, Files, Dock labels, launcher dragging, the optional lock screen and Spotlight.",
   "checks": [
     {
-      "command": "pytest -q tests/test_desktop_widgets.py (9 passed)",
+      "command": "python3 -m pytest -q tests (101 passed)",
+      "result": "passed"
+    },
+    {
+      "command": "check_pair.py --archive against the published Tahoe commit archive",
       "result": "passed"
     }
   ],
   "captures": [
     {
-      "path": "docs/evidence/widget-dimming-0b84f71b941b.png",
-      "sha256": "0b84f71b941bbc7dae5ca636c9d6f6dbbabd9771d9cf7d7a0a9ea008da26f8ae",
+      "path": "docs/evidence/widget-settings-full-888e105f79bf.png",
+      "sha256": "888e105f79bf747ca440edbcd8f6211436dcb04262616873fca01e4642ec5aba",
       "reviewed": true
     }
   ],
-  "approval": "Maintainer explicitly approved the captured installer selector and requested paired publication.",
-  "source_sha256": "8de8aeb8bdb0a23ff84192638f48e14e520a544c4e5cbf0ce97c85cf54a73889"
+  "approval": "The maintainer confirmed the existing captures were already approved and requested publication of both dev branches.",
+  "source_sha256": "f1de3087924d1fb22734e111157b2a8c0af2478eca08a4684009ec5dfd73f649",
+  "coverage_limits": "Publication checks reused the approved visual review. No new desktop captures, multi-SDK rendering checks or full guest installation were run for this release."
 }

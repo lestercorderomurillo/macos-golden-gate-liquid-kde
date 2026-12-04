@@ -1,6 +1,6 @@
 # Installer testing
 
-**v0.91.9** passed the nine desktop widget tests. [Release evidence](release-evidence.json).
+**v0.91.10** passed all 101 wrapper tests. [Release evidence](release-evidence.json).
 
 [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
