@@ -20,11 +20,16 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /*
-            !/src/screenshots/*
+            /upstream.json
+            /VERSION
+            /.github/scripts/verify_upstream_release.py
+            /release-evidence.json
             /src/screenshots/release-capture.json
-      - name: Fetch the photographs referenced by release evidence
+      - name: Verify the pinned Tahoe archive while fetching release inputs
         run: |
+          set -euo pipefail
+          python3 .github/scripts/verify_upstream_release.py &
+          verifier=$!
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -35,14 +40,14 @@ jobs:
           captures = json.loads(Path("release-evidence.json").read_text()).get("captures", [])
           paths = [str(gallery / name) for name in images]
           paths.extend(item["path"] for item in captures)
-          if paths:
-              subprocess.run(["git", "--literal-pathspecs", "checkout", "--ignore-skip-worktree-bits",
-                              "HEAD", "--", *paths], check=True)
+          patterns = ["/*", "!/src/screenshots/*", "/src/screenshots/release-capture.json"]
+          for path in paths:
+              literal = "".join("\\" + c if c in "\\*?[] " else c for c in path)
+              patterns.append("/" + literal)
+          subprocess.run(["git", "sparse-checkout", "set", "--no-cone", "--stdin"],
+                         input="\n".join(patterns) + "\n", text=True, check=True)
           PY
-      - name: Verify immutable Tahoe release and fetch its evidence checker
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/verify_upstream_release.py
+          wait "$verifier"
       - name: Verify focused local evidence
         run: python3 "$RUNNER_TEMP/tahoe-release-evidence.py" --fetch-refs --repo .
       - name: Publish installable release
