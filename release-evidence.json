@@ -1,34 +1,19 @@
 {
-  "version": "0.95.2",
+  "version": "0.95.3",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Recommended Golden Gate release using the verified Tahoe menu and glass changes.",
+  "scope": "Launcher freeze fixes and five-second Plasma shell recovery.",
   "checks": [
     {
-      "command": "Verified the published Tahoe tag, recommended release, icon asset digest, archived VERSION and all changed regular files against the release checkout. Calculated the codeload archive SHA-256.",
+      "command": "Verified the Tahoe release, exact tag, archived VERSION and archive SHA-256 before setting the pin.",
       "result": "passed"
     },
     {
-      "command": "Ran ./installer --prepare against the clean approved Tahoe checkout, compared edition defaults, VERSION and component ledger, and checked that the pending Spotlight sources were absent.",
-      "result": "passed"
-    },
-    {
-      "command": "Reviewed the installed Golden Gate View menu, Recent Items, Finder opacity, widget blur, popup tint and Dock label previews with the maintainer.",
+      "command": "./installer --prepare with the release checkout: compared staged theme_switch.py, patched launcher QML, component hashes and Golden Gate defaults.",
       "result": "passed"
     }
   ],
-  "captures": [
-    {
-      "path": "docs/evidence/golden-gate-dock-label-refraction-2e216cc74ba1.png",
-      "sha256": "2e216cc74ba170ba03e8d10b8b95a6e86974e2a7b7d19d5593a0d83781fd9087",
-      "reviewed": true
-    },
-    {
-      "path": "docs/evidence/golden-gate-widget-blur-5087cff187e4.webp",
-      "sha256": "5087cff187e4fef83eeb42a2afc6a6c6b6884e113bd5f65ab81c9ca3d8fa6fc0",
-      "reviewed": true
-    }
-  ],
-  "approval": "The maintainer approved the linked v0.95.2 visual candidate and requested recommended publication in both editions, excluding pending Siri and Spotlight work.",
-  "coverage_limits": "Edition staging was checked locally. Existing component captures and focused Tahoe tests are reused. No new full installation or upgrade was run for this combined release.",
-  "source_sha256": "58623fdf71ddadafcab41f2cf44b11371d2d01ec9e1cbf976cedc2ccf78953dc"
+  "captures": [],
+  "approval": "The maintainer requested the freeze fixes, automatic shell recovery and paired publication.",
+  "coverage_limits": "The original incident had no stack trace. The frozen-shell recovery was exercised on systemd in KDE neon. The traditional-session fallback was not exercised. The launcher interaction checks used X11 in the guest. Full distribution CI runs independently.",
+  "source_sha256": "f2cd88b9619521869d7399fc7ef0716b5c86a4f003a3e11b56de8110c4621579"
 }
