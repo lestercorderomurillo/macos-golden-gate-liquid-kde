@@ -22,6 +22,13 @@ runner queue and the publication step. The icon job caches its Debian test
 environment by week and recipe. Its native test time is separate from the
 wrapper suite above.
 
+The first Debian SDK build took 162 s from runner startup to the nine native
+test results. The cache hit took 116 s, compared with 137 s before caching.
+Running the two independent native test files concurrently then took 43.0 s
+against 59.5 s serially on the same isolated local machine. Both runs produced
+the same nine case IDs with zero skips. The local comparison covers test
+execution only.
+
 ## November 16 GitHub Actions measurements
 
 Measured on 2026-11-16 using GitHub-hosted Ubuntu runners. Durations below

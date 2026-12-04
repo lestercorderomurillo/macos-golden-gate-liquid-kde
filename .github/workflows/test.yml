@@ -73,15 +73,22 @@ jobs:
           mkdir -p "$RUNNER_TEMP/icon-reports"
           docker run --rm -v "$source_dir:/repo" -w /repo \
             -v "$RUNNER_TEMP/icon-reports:/reports" golden-icon-sdk \
-            python3 -m pytest -q tests/test_reserved_menu_icons.py \
-              tests/test_status_icons.py --junitxml=/reports/staged-icons.xml
+            sh -c '
+              python3 -m pytest -q -p no:cacheprovider tests/test_reserved_menu_icons.py --junitxml=/reports/menu.xml &
+              menu_pid=$!
+              status=0
+              python3 -m pytest -q -p no:cacheprovider tests/test_status_icons.py --junitxml=/reports/status.xml || status=1
+              wait "$menu_pid" || status=1
+              exit "$status"
+            '
           python3 - <<'PY'
           import os
           from pathlib import Path
           from xml.etree import ElementTree
-          report = Path(os.environ["RUNNER_TEMP"]) / "icon-reports/staged-icons.xml"
-          cases = ElementTree.parse(report).findall(".//testcase")
-          skipped = [case.get("name") for case in cases if case.find("skipped") is not None]
-          if not cases or skipped:
-              raise SystemExit(f"Incomplete staged icon coverage: {len(cases)} cases, skipped {skipped}")
+          reports = Path(os.environ["RUNNER_TEMP"]) / "icon-reports"
+          for report in ("menu.xml", "status.xml"):
+              cases = ElementTree.parse(reports / report).findall(".//testcase")
+              skipped = [case.get("name") for case in cases if case.find("skipped") is not None]
+              if not cases or skipped:
+                  raise SystemExit(f"Incomplete {report}: {len(cases)} cases, skipped {skipped}")
           PY
