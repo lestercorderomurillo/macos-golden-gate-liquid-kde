@@ -1,8 +1,8 @@
 # Installer testing
 
-**v0.95.2** was checked against the approved appearance previews, the staged edition defaults and the published Tahoe archive. [Release evidence](release-evidence.json).
+**v0.96.0** was checked against the approved Spotlight and glass previews, the staged edition defaults and the published Tahoe source archive. [Release evidence](release-evidence.json).
 
-[Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
+The photographs below retain their original capture provenance. [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
 ## Settings
 
