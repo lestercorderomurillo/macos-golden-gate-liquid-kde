@@ -1,14 +1,10 @@
 {
-  "version": "0.98.2",
+  "version": "0.99.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Keep Launchpad responsive when switching between Grid and List by restoring search focus before loading the next app view.",
+  "scope": "Center the Liquid Glass preview toolbar glyphs over Prism in both appearances; ship the approved Spotlight menu entry, glass profiles and desktop showcase.",
   "checks": [
     {
-      "command": "bash -c 'set -eu\nmkdir -p \"$TMPDIR/tmp\"\nexport PYTEST_DISABLE_PLUGIN_AUTOLOAD=1\nexport QT_NO_XDG_DESKTOP_PORTAL=1\nexport MESA_SHADER_CACHE_DIR=\"$XDG_CACHE_HOME/mesa_shader_cache\"\nexec bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc \\\n    --bind \"$TMPDIR\" \"$TMPDIR\" --bind \"$TMPDIR/tmp\" /tmp --bind \"$TMPDIR/tmp\" /var/tmp \\\n    --setenv TMPDIR /tmp -- \"$@\"\n' release-check python3 -B -m pytest -q --tb=short -p no:cacheprovider --basetemp=/tmp/wrapper tests/test_bootstrap.py::test_golden_gate_defaults_to_tahoe_launcher tests/test_bootstrap.py::test_local_checkout_stages_current_files_without_network tests/test_release_workflow.py",
-      "result": "passed"
-    },
-    {
-      "command": "bash -c 'set -eu\nmkdir -p \"$TMPDIR/tmp\"\nexport PYTEST_DISABLE_PLUGIN_AUTOLOAD=1\nexport QT_NO_XDG_DESKTOP_PORTAL=1\nexport MESA_SHADER_CACHE_DIR=\"$XDG_CACHE_HOME/mesa_shader_cache\"\nexec bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc \\\n    --bind \"$TMPDIR\" \"$TMPDIR\" --bind \"$TMPDIR/tmp\" /tmp --bind \"$TMPDIR/tmp\" /var/tmp \\\n    --setenv TMPDIR /tmp -- \"$@\"\n' release-check python3 -B -c 'import json, os, runpy, shutil, tempfile\nfrom pathlib import Path\nsource = Path(os.environ[\"GOLDEN_GATE_TAHOE_SOURCE\"])\npayload = Path(\"src/offline/plasmoids/org.kde.mac-tahoe-liquid-kde.launcher/contents/ui/AllAppsList.qml\")\nwith tempfile.TemporaryDirectory(prefix=\"edition-check-\") as directory:\n    root = Path(directory)\n    for name in (\"bootstrap.py\", \"VERSION\", \"upstream.json\", \"defaults.json\"):\n        shutil.copy2(name, root / name)\n    staged = runpy.run_path(str(root / \"bootstrap.py\"))[\"prepare\"]()\n    defaults = json.loads((root / \"defaults.json\").read_text())\n    actual = json.loads((staged / \"src/scripts/defaults.json\").read_text())\n    assert all(actual.get(key) == value for key, value in defaults.items()), actual\n    assert (staged / payload).read_bytes() == (source / payload).read_bytes()\n    assert (staged / \"VERSION\").read_bytes() == (root / \"VERSION\").read_bytes()\n    print(\"Golden Gate staging retains its edition defaults and the verified Launchpad view.\")\n'",
+      "command": "bash -c 'set -eu\nmkdir -p \"$TMPDIR/tmp\"\nexport PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_NO_XDG_DESKTOP_PORTAL=1\nexport MESA_SHADER_CACHE_DIR=\"$XDG_CACHE_HOME/mesa_shader_cache\"\nexec bwrap --unshare-all --die-with-parent --ro-bind / / --dev /dev --proc /proc \\\n    --bind \"$TMPDIR\" \"$TMPDIR\" --bind \"$TMPDIR/tmp\" /tmp --bind \"$TMPDIR/tmp\" /var/tmp \\\n    --setenv TMPDIR /tmp -- \"$@\"\n' release-check python3 -B -m pytest -q --tb=short -p no:cacheprovider --basetemp=/tmp/golden-tests tests/test_bootstrap.py::test_prepare_changes_only_defaults_and_reuses_verified_cache tests/test_bootstrap.py::test_local_checkout_stages_current_files_without_network tests/test_release_workflow.py",
       "result": "passed"
     },
     {
@@ -17,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "Standing paired-release authorization in AGENTS.md for a brief nonvisual fix requested by the maintainer.",
-  "coverage_limits": "Isolated X11 plasmoidviewer exercised the actual options menu with mouse and keyboard across both editions, presets, appearances and fractional scale. A separate 334-app stress probe completed 24 switches. The reported complete freeze was intermittent and was not reproduced. The installed Wayland desktop was not exercised. Full distro CI runs independently.",
-  "source_sha256": "0d07a4f62e8de3d110ecaed47a1a519f7e8eac6a7284bc6ec5b2e65ddab9cbe4"
+  "approval": "On 2026-12-05 the maintainer reviewed the v0.99.0 Prism and aligned-button preview, then authorized the Recommended paired release with \u201csi release como recomendada\u201d and \u201csi mandelo\u201d. Reviewed KDE neon preview SHA-256: f0268547ecad71648bf9471ba07c0e5644fcfa256db7a629c240df98e7cc6848.",
+  "coverage_limits": "Approved light and dark installer glass samples were rendered in isolated X11 in a disposable KDE neon Plasma 6.8.1 guest for Tahoe and staged Golden Gate. Glass-sample, Spotlight and wrapper tests are focused; installed compositor behavior and the full distro matrix are tracked separately. The preceding Garuda SDK job could not download its pinned upstream image.",
+  "source_sha256": "f1141944e9ad9d69f3729d0a7fe0f65000bcc4a7d94627e58bb07b5ac3192bbd"
 }
