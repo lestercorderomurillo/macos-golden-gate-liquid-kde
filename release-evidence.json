@@ -1,10 +1,10 @@
 {
-  "version": "0.99.1",
+  "version": "0.99.2",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Keep Spotlight Actions keyboard navigation and activation in the result list when the mode chooser is hidden.",
+  "scope": "Consolidate the wallpaper picker into macOS, My wallpapers and Scenery, suppress legacy and identical wallpaper entries, and hide horizontal scrollbars until hover or scrolling.",
   "checks": [
     {
-      "command": "python3 -B -m pytest -q --tb=short -p no:cacheprovider tests/test_bootstrap.py::test_prepare_changes_only_defaults_and_reuses_verified_cache tests/test_bootstrap.py::test_local_checkout_stages_current_files_without_network tests/test_release_workflow.py",
+      "command": "/usr/bin/python3 -B -m pytest -q --tb=short -p no:cacheprovider tests/test_bootstrap.py::test_prepare_changes_only_defaults_and_reuses_verified_cache tests/test_bootstrap.py::test_local_checkout_stages_current_files_without_network tests/test_release_workflow.py",
       "result": "passed"
     },
     {
@@ -13,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "This routine nonvisual fix is published under the paired-release authorization in both AGENTS.md guides.",
-  "coverage_limits": "Reproduced the Files switch after clicking an empty Actions field and pressing Down twice and Enter on Plasma 6.8.1 Wayland. The candidate opened System Monitor and Konsole by keyboard in classic Spotlight. The staged Golden Gate defaults also passed the mode chooser, keyboard activation, and mouse activation of a desktop action in Smart Search. The last Garuda CI job could not download its pinned upstream SDK image.",
-  "source_sha256": "3a7a3c4e8080ca3577da6d7b71ebe423dccfbfd5f037d4513d3c97b7583f651d"
+  "approval": "The maintainer requested \"release version\" after receiving the actual dark, light and hover previews of the wallpaper picker.",
+  "coverage_limits": "The shared candidate and staged Golden Gate source were opened through Settings in a disposable KDE neon guest on Plasma 6.8.1, Qt 6.11.1 and Wayland. Both appearances passed gallery, selection, duplicates, hover, scroll timeout and keyboard checks. Golden Gate preview hashes begin 8c620a7ed673 (dark), 980f269423dc (light) and 323cbbf4caa2 (hover). The unchanged native components and full distro matrix were outside this focused qualification. The prior Garuda run failed during SDK setup.",
+  "source_sha256": "0eda7fcc331dfdbe7ce94fc4aa3de62ca3b477f749fff3f9a32bf42b871a1538"
 }
