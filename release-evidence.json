@@ -1,19 +1,23 @@
 {
-  "version": "0.97.2",
+  "version": "0.98.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Use a solid white thumb in light and dark appearance for Liquid Glass settings, the Control Center, launcher configuration and the Dock volume tooltip.",
+  "scope": "Share the Control Center material with widget popups, reorganize and align Appearance, remove the experimental notice, and include the Dock and Display settings changes while retaining the solid-white slider.",
   "checks": [
     {
-      "command": "./installer --prepare with the isolated Tahoe slider candidate and Golden Gate defaults.",
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag, version and recorded source archive checksum.",
+      "command": "python3 -c 'import json, bootstrap; source = bootstrap.prepare(); defaults = json.loads((source / \"src/scripts/defaults.json\").read_text()); assert defaults[\"wallpaper\"] == \"MacGoldenGate\" and defaults[\"launcher_preset\"] == 1; assert \"def page_appearance_switches\" in (source / \"src/installer/wizard_window.py\").read_text(); assert \"test_widget_popups_use_the_complete_control_center_material\" in (source / \"tests/test_glass_presets.py\").read_text()'",
+      "result": "passed"
+    },
+    {
+      "command": "Verified the published Tahoe tag and source archive checksum.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer approved the solid-white slider preview and requested publication for both editions in the Recommended channel on 2026-12-04.",
-  "coverage_limits": "Focused tests and a KDE neon Plasma 6.8.1 Wayland overlay. The candidate Control Center brightness and volume, Dock volume and both editions' Appearance slider were rendered. Launcher slider code and Golden Gate source staging were exercised. Full distro CI runs separately.",
-  "source_sha256": "1eab7ca1eada369c1bb30dd9adcdd30ad754eda72a187a6d9507811cd128ff8c"
+  "approval": "Maintainer explicitly authorized Recommended v0.98.0 for Tahoe and Golden Gate with the four recovered changes and pending branch updates on 2026-12-04.",
+  "coverage_limits": "168 focused Tahoe tests and 23 additional glass-surface and native settings tests passed. The Acrylic Glass effect and KCM built with KWin 6.7.4 for Wayland and X11. A disposable KDE neon Plasma 6.8.1 Wayland guest installed and loaded the candidate in Tahoe. Focused Wayland captures of both editions exercised the Appearance layout and white slider on light and dark surfaces. The reference guest reported a stale or customized GTK 4 legacy stylesheet during the full appearance-transition capture. Golden Gate staging used the candidate Tahoe source and edition defaults. The full distribution matrix runs independently.",
+  "source_sha256": "d323ef7eb936c3f7696cf11b5833904a28853afaa37df09d586fdada66212f6e"
 }
