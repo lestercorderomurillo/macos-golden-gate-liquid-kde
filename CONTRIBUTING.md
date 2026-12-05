@@ -103,7 +103,35 @@ commit to `main` without a second suite or a polling job; send runtime changes
 through `dev` first. Markdown and documentation-image-only changes do not start
 the runtime matrix. Use command results as delivery evidence instead of repeated
 publication or branch lookups. Golden Gate validates the immutable Tahoe tag and
-archive once, without waiting for or querying the GitHub release page.
+archive once. For a pin with `source_asset_sha256`, it verifies the compact
+source record produced by Tahoe's release workflow. Older pins continue to
+verify the full archive.
+
+For a routine nonvisual fix, run `python3 tools/publish_pair.py --help` from
+Golden Gate. The command uses the committed `dev` candidates by default. Pass
+one focused check per edition and add more `--tahoe-check` or `--golden-check`
+arguments as needed. Choose a Golden Gate check for the candidate Tahoe source.
+The command sets `GOLDEN_GATE_TAHOE_SOURCE` to the prepared Tahoe worktree and
+records both the executed checks and the limits you supply.
+
+```bash
+python3 tools/publish_pair.py MAJOR.MINOR.PATCH \
+  --tahoe-check 'python3 -m pytest -q tests/affected_tahoe_test.py' \
+  --golden-check 'python3 -m pytest -q tests/affected_golden_gate_test.py' \
+  --scope 'Describe the fix' \
+  --approval 'Record the authorization for the paired release' \
+  --coverage-limits 'Describe any relevant untested behavior'
+```
+
+Replace the version, checks and evidence fields with the candidate's values.
+The default run prepares isolated worktrees and executes the selected checks
+without pushing. Add `--publish` to promote and publish both candidates and
+`--recommended` to include the version in the default update channel. A
+successful Tahoe workflow and the verified source record are required before
+the Golden Gate pin is written. Use `--publish --resume` with the same version
+and channel to continue after a partial release. If a workflow failed, resolve
+its failure before retrying that exact tag. The command prints the elapsed time
+and URL for each publication. Full CI continues under `test.yml`.
 
 ## Agent navigation
 

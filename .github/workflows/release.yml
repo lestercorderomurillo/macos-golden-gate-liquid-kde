@@ -25,7 +25,7 @@ jobs:
             /.github/scripts/verify_upstream_release.py
             /release-evidence.json
             /src/screenshots/release-capture.json
-      - name: Verify the pinned Tahoe archive while fetching release inputs
+      - name: Verify the pinned Tahoe source while fetching release inputs
         run: |
           set -euo pipefail
           python3 .github/scripts/verify_upstream_release.py &
@@ -54,15 +54,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           tag="v$(cat VERSION)"
-          printf 'Focused local checks and reviewed component captures passed. Full remote CI runs independently; inspect its current result before treating this release as fully qualified.\n\nhttps://github.com/%s/actions/workflows/test.yml\n' "$GITHUB_REPOSITORY" > /tmp/release-notes.txt
+          notes="$RUNNER_TEMP/release-notes.txt"
+          printf 'Focused local checks and reviewed component captures passed. Full remote CI runs independently; inspect its current result before treating this release as fully qualified.\n\nhttps://github.com/%s/actions/workflows/test.yml\n' "$GITHUB_REPOSITORY" > "$notes"
           title="$tag"
           release_flags=(--prerelease --latest=false)
           if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] && grep -Fxq "$tag" .github/recommended-releases; then
             title="$tag (Recommended)"
             release_flags=(--latest)
           fi
-          printf '\n[Download the shared prebuilt icon ZIP](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/download/%s/MacTahoeLiquidKde-Icons.zip)\n' "$tag" >> /tmp/release-notes.txt
+          printf '\n[Download the shared prebuilt icon ZIP](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/download/%s/MacTahoeLiquidKde-Icons.zip)\n' "$tag" >> "$notes"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --verify-tag --title "$title" --notes-file /tmp/release-notes.txt "${release_flags[@]}"
+            gh release create "$tag" --verify-tag --title "$title" --notes-file "$notes" "${release_flags[@]}"
           fi
