@@ -1,7 +1,7 @@
 {
-  "version": "0.97.0",
+  "version": "0.97.1",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Reduce Acrylic Glass to six choices and link the top panel with the context-menu material.",
+  "scope": "Refresh the Water, Normal, and Frosted Acrylic Glass templates from the maintainer-approved configuration. Upgrade and reinstall replace all three pre-revision templates while keeping the selected blend position.",
   "checks": [
     {
       "command": "./installer --prepare",
@@ -13,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested experimental publication after reviewing the six-option candidate shown from KDE neon (preview SHA-256 prefix 989379c9efe6).",
-  "coverage_limits": "The editor selector and grouped saves were exercised in a disposable KDE neon Plasma 6.8.1 session. Golden Gate staging and its edition defaults were verified. The compositor renderer is unchanged.",
-  "source_sha256": "e65d6dcdd205f4cddb906f1656babff023c50b4d751e907f38d3d9fae7ad1fe3"
+  "approval": "Maintainer approved publishing the read-back settings as 0.97.1 Recommended and confirmed continuation. All 30 bundled material records matched the approved local profiles.",
+  "coverage_limits": "KDE neon Plasma 6.8.1 Wayland guest with Golden Gate defaults verified the Acrylic Glass upgrade and Settings reinstall from seeded 0.97.0 materials, read back every profile, and confirmed KWin loaded the effect. Native KCM controls and the isolated shader probe passed. Full desktop installation and other session and distribution combinations were not repeated locally.",
+  "source_sha256": "637b7fd1d88bd27a85eb2c98270f52d6944dc43661b9c48206d58390bb9b91d1"
 }
