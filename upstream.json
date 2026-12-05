@@ -1,7 +1,7 @@
 {
   "repository": "lestercorderomurillo/macos-tahoe-liquid-kde",
-  "commit": "098ffc7c626808aa3884f38c3427630e1c87fc6f",
-  "sha256": "7ecc82959361f34c912b924fd077bd43c74bb1163c9d8c3b929c5d74558911ca",
-  "version": "0.97.1",
-  "source_asset_sha256": "fd70bc847ff95a390ab0d7fa9432dcc2a84990c80ee464e1adf83985bdcee7c9"
+  "commit": "1662de5feb8606aa7ff350e4f2f095311c2e689a",
+  "sha256": "c88f33aa46f7a4072908d47025b6de1e38a29cd24ad0e67beec2239cecb8ec74",
+  "version": "0.97.2",
+  "source_asset_sha256": "be790dd13c173ff1c68aa4e3895c0fe66bd39866a9ba31818a72a8541754c62f"
 }

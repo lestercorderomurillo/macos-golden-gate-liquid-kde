@@ -1,19 +1,19 @@
 {
-  "version": "0.97.1",
+  "version": "0.97.2",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Refresh the Water, Normal, and Frosted Acrylic Glass templates from the maintainer-approved configuration. Upgrade and reinstall replace all three pre-revision templates while keeping the selected blend position.",
+  "scope": "Use a solid white thumb in light and dark appearance for Liquid Glass settings, the Control Center, launcher configuration and the Dock volume tooltip.",
   "checks": [
     {
-      "command": "./installer --prepare",
+      "command": "./installer --prepare with the isolated Tahoe slider candidate and Golden Gate defaults.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag and source archive checksum.",
+      "command": "Verified the published Tahoe tag, version and recorded source archive checksum.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer approved publishing the read-back settings as 0.97.1 Recommended and confirmed continuation. All 30 bundled material records matched the approved local profiles.",
-  "coverage_limits": "KDE neon Plasma 6.8.1 Wayland guest with Golden Gate defaults verified the Acrylic Glass upgrade and Settings reinstall from seeded 0.97.0 materials, read back every profile, and confirmed KWin loaded the effect. Native KCM controls and the isolated shader probe passed. Full desktop installation and other session and distribution combinations were not repeated locally.",
-  "source_sha256": "637b7fd1d88bd27a85eb2c98270f52d6944dc43661b9c48206d58390bb9b91d1"
+  "approval": "Maintainer approved the solid-white slider preview and requested publication for both editions in the Recommended channel on 2026-12-04.",
+  "coverage_limits": "Focused tests and a KDE neon Plasma 6.8.1 Wayland overlay. The candidate Control Center brightness and volume, Dock volume and both editions' Appearance slider were rendered. Launcher slider code and Golden Gate source staging were exercised. Full distro CI runs separately.",
+  "source_sha256": "1eab7ca1eada369c1bb30dd9adcdd30ad754eda72a187a6d9507811cd128ff8c"
 }
