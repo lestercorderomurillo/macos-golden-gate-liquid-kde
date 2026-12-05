@@ -1,19 +1,23 @@
 {
-  "version": "0.95.3",
+  "version": "0.96.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Launcher freeze fixes and five-second Plasma shell recovery.",
+  "scope": "Spotlight, shared Water, Normal and Frosted profiles, native launcher and Files fixes, paired release tooling",
   "checks": [
     {
-      "command": "Verified the Tahoe release, exact tag, archived VERSION and archive SHA-256 before setting the pin.",
+      "command": "python3 -B -m pytest -q -p no:cacheprovider tests/test_release_workflow.py tests/test_publish_pair.py",
       "result": "passed"
     },
     {
-      "command": "./installer --prepare with the release checkout: compared staged theme_switch.py, patched launcher QML, component hashes and Golden Gate defaults.",
+      "command": "./installer --prepare",
+      "result": "passed"
+    },
+    {
+      "command": "Verified the published Tahoe tag and source archive checksum.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested the freeze fixes, automatic shell recovery and paired publication.",
-  "coverage_limits": "The original incident had no stack trace. The frozen-shell recovery was exercised on systemd in KDE neon. The traditional-session fallback was not exercised. The launcher interaction checks used X11 in the guest. Full distribution CI runs independently.",
-  "source_sha256": "f2cd88b9619521869d7399fc7ef0716b5c86a4f003a3e11b56de8110c4621579"
+  "approval": "The maintainer reviewed the candidate and explicitly approved paired publication. KDE neon preview hashes: installed Golden Gate Spotlight 8d8ad628b985, Tahoe glass installer eb696850241b, Golden Gate glass installer 1e7282fec112.",
+  "coverage_limits": "KDE neon Plasma 6.8.1: installed Golden Gate Wayland Spotlight shortcut and calculator, four isolated X11 launcher cases, two Clipboard cases, eight About cases, and eleven native glass probes. Launcher and glass modules also built against Plasma 6.7.4. The installed desktop smoke test covered Golden Gate Dark. Full distribution CI runs independently.",
+  "source_sha256": "0dfb1294d98323cb031a1836e0539ac65ac30b810b05f11f681f46629e649ccb"
 }
