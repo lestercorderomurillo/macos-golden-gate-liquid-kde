@@ -1,14 +1,14 @@
 {
-  "version": "0.98.0",
+  "version": "0.98.1",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Share the Control Center material with widget popups, reorganize and align Appearance, remove the experimental notice, and include the Dock and Display settings changes while retaining the solid-white slider.",
+  "scope": "Consolidate installed Settings and corresponding installer layouts for General, Appearance, Desktop & Dock, Wallpaper, Calendar, Sound, Wi-Fi and local AI Assistance. Route Settings launches to the existing window.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py",
+      "command": "bash -c 'set -eu\nmkdir -p \"$TMPDIR/tmp\"\nexport PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_QPA_PLATFORM=offscreen QT_NO_XDG_DESKTOP_PORTAL=1\nexport MESA_SHADER_CACHE_DIR=\"$XDG_CACHE_HOME/mesa_shader_cache\"\nexec bwrap --ro-bind / / --bind \"$TMPDIR\" \"$TMPDIR\" --bind \"$TMPDIR/tmp\" /tmp --proc /proc --dev-bind /dev /dev --unshare-net --unshare-pid --die-with-parent -- \"$@\"\n' release-check python3 -B -m pytest -q --tb=short -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py",
       "result": "passed"
     },
     {
-      "command": "python3 -c 'import json, bootstrap; source = bootstrap.prepare(); defaults = json.loads((source / \"src/scripts/defaults.json\").read_text()); assert defaults[\"wallpaper\"] == \"MacGoldenGate\" and defaults[\"launcher_preset\"] == 1; assert \"def page_appearance_switches\" in (source / \"src/installer/wizard_window.py\").read_text(); assert \"test_widget_popups_use_the_complete_control_center_material\" in (source / \"tests/test_glass_presets.py\").read_text()'",
+      "command": "bash -c 'set -eu\nmkdir -p \"$TMPDIR/tmp\"\nexport PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_QPA_PLATFORM=offscreen QT_NO_XDG_DESKTOP_PORTAL=1\nexport MESA_SHADER_CACHE_DIR=\"$XDG_CACHE_HOME/mesa_shader_cache\"\nexec bwrap --ro-bind / / --bind \"$TMPDIR\" \"$TMPDIR\" --bind \"$TMPDIR/tmp\" /tmp --proc /proc --dev-bind /dev /dev --unshare-net --unshare-pid --die-with-parent -- \"$@\"\n' release-check python3 -B -c 'import json, os, runpy, shutil\nfrom pathlib import Path\nsource = Path(os.environ['\"'\"'GOLDEN_GATE_TAHOE_SOURCE'\"'\"'])\nroot = Path(os.environ['\"'\"'TMPDIR'\"'\"']) / '\"'\"'edition'\"'\"'\nroot.mkdir()\nfor name in ('\"'\"'bootstrap.py'\"'\"', '\"'\"'VERSION'\"'\"', '\"'\"'upstream.json'\"'\"', '\"'\"'defaults.json'\"'\"'):\n    shutil.copy2(name, root / name)\nstaged = runpy.run_path(str(root / '\"'\"'bootstrap.py'\"'\"'))['\"'\"'prepare'\"'\"']()\nassert (staged / '\"'\"'VERSION'\"'\"').read_text() == (root / '\"'\"'VERSION'\"'\"').read_text()\ndefaults = json.loads((root / '\"'\"'defaults.json'\"'\"').read_text())\nactual = json.loads((staged / '\"'\"'src/scripts/defaults.json'\"'\"').read_text())\nassert all(actual.get(key) == value for key, value in defaults.items()), (defaults, actual)\nfor name in ('\"'\"'src/installer/wizard_window.py'\"'\"', '\"'\"'src/installer/general_settings.py'\"'\"', '\"'\"'src/installer/settings_instance.py'\"'\"', '\"'\"'src/installer/SettingsAudio.qml'\"'\"', '\"'\"'src/scripts/local_assistant.py'\"'\"', '\"'\"'src/offline/plasmoids/org.kde.mac-tahoe-liquid-kde.controlcenter/contents/ui/WifiView.qml'\"'\"'):\n    assert (staged / name).read_bytes() == (source / name).read_bytes(), name\nprint('\"'\"'Golden Gate staging preserves edition defaults and uses the validated Tahoe Settings components.'\"'\"')\n'",
       "result": "passed"
     },
     {
@@ -17,7 +17,7 @@
     }
   ],
   "captures": [],
-  "approval": "Maintainer explicitly authorized Recommended v0.98.0 for Tahoe and Golden Gate with the four recovered changes and pending branch updates on 2026-12-04.",
-  "coverage_limits": "168 focused Tahoe tests and 23 additional glass-surface and native settings tests passed. The Acrylic Glass effect and KCM built with KWin 6.7.4 for Wayland and X11. A disposable KDE neon Plasma 6.8.1 Wayland guest installed and loaded the candidate in Tahoe. Focused Wayland captures of both editions exercised the Appearance layout and white slider on light and dark surfaces. The reference guest reported a stale or customized GTK 4 legacy stylesheet during the full appearance-transition capture. Golden Gate staging used the candidate Tahoe source and edition defaults. The full distribution matrix runs independently.",
-  "source_sha256": "d323ef7eb936c3f7696cf11b5833904a28853afaa37df09d586fdada66212f6e"
+  "approval": "After reviewing the Settings previews, the maintainer requested \u201crelease version .98.x como recomendada\u201d on 2026-12-04. Publish the next 0.98.x release as Recommended for both editions.",
+  "coverage_limits": "Reviewed local installed Golden Gate previews in KDE neon Plasma 6.8.1 Wayland, including General in light English and dark Spanish. Previously verified single-window activation on Wayland and nested X11, live PipeWire gain and level in an isolated guest, and native Spotlight with a local test endpoint. Wi-Fi active-SSID behavior uses simulated network state. The local assistant integration exercises a test endpoint and does not measure model quality. Full distro CI runs independently.",
+  "source_sha256": "dd5bee2ad68431425c3210f6729887f2b9ec9b429ad4072200edd49a2e460a88"
 }
