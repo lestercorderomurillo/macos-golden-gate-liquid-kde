@@ -1,19 +1,19 @@
 {
-  "version": "0.101.3",
+  "version": "0.102.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Make the experimental update preference additive in Settings, documentation and the desktop menu badge.",
+  "scope": "Redesigned shared installer, compact configuration pages, accessible navigation, wallpaper gallery, review warnings, translated update summary and removal of the retired Spotlight notice.",
   "checks": [
     {
-      "command": "pytest -q tests/test_release_update.py tests/test_localization.py (Tahoe)",
+      "command": "/usr/bin/python3 -m pytest -p no:cacheprovider -q tests/test_bootstrap.py tests/test_release_workflow.py",
       "result": "passed"
     },
     {
-      "command": "pytest -q tests/test_bootstrap.py::test_latest_tahoe_resolves_the_release_commit (Golden Gate)",
+      "command": "Verified the published Tahoe tag and source archive checksum.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested v0.101.3 as a recommended bug fix for both editions.",
-  "coverage_limits": "Focused selection, badge-state and localization checks with simulated release lists. The local run did not exercise a live Plasma desktop upgrade.",
-  "source_sha256": "b83b58e68cfbf8501fde0934f04aad5d7fd36daad0dcba99e72d0520b8e1e886"
+  "approval": "The maintainer approved the rendered installer and explicitly requested the next 0.x release as recommended for Golden Gate and Tahoe, including removal of the old Spotlight warning.",
+  "coverage_limits": "The candidate installer was exercised in KDE neon Plasma in light and dark modes, including eight pages and minimum-size layout. Focused checks cover localization, installer interactions and wrapper behavior. A full install and rollback across all distributions were not repeated for this UI release.",
+  "source_sha256": "6d7346a66e2473c80243ceca0076f7df0c1dcfb4e585a19e8712a29040dce7f4"
 }
