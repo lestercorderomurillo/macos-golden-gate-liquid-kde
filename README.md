@@ -77,7 +77,7 @@ This project customizes the look and feel of your KDE desktop on Linux. It does 
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Golden Gate installer, from the welcome screen to the installation review" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Golden Gate installer, from the welcome screen to the installation review" width="1000">
 </p>
 
 <br>

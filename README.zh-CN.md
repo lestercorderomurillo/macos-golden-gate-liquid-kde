@@ -75,7 +75,7 @@
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Golden Gate 安装程序，从欢迎页到安装摘要" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Golden Gate 安装程序，从欢迎页到安装摘要" width="1000">
 </p>
 
 <br>

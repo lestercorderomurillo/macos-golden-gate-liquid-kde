@@ -75,7 +75,7 @@ Este projeto personaliza a aparência do seu desktop KDE no Linux. Ele não incl
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Instalador do Golden Gate, das boas-vindas à revisão da instalação" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Instalador do Golden Gate, das boas-vindas à revisão da instalação" width="1000">
 </p>
 
 <br>

@@ -75,7 +75,7 @@ Bu proje, KDE masaüstü bilgisayarınızın görünümünü ve görünümünü 
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Karşılama ekranından kurulum özetine kadar Golden Gate yükleyicisi" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Karşılama ekranından kurulum özetine kadar Golden Gate yükleyicisi" width="1000">
 </p>
 
 <br>

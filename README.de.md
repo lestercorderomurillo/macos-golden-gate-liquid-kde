@@ -75,7 +75,7 @@ Dieses Projekt passt das Erscheinungsbild deines KDE-Desktops unter Linux an. Es
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Installationsprogramm für Golden Gate vom Begrüßungsbildschirm bis zur Zusammenfassung" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Installationsprogramm für Golden Gate vom Begrüßungsbildschirm bis zur Zusammenfassung" width="1000">
 </p>
 
 <br>

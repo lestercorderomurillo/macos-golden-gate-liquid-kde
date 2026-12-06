@@ -75,7 +75,7 @@ Ce projet personnalise l’apparence de votre bureau KDE sous Linux. Il n’incl
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Installateur de Golden Gate, de l’accueil au récapitulatif de l’installation" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Installateur de Golden Gate, de l’accueil au récapitulatif de l’installation" width="1000">
 </p>
 
 <br>

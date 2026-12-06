@@ -75,7 +75,7 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Installatieprogramma van Golden Gate, van het welkomstscherm tot het installatieoverzicht" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Installatieprogramma van Golden Gate, van het welkomstscherm tot het installatieoverzicht" width="1000">
 </p>
 
 <br>

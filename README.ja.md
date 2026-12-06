@@ -75,7 +75,7 @@
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="ようこそ画面からインストール内容の確認までの Golden Gate インストーラー" width="1000">
+  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="ようこそ画面からインストール内容の確認までの Golden Gate インストーラー" width="1000">
 </p>
 
 <br>
