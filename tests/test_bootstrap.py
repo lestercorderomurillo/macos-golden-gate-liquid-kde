@@ -575,7 +575,8 @@ def test_failed_repair_preserves_previous_cache(tmp_path, monkeypatch):
 def test_check_update_uses_wrapper_without_preparing(tmp_path, monkeypatch, capsys,
                                                      latest, available, reachable):
     wrapper_at(tmp_path, monkeypatch, "0.76.9")
-    def query(repository):
+    def query(repository, *, details):
+        details["description"] = "Performance improvements"
         assert repository == bootstrap.GOLDEN_GATE_REPOSITORY
         return latest
     monkeypatch.setattr(bootstrap, "latest_release", query)
@@ -583,7 +584,7 @@ def test_check_update_uses_wrapper_without_preparing(tmp_path, monkeypatch, caps
     assert bootstrap.main("install", ["--check-update"]) == 0
     assert json.loads(capsys.readouterr().out) == {
         "current": "0.76.9", "latest": latest[1:] if latest else "",
-        "available": available, "reachable": reachable,
+        "available": available, "reachable": reachable, "description": "Performance improvements",
     }
 
 

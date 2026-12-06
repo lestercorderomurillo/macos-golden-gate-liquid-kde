@@ -182,7 +182,7 @@ def update_channel() -> str:
     return "experimental" if value in {"rolling", "experimental"} else "recommended"
 
 
-def latest_release(repository: str) -> str | None:
+def latest_release(repository: str, *, details: dict | None = None) -> str | None:
     """Highest eligible published version, empty if none, or None on lookup failure."""
     experimental = update_channel() == "experimental"
     best = ""
@@ -204,6 +204,11 @@ def latest_release(repository: str) -> str | None:
                     and (experimental or (release["prerelease"] is False
                         and release.get("name") in {f"{tag} (Recommended)", f"{tag} (LTS)"})) and _version(tag) > _version(best)):
                 best = tag
+                if details is not None:
+                    body = release.get("body") or ""
+                    first_line = body.splitlines()[0] if isinstance(body, str) and body else ""
+                    details["description"] = (first_line.removeprefix("Update summary: ").strip()[:320]
+                                              if first_line.startswith("Update summary: ") else "")
         if len(releases) < 100:
             return best
         page += 1
@@ -621,11 +626,12 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
                 print(json.dumps(dict(current=current, latest="", available=False,
                                       reachable=False, managed_externally=True)))
                 return 0
+            details = {}
             latest = (None if (original_no_update or "").lower() == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
-                      else latest_release(GOLDEN_GATE_REPOSITORY))
+                      else latest_release(GOLDEN_GATE_REPOSITORY, details=details))
             print(json.dumps(dict(current=current, latest=latest[1:] if latest else "",
                                   available=bool(latest and _version(latest) > _version(current)),
-                                  reachable=latest is not None)))
+                                  reachable=latest is not None, **details)))
             return 0
         if entry in UPDATE_ENTRY_POINTS and "--update" in args:
             if args != ["--update"]:
