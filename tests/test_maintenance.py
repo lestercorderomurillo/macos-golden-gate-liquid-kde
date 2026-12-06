@@ -67,6 +67,7 @@ def test_auto_maintenance_failure_does_not_stop_installer(tmp_path, monkeypatch,
     (scripts / "repository_maintenance.py").write_text("# shared code")
     monkeypatch.setattr(bootstrap, "prepare", lambda **kw: tmp_path)
     monkeypatch.setattr(bootstrap, "local_source", lambda: None)
+    monkeypatch.setattr(bootstrap, "_official_checkout", lambda *a: True)
     monkeypatch.setattr(bootstrap, "update_wrapper", lambda *a: None)
     monkeypatch.setattr(bootstrap, "update_local_source", lambda *a: updated)
     monkeypatch.delenv("GOLDEN_GATE_TAHOE_SOURCE", raising=False)
