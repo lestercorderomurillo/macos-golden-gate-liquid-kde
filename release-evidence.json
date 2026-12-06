@@ -1,19 +1,15 @@
 {
-  "version": "0.100.1",
+  "version": "0.100.2",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Reversible installation of bytedump\u2019s Tahoe Terminal as a dedicated Kitty profile with Finder folder glyphs, Bash title and a desktop launcher.",
+  "scope": "Edition artwork and release descriptions in Software Update, reversible local-change cleanup, update refresh, and development status in the README.",
   "checks": [
     {
-      "command": "python3 -c \"import bootstrap, subprocess, sys; p=bootstrap.prepare(); subprocess.run([sys.executable, \\\"-m\\\", \\\"pytest\\\", \\\"-q\\\", \\\"-p\\\", \\\"no:cacheprovider\\\", \\\"tests/test_terminal.py\\\"], cwd=p, check=True)\"",
-      "result": "passed"
-    },
-    {
-      "command": "Verified the published Tahoe tag and source archive checksum.",
+      "command": "Maintainer visual review of the rendered Golden Gate Software Update panel from the shared Settings implementation",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested the terminal integration, actual install and uninstall checks, and recommended publication in both editions.",
-  "coverage_limits": "Kitty 0.51.1 opened in isolated KWin/Wayland and reported a folder glyph and 64\u00d721 title. Focused checks cover installation, reinstall, desktop entry and shell, preservation and restoration, and uninstall. Full desktop installation and package transactions across distributions were not exercised locally.",
-  "source_sha256": "3452b305f38e6861a43c7bba936e822cd0f14ca51557b6238d97200ebf9654ff"
+  "approval": "The maintainer approved the displayed candidate and requested recommended publication for both editions.",
+  "coverage_limits": "Human review covered the Golden Gate update panel. Tahoe-specific artwork, stash recovery and end-to-end updates were not exercised in that preview. Full remote CI is independent.",
+  "source_sha256": "fe06b9c7fe769be3e74256e5157ef01a50fbe67470cd5f2f2430fc738382efb3"
 }
