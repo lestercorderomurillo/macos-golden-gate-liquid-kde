@@ -346,7 +346,8 @@ def prepare(*, lease: bool = False, progress=lambda message: None) -> Path:
     pin = json.loads((ROOT / "upstream.json").read_text())
     defaults = json.loads((ROOT / "defaults.json").read_text())
     source = local_source()
-    discover = source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
+    discover = (source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
+                and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY))
     if discover:
         progress("Checking published Tahoe releases…")
     latest = latest_tahoe() if discover else None
@@ -458,6 +459,22 @@ def _git(*args: str, root: Path | None = None) -> subprocess.CompletedProcess | 
         return None
 
 
+def _official_checkout(root: Path, repository: str) -> bool:
+    if not (root / ".git").exists():
+        return False
+    urls = {f"https://github.com/{repository}", f"git@github.com:{repository}",
+            f"ssh://git@github.com/{repository}"}
+    # Git expands insteadOf for both queries. Check the origin and the transport
+    # the installer will actually use, even when the clone itself uses SSH.
+    for args in (("remote", "get-url", "origin"),
+                 ("ls-remote", "--get-url", f"https://github.com/{repository}.git")):
+        result = _git(*args, root=root)
+        if (result is None or result.returncode
+                or result.stdout.strip().lower().rstrip("/").removesuffix(".git") not in urls):
+            return False
+    return True
+
+
 def _clean_checkout(root: Path | None = None) -> bool:
     root = root or ROOT
     if not (root / ".git").exists():
@@ -475,6 +492,11 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     def skipped() -> bool:
         if explicit:
             raise ValueError(f"{label} checkout could not be updated.")
+        return False
+
+    if not _official_checkout(root, repository):
+        if explicit:
+            raise ValueError(f"{label}: this copy is updated by its package or fork maintainer.")
         return False
 
     try:
@@ -537,7 +559,8 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
         print(f"{available} Keeping local commits: the release is not a fast-forward. "
               f"{release_url}", flush=True)
         return skipped()
-    if not _clean_checkout(root) or git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit) is None:
+    if (not _official_checkout(root, repository) or not _clean_checkout(root)
+            or git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit) is None):
         print(f"{available} Could not safely update; keeping local source. "
               f"{release_url}", flush=True)
         return skipped()
@@ -568,7 +591,7 @@ def update_wrapper(entry: str, args: list[str]) -> None:
 
 def update_local_source(entry: str, args: list[str]) -> bool:
     """An implicit sibling follows releases unless it contains local test work."""
-    if not _updates_enabled(entry, args):
+    if not _updates_enabled(entry, args) or not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
         return False
     source = local_source()
     if source is not None:
@@ -592,6 +615,10 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
     try:
         if entry in UPDATE_ENTRY_POINTS and args == ["--check-update"]:
             current = (ROOT / "VERSION").read_text().strip()
+            if not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
+                print(json.dumps(dict(current=current, latest="", available=False,
+                                      reachable=False, managed_externally=True)))
+                return 0
             latest = (None if (original_no_update or "").lower() == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
                       else latest_release(GOLDEN_GATE_REPOSITORY))
             print(json.dumps(dict(current=current, latest=latest[1:] if latest else "",
@@ -603,6 +630,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
                 raise ValueError("--update must be used on its own.")
             if not _updates_enabled(entry, args):
                 raise ValueError("Updates are disabled for this invocation.")
+            if os.environ.get("GOLDEN_GATE_UPDATED") == "1" and not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
+                raise ValueError("Golden Gate: this copy is updated by its package or fork maintainer.")
             if os.environ.get("GOLDEN_GATE_UPDATED") != "1":
                 if _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate", explicit=True):
                     os.environ["GOLDEN_GATE_UPDATED"] = "1"
@@ -615,13 +644,13 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             # Maintenance uses the local source or verified offline pin, never
             # queries or installs a newer release as a side effect.
             os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
-        updates = _updates_enabled(entry, args)
+        updates = _updates_enabled(entry, args) and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)
         if updates and os.environ.get("GOLDEN_GATE_UPDATED") != "1":
             progress("Checking Golden Gate releases…")
-        update_wrapper(entry, args)
         if updates:
+            update_wrapper(entry, args)
             progress("Looking for a local Tahoe checkout and checking its release…")
-        update_local_source(entry, args)
+            update_local_source(entry, args)
         # sudo entry points retain their root hop for Tahoe's own privilege
         # handling; downloads and extraction belong to the invoking user.
         if original_uid == 0 and os.environ.get("SUDO_UID"):
@@ -635,7 +664,7 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
         if sibling is not None:
             roots.append(sibling)
         maintenance_args = [arg for root in roots for arg in ("--repository", str(root))]
-        if _updates_enabled(entry, args) and maintenance.is_file():
+        if updates and maintenance.is_file():
             progress("Running Git repository maintenance…")
             try:
                 result = subprocess.run([sys.executable, str(maintenance), "--auto", *maintenance_args],

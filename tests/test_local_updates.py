@@ -65,8 +65,9 @@ def release_pair(tmp_path, monkeypatch, published_history):
     shutil.copytree(template, remote)  # Cases may replace or delete the published tag.
     wrapper = tmp_path / 'golden-gate'
     sibling = tmp_path / 'macos-tahoe-liquid-kde'
-    for root in (wrapper, sibling):
+    for root, project in ((wrapper, bootstrap.GOLDEN_GATE_REPOSITORY), (sibling, bootstrap.TAHOE_REPOSITORY)):
         git(tmp_path, 'clone', '-qb', 'installed', '--no-tags', str(remote), str(root))
+        git(root, 'remote', 'set-url', 'origin', f'https://github.com/{project}.git')
     monkeypatch.setattr(bootstrap, 'ROOT', wrapper)
     monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v0.61.10')
     monkeypatch.setattr(bootstrap.os, 'geteuid', lambda: 1000)
@@ -202,11 +203,25 @@ def test_restarted_wrapper_skips_its_own_update(monkeypatch):
 
 def test_update_without_git_keeps_current_wrapper(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(bootstrap, 'ROOT', tmp_path)
-    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v2.0.0')
-    monkeypatch.setenv('MAC_TAHOE_RELEASE_HINTS', '{}')
+    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: pytest.fail('package queried updates'))
     (tmp_path / 'VERSION').write_text('1.0.0')
     assert not bootstrap._update_checkout(tmp_path, bootstrap.GOLDEN_GATE_REPOSITORY, 'Golden Gate')
-    assert 'v2.0.0 is available' in capsys.readouterr().out
+    assert bootstrap.main('installer', ['--check-update']) == 0
+    status = json.loads(capsys.readouterr().out)
+    assert status['managed_externally'] and not status['available']
+
+
+@pytest.mark.parametrize('target', ['wrapper', 'sibling'])
+def test_fork_checkout_keeps_packaged_version(release_pair, target):
+    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
+    root = wrapper if target == 'wrapper' else sibling
+    project = bootstrap.GOLDEN_GATE_REPOSITORY if target == 'wrapper' else bootstrap.TAHOE_REPOSITORY
+    git(root, 'remote', 'set-url', 'origin', 'https://github.com/downstream/' + root.name)
+    assert not bootstrap._update_checkout(root, project, target)
+    with pytest.raises(ValueError, match='maintainer'):
+        bootstrap._update_checkout(root, project, target, explicit=True)
+    assert git(root, 'rev-parse', 'HEAD') == old
+    assert not fetches and not restarts
 
 
 def test_changes_arriving_during_fetch_are_preserved(release_pair, monkeypatch):

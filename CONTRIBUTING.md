@@ -12,6 +12,14 @@ Golden Gate stages the shared Tahoe implementation with this edition's
 defaults. See [Tahoe's contributor documentation](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/main/CONTRIBUTING.md)
 for development and installer lifecycle details.
 
+## Official updates and downstream packages
+
+The release workflow publishes only in `lestercorderomurillo/macos-golden-gate-liquid-kde`.
+In-place installer updates require the matching GitHub origin (HTTPS or SSH).
+Forks and archive installations receive updates from their distributor.
+A standalone packaged wrapper stages the Tahoe release pinned in `upstream.json`.
+Downstream maintainers can package a new upstream release on their own schedule.
+
 ## Installer storage maintenance
 
 The recommended `--filter=blob:none` clone keeps full ancestry and downloads

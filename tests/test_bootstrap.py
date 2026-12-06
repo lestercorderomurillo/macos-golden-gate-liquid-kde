@@ -173,6 +173,9 @@ raise SystemExit(bootstrap.main("vm", sys.argv[2:]))
 def wrapper_at(tmp_path, monkeypatch, version="0.59.4"):
     root = tmp_path / "wrapper"
     root.mkdir()
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    subprocess.run(["git", "-C", str(root), "remote", "add", "origin",
+                    f"https://github.com/{bootstrap.GOLDEN_GATE_REPOSITORY}.git"], check=True)
     (root / "bootstrap.py").write_text("recipe")
     (root / "defaults.json").write_text('{"wallpaper":"MacGoldenGate"}')
     (root / "upstream.json").write_text(json.dumps({"commit": "a" * 40, "sha256": "0" * 64}))
@@ -213,9 +216,14 @@ def test_prepare_installs_the_latest_tahoe_release(tmp_path, monkeypatch, archiv
     assert json.loads((prepared / "src/scripts/defaults.json").read_text())["wallpaper"] == "MacGoldenGate"
 
 
-def test_disabled_updates_install_the_verified_pin(tmp_path, monkeypatch):
+@pytest.mark.parametrize("disabled_by", ["preference", "fork"])
+def test_disabled_updates_install_the_verified_pin(tmp_path, monkeypatch, disabled_by):
     root = wrapper_at(tmp_path, monkeypatch)
-    monkeypatch.setenv("MAC_TAHOE_NO_UPDATE_CHECK", "true")
+    if disabled_by == "fork":
+        subprocess.run(["git", "-C", str(root), "remote", "set-url", "origin",
+                        "https://github.com/downstream/edition.git"], check=True)
+    else:
+        monkeypatch.setenv("MAC_TAHOE_NO_UPDATE_CHECK", "true")
     monkeypatch.setattr(bootstrap, "latest_tahoe", lambda: pytest.fail("updates are disabled"))
     archive = tahoe_archive(tmp_path, "0.59.4")
     calls = []
