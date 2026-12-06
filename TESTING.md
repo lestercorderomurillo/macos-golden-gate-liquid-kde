@@ -8,7 +8,7 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
-**v0.102.1** includes the approved Golden Gate Settings demo captured from v0.102.0 on KDE neon Wayland. [Demo capture record](src/screenshots/previews/golden-gate-iridescence-appearance-provenance-14f94fce526e.json) · [Release evidence](release-evidence.json).
+**v0.103.0** includes the approved Golden Gate Settings demo captured from v0.102.0 on KDE neon Wayland. [Demo capture record](src/screenshots/previews/golden-gate-iridescence-appearance-provenance-14f94fce526e.json) · [Release evidence](release-evidence.json).
 
 The photographs below retain their original capture provenance. [Installer photo evidence](src/screenshots/previews/wizard-golden-gate-provenance-f445c69bd008.json).
 
@@ -25,6 +25,10 @@ The photographs below retain their original capture provenance. [Installer photo
 [Settings and system menu photo evidence](src/screenshots/previews/golden-gate-settings-provenance-9ff3be0f386a.json).
 
 ## Installation steps
+
+![Current eight-page installer walkthrough](src/screenshots/previews/golden-gate-installer-b66673631903.gif)
+
+### Earlier installer captures
 
 The Welcome page uses the [current edition emblem](README.md).
 
