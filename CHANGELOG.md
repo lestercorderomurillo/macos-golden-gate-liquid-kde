@@ -6,7 +6,12 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
-# v0.99.8
+# v0.99.9
+
+- Fix canonical checkout detection in the maintenance failure probe and update the Tahoe pin.
+- Add a red Spotlight development notice to the README and installer.
+
+## v0.99.8
 
 - Keep Applications, Files, Actions and Clipboard within their originating launcher mode. Classic Spotlight keeps its Files and Actions panels at the requested width.
 - Update Siri search glass, category spacing and transitions, including the clipboard and file suggestions.

@@ -1,10 +1,10 @@
 {
-  "version": "0.99.8",
+  "version": "0.99.9",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Committed dev changes through the reviewed launcher candidate c0b1ce05 and paired wrapper updates.",
+  "scope": "Fix canonical checkout detection in the maintenance failure probe and update the Tahoe pin. Red Spotlight notice in README and installer.",
   "checks": [
     {
-      "command": "Maintainer visual review of the Golden Gate X11 launcher comparison: six accepted views in the returned review, followed by spacing adjustments and a before/after review of the classic panel width. Maintainer requested recommended publication after revision 5.",
+      "command": "Golden Gate wrapper test job 146026064566 passed on CI fix cc8cdad (run 47631878700). This covers the wrapper only.",
       "result": "passed"
     },
     {
@@ -13,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "Maintainer requested the paired recommended release immediately after the revision 5 preview.",
-  "coverage_limits": "Preview used Golden Gate, Plasma X11, Normal glass and light appearance. This review does not establish separate Tahoe, Wayland, dark appearance, installer or full CI coverage.",
-  "source_sha256": "4597b9e9955280cfa29816d57232fec9a61b404d10664d4efa67561a659c0aac"
+  "approval": "Maintainer requested the recommended paired release with the CI fix and red Spotlight development notice.",
+  "coverage_limits": "The recorded CI results predate the notice. Full matrix results and installer appearance have not been verified for this release.",
+  "source_sha256": "9c52b19727e538c7bb7d763de3c576c4bafd6ecc0c52659dae036b4161f876d0"
 }
