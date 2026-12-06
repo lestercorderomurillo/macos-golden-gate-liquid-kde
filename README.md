@@ -158,7 +158,7 @@ Code contributors and issue reporters across Tahoe and Golden Gate:
 ### Showcase
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-showcase-411fe584de1d.gif" alt="Desktop showcase with Spotlight, menu-bar controls, and light and dark appearances" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-0663e2730145.webp" alt="Golden Gate Settings in light appearance over Big Sur Iridescence" width="1092">
 </p>
 
 <br>
