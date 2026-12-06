@@ -1,10 +1,10 @@
 {
   "version": "0.99.10",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Notification banner ownership and restoration of native Plasma notifications on uninstall. Classic Spotlight transitions into Applications and Clipboard.",
+  "scope": "Notification banner ownership and restoration of native Plasma notifications on uninstall. Classic Spotlight transitions into Applications and Clipboard. Preserve application icon colors in the launcher.",
   "checks": [],
   "captures": [],
   "approval": "The maintainer requested a local 0.99.10 candidate and deferred publication.",
-  "coverage_limits": "Desktop installation, single-banner behavior and the return to native Plasma banners on uninstall await human validation. The immutable Tahoe pin awaits publication of the matching Tahoe archive. The Spotlight transition awaits human visual review.",
+  "coverage_limits": "Desktop installation, single-banner behavior and the return to native Plasma banners on uninstall await human validation. The immutable Tahoe pin awaits publication of the matching Tahoe archive. The Spotlight transition awaits human visual review. Application icon colors await human visual review.",
   "source_sha256": "24c2dbdb2453027fab44b9a660e303eb9aac4fe57ecb444fbc63c0dd92639c7c"
 }
