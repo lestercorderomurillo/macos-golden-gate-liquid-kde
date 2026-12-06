@@ -74,10 +74,6 @@ Dieses Projekt passt das Erscheinungsbild deines KDE-Desktops unter Linux an. Es
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Darstellungseinstellungen von Golden Gate mit dem Hintergrundbild Iridescence und der Liquid-Glass-Vorschau" width="1092">
 </p>
 
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-installer-b66673631903.gif" alt="Installationsprogramm für Golden Gate vom Begrüßungsbildschirm bis zur Zusammenfassung" width="1000">
-</p>
-
 <br>
 
 Drücke **Alt+Space** für Spotlight oder nutze Spotlight und Search or Ask in der Menüleiste.
