@@ -9,6 +9,7 @@ them or claim ownership of the upstream components.
 - Preserve the downloaded source's `LICENSE`, component license files, and
   copyright/SPDX headers. The [Tahoe notice index](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/main/THIRD_PARTY_NOTICES.md)
   is a navigation aid; check the actual pinned source when redistributing.
+- The shared Tahoe Terminal profile integrates bytedump’s [MIT-licensed Kitty configuration](https://github.com/bytedump/macos-tahoe-terminal-kde/tree/2b9416425f24c3943709e1d2af8811dac3abac87) and GPL-licensed folder font with Twemoji attribution. Its notices are included in the shared payload.
 - [Distribution logo provenance](src/screenshots/distros/sources.json) records
   per-logo sources, licenses, modifications, and hashes. The included
   [Simple Icons CC0 text](LICENSES/CC0-Simple-Icons.txt) does not override
