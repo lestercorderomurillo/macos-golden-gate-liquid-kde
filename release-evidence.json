@@ -1,15 +1,15 @@
 {
-  "version": "0.100.5",
+  "version": "0.100.6",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Translate installer and Settings messages, command-line help, Spotlight actions and global menu labels in fourteen languages.",
+  "scope": "General settings now preload device details and show available updates. General uses full-width row highlights and a conditional page fade.",
   "checks": [
     {
-      "command": "Shared KDE catalog generation with python src/scripts/build_translations.py (msgfmt --check --check-format for each emitted PO).",
+      "command": "Offscreen Qt capture of dc91be59 with a delayed device result, a simulated available update and re-entry with cached hardware details.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested a new release with the translation fixes.",
-  "coverage_limits": "Catalog compilation covers the shared KDE messages. No desktop walkthrough or independent linguistic review across all fourteen languages was performed.",
-  "source_sha256": "2bbdc5b333f2b521e5ee406952d6c4cfd65470afd8dbc551c6686af21e03890d"
+  "approval": "The maintainer reviewed the revised General preview and approved experimental publication.",
+  "coverage_limits": "The preview used real hardware details, simulated timing and update availability, and offscreen rendering. It did not exercise an installed upgrade or a live compositor.",
+  "source_sha256": "e4d14de03387873a8737df3b5d5873baa0818af05f42870d7bff5cde7dc8c422"
 }
