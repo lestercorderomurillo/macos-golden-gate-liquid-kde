@@ -528,6 +528,8 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
                   else "could not verify a clean checkout")
         print(f"{available} Keeping local source at {root}: {reason}. "
               f"{release_url}", flush=True)
+        if explicit and changes and os.environ.get("MTTKDE_SETTINGS_UPDATE") == "1":
+            print(f"MTTKDE_UPDATE_DIRTY={label}", flush=True)
         for change in changes[:8]:
             print(f"  {change}", flush=True)
         if len(changes) > 8:
