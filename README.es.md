@@ -74,6 +74,10 @@ Este proyecto personaliza la apariencia de tu escritorio KDE en Linux. No incluy
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Ajustes de apariencia de Golden Gate con el fondo Iridescence y la vista previa de Liquid Glass" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Instalador de Golden Gate, desde la bienvenida hasta la revisión de la instalación" width="1000">
+</p>
+
 <br>
 
 Pulsa **Alt+Espacio** para abrir Spotlight o usa Spotlight y Search or Ask en la barra de menús.

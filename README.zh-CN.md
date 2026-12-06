@@ -74,6 +74,10 @@
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="采用 Iridescence 壁纸并显示 Liquid Glass 预览的 Golden Gate 外观设置" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Golden Gate 安装程序，从欢迎页到安装摘要" width="1000">
+</p>
+
 <br>
 
 按 **Alt+空格** 打开 Spotlight，或使用菜单栏中的 Spotlight 和 Search or Ask。

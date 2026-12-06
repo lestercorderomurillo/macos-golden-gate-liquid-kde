@@ -76,6 +76,10 @@ This project customizes the look and feel of your KDE desktop on Linux. It does 
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Golden Gate Appearance settings with the Iridescence wallpaper and Liquid Glass preview" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-installer-55574e56a804.gif" alt="Golden Gate installer, from the welcome screen to the installation review" width="1000">
+</p>
+
 <br>
 
 Press **Alt+Space** for Spotlight, or use Spotlight and Search or Ask in the menu bar.
