@@ -66,10 +66,17 @@ Este proyecto personaliza la apariencia de tu escritorio KDE en Linux. No incluy
 > **Filosofía de actualización continua**
 > Experimental. Recibe actualizaciones diarias. Las actualizaciones pueden romper la compatibilidad. Evita los sistemas de producción; [informa de problemas aquí](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!WARNING]
-> **Cuidado con quienes lo redistribuyen de pago: este tema es GRATUITO.**
->
-> Si encontraste este tema a través de un canal de terceros, no necesitas pagar para obtenerlo: descárgalo directamente de este repositorio. Mantenemos este proyecto gratuito para que todos puedan disfrutarlo sin barreras de pago. No se requiere compra ni suscripción.
+<br>
+
+### Demo
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demo" width="1092">
+</p>
+
+<br>
+
+Pulsa **Alt+Espacio** para abrir Spotlight o usa Spotlight y Search or Ask en la barra de menús.
 
 <br>
 
@@ -146,128 +153,6 @@ Colaboradores de código y personas que informan de errores en Tahoe y Golden Ga
   <a href="https://github.com/hmmh-diz"><img src="src/screenshots/contributors/hmmh-diz-d0799927093a.svg" width="40" height="40" alt="@hmmh-diz" title="@hmmh-diz"></a>
   <a href="https://github.com/TejasLamba2006"><img src="src/screenshots/contributors/TejasLamba2006-437a2fdaa744.svg" width="40" height="40" alt="@TejasLamba2006" title="@TejasLamba2006"></a>
   <a href="https://github.com/Windows-10X"><img src="src/screenshots/contributors/Windows-10X-d735c1af34a7.svg" width="40" height="40" alt="@Windows-10X" title="@Windows-10X"></a>
-</p>
-
-<br>
-
-![Funciones y capturas](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### Demostración
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demostración" width="1092">
-</p>
-
-<br>
-
-### Búsqueda rápida
-
-Para buscar una aplicación rápidamente, pulsa **Alt+Space** o **Meta+Alt+Space** para abrir la barra de búsqueda flotante.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Búsqueda rápida" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Abre Apps desde el Dock para buscar por nombre, abrir una app favorita o explorar las categorías en cuadrícula o lista.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Modos claro y oscuro" width="1092">
-</p>
-
-<br>
-
-### Notificaciones
-
-Consulta las notificaciones recientes agrupadas por aplicación.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="Notificaciones · Modos claro y oscuro" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Explora tus archivos en una ventana al estilo Finder.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · Modos claro y oscuro" width="830"></a>
-</p>
-
-<br>
-
-### Calendario
-
-Abre el reloj para consultar el calendario del mes.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendario · Modos claro y oscuro" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Conecta tus dispositivos emparejados y consulta su batería.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modos claro y oscuro" width="620">
-</p>
-
-### Wi-Fi
-
-Consulta las redes disponibles y el estado de la conexión.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modos claro y oscuro" width="328">
-</p>
-
-<br>
-
-### Batería
-
-Consulta el nivel de batería y el estado de carga.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batería · Modos claro y oscuro" width="620">
-</p>
-
-<br>
-
-### Historial del portapapeles
-
-Cambia de Apps al portapapeles en el mismo menú para buscar y reutilizar texto e imágenes que hayas copiado.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historial del portapapeles · Modos claro y oscuro" width="1092">
-</p>
-
-<br>
-
-### Tema Plasma
-
-Los menús y las ventanas emergentes siguen el tema claro u oscuro.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modos claro y oscuro" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### Pantalla de inicio
-
-Al arrancar, aparece una pantalla de bienvenida a juego con el tema.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="Plymouth arranque salpicaduras con una barra de progreso" width="415">
 </p>
 
 <br>

@@ -66,13 +66,17 @@
 > **ローリングリリースについて**
 > 実験的な 日常の更新を受けています 更新は互換性を損なう可能性があります. 生産システムを避けること [こちらで不具合を報告](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> 機能凍結は0.8xシリーズで有効で,バグ修正を0.90まで中心としたリリースがあります.
+<br>
 
-> [!WARNING]
-> **壁のリパッキングに注意してください このテーマは無料です**
->
-> このテーマを第三者のチャンネルで検索した場合は,購入費を支払わなく,このリポジトリから直接ダウンロードします. 私たちはこのプロジェクトを無料にして お金を払わずに 誰もが楽しめるようにしています 購入や購読は必要ありません.
+### デモ
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="デモ" width="1092">
+</p>
+
+<br>
+
+**Alt+Space** で Spotlight を開くか、メニューバーの Spotlight と Search or Ask を使います。
 
 <br>
 
@@ -153,131 +157,9 @@
 
 <br>
 
-![機能とスクリーンショット](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### ショーケース
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="ショーケース" width="1092">
-</p>
-
-<br>
-
-### クイック検索
-
-アプリをすばやく探すには、**Alt+Space** または **Meta+Alt+Space** を押してフローティング検索バーを開きます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="クイック検索" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Dock から「Apps」を開くと、名前で検索したり、お気に入りのアプリを起動したり、カテゴリをグリッドやリストで表示したりできます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · ライトモードとダークモード" width="1092">
-</p>
-
-<br>
-
-### 通知
-
-最近の通知をアプリごとにまとめて確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="通知 · ライトモードとダークモード" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Finder 風のウィンドウでファイルを閲覧できます。
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · ライトモードとダークモード" width="830"></a>
-</p>
-
-<br>
-
-### カレンダー
-
-時計を開くと月間カレンダーが表示されます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="カレンダー · ライトモードとダークモード" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-ペアリング済みの機器を接続し、電池残量を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · ライトモードとダークモード" width="620">
-</p>
-
-### Wi-Fi
-
-利用可能なネットワークと接続状態を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · ライトモードとダークモード" width="328">
-</p>
-
-<br>
-
-### バッテリー
-
-バッテリー残量と充電状態を確認できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="バッテリー · ライトモードとダークモード" width="620">
-</p>
-
-<br>
-
-### クリップボード履歴
-
-同じメニューでアプリからクリップボードに切り替え、コピーしたテキストや画像を探して再利用できます。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="クリップボード履歴 · ライトモードとダークモード" width="1092">
-</p>
-
-<br>
-
-### Plasma テーマ
-
-メニューやポップアップはライトテーマとダークテーマに対応します。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma テーマ · ライトモードとダークモード" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### 起動画面
-
-起動時にテーマに合わせた画面が表示されます。
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="プライマススタートアップは,進捗バーでスプラッシュ" width="415">
-</p>
-
-<br>
-
 ![特徴](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **顔:** デスクトップ,アプリ,アイコン,ウィンドウ装飾のための調整された光と暗いテーマ,自動切り替えとモニターごとに壁紙. [アプリの特定で窓飾り設定](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **顔:** デスクトップ,アプリ,アイコン,ウィンドウ装飾のための調整された光と暗いテーマ,自動切り替えとモニターごとに壁紙.
 - **ガラス効果:** 調整可能な模糊,折りたみ,色彩,サポートされたメニューの背景に適応するテキスト.
 - **港湾:** ピンアップ,ホーバーズーム,通知バッジ,設定可能な隠蔽 ドックが君を追いかける
 - **メニューバーとコントロールセンター:** グローバルアプリメニューとシステム制御が,ディスプレイに共有されたメニューバー設定で

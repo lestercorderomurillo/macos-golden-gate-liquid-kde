@@ -1,0 +1,105 @@
+{
+  "edition": "golden-gate",
+  "tahoe_source": "01bc7e73285712c9959adbd9569cd2fea7b3d75b",
+  "capture_profile_sha256": "2a3bd2d31ca0dfdd65c45a09a3c8c2bbe35a122ab2ca7961f1c33edf8b9a3b09",
+  "display": {
+    "session": "Plasma 6.8.1 Wayland",
+    "pixels": [
+      3840,
+      2160
+    ],
+    "scale": 2
+  },
+  "control_center_crop_inset_px": [
+    340,
+    0,
+    0,
+    340
+  ],
+  "frame_durations_ms": [
+    2500,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    2500,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "frames": {
+    "control-center": {
+      "captures": [
+        {
+          "case": "control-center",
+          "edition": "golden-gate",
+          "mode": "light",
+          "geometry": {
+            "x": 1434,
+            "y": 30,
+            "width": 486,
+            "height": 679
+          },
+          "crop": [
+            2868,
+            60,
+            3840,
+            1418
+          ],
+          "window": "mttkde-control-center",
+          "wallpaper": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+          "source": "7a76d59e9834b04d1caeb204a4a094cb4738b24d",
+          "kwin": "kwin 6.8.1",
+          "plasma": "plasmashell 6.8.1",
+          "sha256": "3f97671d9fef9b454ac4f9a093c13b44a7cdcd5c1a32a4c16d049cc07096a6e4"
+        },
+        {
+          "case": "control-center",
+          "edition": "golden-gate",
+          "mode": "dark",
+          "geometry": {
+            "x": 1434,
+            "y": 30,
+            "width": 486,
+            "height": 679
+          },
+          "crop": [
+            2868,
+            60,
+            3840,
+            1418
+          ],
+          "window": "mttkde-control-center",
+          "wallpaper": "file:///home/tester/.local/share/wallpapers/MacGoldenGate",
+          "source": "7a76d59e9834b04d1caeb204a4a094cb4738b24d",
+          "kwin": "kwin 6.8.1",
+          "plasma": "plasmashell 6.8.1",
+          "sha256": "d136ce7bc80cda969415b4683bd26736000cce3e13e6ec00038d929e174203f8"
+        }
+      ],
+      "sources": [
+        "src/screenshots/previews/golden-gate-control-center-light-1ba5e15879e3.webp",
+        "src/screenshots/previews/golden-gate-control-center-dark-f64684891069.webp"
+      ],
+      "dimensions": [
+        632,
+        1018
+      ]
+    }
+  }
+}

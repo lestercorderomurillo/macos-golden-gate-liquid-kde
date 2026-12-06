@@ -66,13 +66,17 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
 > **Doorlopende updates**
 > Experimenteel. Ontvang dagelijks updates. Updates kunnen de compatibiliteit verbreken. Vermijd productiesystemen; [meld problemen hier](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> De bevriezing van de functie is in werking voor de 0.8x-serie, met releases gericht op bugfixes tot 0.90.
+<br>
 
-> [!WARNING]
-> **Pas op voor de paywall repackers: dit thema is GRATIS.**
->
-> Als u dit thema hebt gevonden via een channel van derden, hoeft u het niet te betalen om het te verkrijgen: u kunt het rechtstreeks downloaden van dit archief. We houden dit project vrij zodat iedereen het kan genieten zonder een betaalmuur. Er is geen aankoop of abonnement vereist.
+### Demo
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demo" width="1092">
+</p>
+
+<br>
+
+Druk op **Alt+Spatie** voor Spotlight of gebruik Spotlight en Search or Ask in de menubalk.
 
 <br>
 
@@ -153,131 +157,9 @@ Code-medewerkers en journalisten in Tahoe en Golden Gate:
 
 <br>
 
-![Features en screenshots](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### Demonstratie
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demonstratie" width="1092">
-</p>
-
-<br>
-
-### Snel zoeken
-
-Druk op **Alt+Space** of **Meta+Alt+Space** om de zwevende zoekbalk te openen en snel een app te vinden.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Snel zoeken" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Open Apps vanuit het Dock om op naam te zoeken, een favoriet te starten of categorieën als raster of lijst te bekijken.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Lichte en donkere modus" width="1092">
-</p>
-
-<br>
-
-### Meldingen
-
-Bekijk recente meldingen gegroepeerd per app.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="Meldingen · Lichte en donkere modus" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Blader door bestanden in een venster in Finder-stijl.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · Lichte en donkere modus" width="830"></a>
-</p>
-
-<br>
-
-### Kalender
-
-Open de klok om de maandkalender te bekijken.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Kalender · Lichte en donkere modus" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Verbind gekoppelde apparaten en bekijk hun batterijniveau.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Lichte en donkere modus" width="620">
-</p>
-
-### Wi-Fi
-
-Bekijk beschikbare netwerken en de verbindingsstatus.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Lichte en donkere modus" width="328">
-</p>
-
-<br>
-
-### Batterij
-
-Controleer het batterijniveau en de laadstatus.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batterij · Lichte en donkere modus" width="620">
-</p>
-
-<br>
-
-### Klembordgeschiedenis
-
-Schakel in hetzelfde menu van Apps naar het klembord om gekopieerde tekst en afbeeldingen terug te vinden en opnieuw te gebruiken.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Klembordgeschiedenis · Lichte en donkere modus" width="1092">
-</p>
-
-<br>
-
-### Plasma-thema
-
-Menu’s en pop-ups volgen het lichte of donkere thema.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma-thema · Lichte en donkere modus" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### Opstartscherm
-
-Bij het opstarten verschijnt een scherm dat past bij het thema.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="Plymouth start splash met een progressiebalk" width="415">
-</p>
-
-<br>
-
 ![Features](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **Uiterlijk:** Gecoördineerde licht- en donkere thema's voor de desktop, apps, icoons en vensterdekoratie, met automatische schakeling en behangpapers per monitor. [App-specifieke ingestelde vensterdekoratie](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **Uiterlijk:** Gecoördineerde licht- en donkere thema's voor de desktop, apps, icoons en vensterdekoratie, met automatische schakeling en behangpapers per monitor.
 - **Glas effecten:** Verstelbare vervaagbaarheid, breuk en tinting, met tekst die zich aanpast aan de achtergrond in ondersteunde menu's.
 - **- Ik ben er niet .** Pinned apps, hover zoom, kennisgeving badges en configureerbare verstoppen. De Dock volgt je tussen de schijven.
 - **Menubar en Centrum van besturing:** Globale appmenüs en snelle systeemcontroles, met gedeelde menubalkeninstellingen op verschillende displays.

@@ -66,13 +66,17 @@ Ten projekt dostosowuje wygląd i wrażenie Twojego desktopu KDE na Linuxie. Nie
 > **Aktualizacje ciągłe**
 > Eksperymentalny. Otrzymuje codzienne informacje. Aktualizacje mogą zakłócić zgodność. Unikać systemów produkcyjnych; [zgłoś problem tutaj](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> Zamarzenie funkcji jest w mocy dla serii 0.8x, z wydawnictwami koncentrującymi się na naprawach błędów do 0.90.
+<br>
 
-> [!WARNING]
-> **Uważaj na przepakowy płatnych ścian: ten temat jest bezpłatny.**
->
-> Jeśli znalazłeś ten temat za pośrednictwem kanału zewnętrznego, nie musisz płacić, aby go zdobyć: pobierz go bezpośrednio z tego repozytorium. Trzymamy ten projekt za darmo, żeby wszyscy mogli go cieszyć bez płatności. Nie wymagane jest zakup lub subskrypcja.
+### Demo
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demo" width="1092">
+</p>
+
+<br>
+
+Naciśnij **Alt+Spacja**, aby otworzyć Spotlight, lub użyj Spotlight i Search or Ask na pasku menu.
 
 <br>
 
@@ -153,131 +157,9 @@ Współpracownicy kodów i reporterzy w Tahoe i Golden Gate:
 
 <br>
 
-![Funkcje i zdjęcia ekranu](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### Prezentacja
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Prezentacja" width="1092">
-</p>
-
-<br>
-
-### Szybkie wyszukiwanie
-
-Aby szybko znaleźć aplikację, otwórz pływający pasek wyszukiwania skrótem **Alt+Space** lub **Meta+Alt+Space**.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Szybkie wyszukiwanie" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Otwórz Apps w Docku, aby wyszukać aplikację po nazwie, uruchomić ulubioną aplikację lub przeglądać kategorie w widoku siatki albo listy.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Tryb jasny i ciemny" width="1092">
-</p>
-
-<br>
-
-### Powiadomienia
-
-Czytaj ostatnie powiadomienia pogrupowane według aplikacji.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="Powiadomienia · Tryb jasny i ciemny" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Przeglądaj pliki w oknie w stylu Findera.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · Tryb jasny i ciemny" width="830"></a>
-</p>
-
-<br>
-
-### Kalendarz
-
-Otwórz zegar, aby wyświetlić kalendarz miesięczny.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Kalendarz · Tryb jasny i ciemny" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Łącz się ze sparowanymi urządzeniami i sprawdzaj poziom ich baterii.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Tryb jasny i ciemny" width="620">
-</p>
-
-### Wi-Fi
-
-Sprawdź dostępne sieci i stan połączenia.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Tryb jasny i ciemny" width="328">
-</p>
-
-<br>
-
-### Bateria
-
-Sprawdź poziom baterii i stan ładowania.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Bateria · Tryb jasny i ciemny" width="620">
-</p>
-
-<br>
-
-### Historia schowka
-
-W tym samym menu przejdź z aplikacji do schowka, aby znaleźć i ponownie wykorzystać skopiowany tekst lub obrazy.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Historia schowka · Tryb jasny i ciemny" width="1092">
-</p>
-
-<br>
-
-### Motyw Plasma
-
-Menu i wyskakujące okna dopasowują się do jasnego lub ciemnego motywu.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Motyw Plasma · Tryb jasny i ciemny" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### Ekran rozruchowy
-
-Podczas uruchamiania pojawia się ekran zgodny z motywem.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="Plymouth startup splash z paskiem postępu" width="415">
-</p>
-
-<br>
-
 ![Części](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **Wygląd:** Koordynowane tematy światła i ciemności dla komputera, aplikacji, ikon i dekoracji okna, z automatycznym przełączeniem i tapetami monitorów. [Ustawienia dekoracji okna dla aplikacji](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **Wygląd:** Koordynowane tematy światła i ciemności dla komputera, aplikacji, ikon i dekoracji okna, z automatycznym przełączeniem i tapetami monitorów.
 - **Efekty szkła:** Ustawiona rozmycie, odbicie i odbarwienie, z tekstem dostosowanym do tła w obsługiwanych menu.
 - **- Wydarzenie:** Aplikacje wpisane, hover zoom, odznaki powiadomienia i konfigurowalne ukrywanie. Dock śledzi cię między wyświetlaczami.
 - **Pętli menu i centrum sterowania:** Globalne menu aplikacji i szybkie sterowanie systemem, z udostępnieniem ustawień pasma menu na wyświetlaczach.

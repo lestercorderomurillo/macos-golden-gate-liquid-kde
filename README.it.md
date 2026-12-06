@@ -66,13 +66,17 @@ Questo progetto personalizza l'aspetto e la sensazione del desktop KDE su Linux.
 > **Aggiornamenti continui**
 > Sperimentale. Riceve aggiornamenti giornalieri. Gli aggiornamenti possono interrompere la compatibilità. Evita i sistemi di produzione; [segnala qui i problemi](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> Il congelamento delle funzionalità è in vigore per la serie 0.8x, con rilasci focalizzati sulle correzioni di bug fino a 0.90.
+<br>
 
-> [!WARNING]
-> **Attenzione ai repackers di paywall: questo tema è GRATUITO.**
->
-> Se avete trovato questo tema tramite un canale di terze parti, non è necessario pagare per ottenerlo: scaricatelo direttamente da questo archivio. Manteniamo questo progetto libero, cosi' che tutti possano goderlo senza un muro di pagamento. Non è richiesto acquisto o sottoscrizione.
+### Demo
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Demo" width="1092">
+</p>
+
+<br>
+
+Premi **Alt+Spazio** per aprire Spotlight oppure usa Spotlight e Search or Ask nella barra dei menu.
 
 <br>
 
@@ -153,131 +157,9 @@ I collaboratori del codice e i giornalisti di emissione in Tahoe e Golden Gate:
 
 <br>
 
-![Caratteristiche e screenshot](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### Dimostrazione
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Dimostrazione" width="1092">
-</p>
-
-<br>
-
-### Ricerca rapida
-
-Per trovare rapidamente un’app, apri la barra di ricerca mobile con **Alt+Space** o **Meta+Alt+Space**.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Ricerca rapida" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Apri Apps dal Dock per cercare per nome, avviare un’app preferita o sfogliare le categorie in una griglia o in un elenco.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Modalità chiara e scura" width="1092">
-</p>
-
-<br>
-
-### Notifiche
-
-Leggi le notifiche recenti raggruppate per app.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="Notifiche · Modalità chiara e scura" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Sfoglia i file in una finestra in stile Finder.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · Modalità chiara e scura" width="830"></a>
-</p>
-
-<br>
-
-### Calendario
-
-Apri l’orologio per consultare il calendario del mese.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Calendario · Modalità chiara e scura" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Connetti i dispositivi associati e controlla la loro batteria.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Modalità chiara e scura" width="620">
-</p>
-
-### Wi-Fi
-
-Visualizza le reti disponibili e lo stato della connessione.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Modalità chiara e scura" width="328">
-</p>
-
-<br>
-
-### Batteria
-
-Controlla il livello della batteria e lo stato di carica.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Batteria · Modalità chiara e scura" width="620">
-</p>
-
-<br>
-
-### Cronologia degli appunti
-
-Passa da Apps agli appunti nello stesso menu per ritrovare e riutilizzare testo e immagini copiati.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="Cronologia degli appunti · Modalità chiara e scura" width="1092">
-</p>
-
-<br>
-
-### Tema Plasma
-
-I menu e le finestre a comparsa seguono il tema chiaro o scuro.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Tema Plasma · Modalità chiara e scura" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### Schermata di avvio
-
-All’avvio appare una schermata coordinata con il tema.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="Plymouth startup splash con una barra di progresso" width="415">
-</p>
-
-<br>
-
 ![Caratteristiche](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **Apparizione:** Tematiche di luce e scura coordinate per desktop, app, icone e decorazioni delle finestre, con commutazione automatica e wallpaper per monitor. [Impostazioni specifiche per la decorazione delle finestre](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **Apparizione:** Tematiche di luce e scura coordinate per desktop, app, icone e decorazioni delle finestre, con commutazione automatica e wallpaper per monitor.
 - **Effetti di vetro:** Disfusione, rifrazione e tonalità regolabili, con testo che si adatta allo sfondo nei menu supportati.
 - **- Il porto:** Applications pin, zoom hover, badge di notifica e nascondigli configurabili. Il Dock ti segue tra le mostre.
 - **Barretta menù e Centro di controllo:** Menù globali di app e controlli sistemi rapidi, con impostazioni della barra dei menu condivise su tutti i display.

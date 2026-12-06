@@ -22,7 +22,7 @@ The photographs below retain their original capture provenance. [Installer photo
 <tr><th>Sound</th><td><a href="src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp"><img src="src/screenshots/previews/golden-gate-settings-light-volume-3ea94a057f29.webp" width="320" alt="Sound · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-volume-d017cc8b2098.webp" width="320" alt="Sound · dark"></a></td></tr>
 </table>
 
-[Settings and system menu photo evidence](src/screenshots/previews/golden-gate-settings-provenance-b5a528efa92c.json).
+[Settings and system menu photo evidence](src/screenshots/previews/golden-gate-settings-provenance-9ff3be0f386a.json).
 
 ## Installation steps
 

@@ -66,10 +66,17 @@
 > **滚动发布理念**
 > 实验性项目。每天接收更新。更新可能破坏兼容性。请避免用于生产系统；[在此报告问题](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new)。
 
-> [!WARNING]
-> **谨防收费的重新打包版本：本主题免费。**
->
-> 如果你通过第三方渠道发现本主题，无需付费获取：直接从本仓库下载即可。我们保持项目免费，让所有人都能使用，无需付费。无需购买或订阅。
+<br>
+
+### 演示
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="演示" width="1092">
+</p>
+
+<br>
+
+按 **Alt+空格** 打开 Spotlight，或使用菜单栏中的 Spotlight 和 Search or Ask。
 
 <br>
 
@@ -146,128 +153,6 @@ Tahoe 和 Golden Gate 的代码贡献者及问题报告者：
   <a href="https://github.com/hmmh-diz"><img src="src/screenshots/contributors/hmmh-diz-d0799927093a.svg" width="40" height="40" alt="@hmmh-diz" title="@hmmh-diz"></a>
   <a href="https://github.com/TejasLamba2006"><img src="src/screenshots/contributors/TejasLamba2006-437a2fdaa744.svg" width="40" height="40" alt="@TejasLamba2006" title="@TejasLamba2006"></a>
   <a href="https://github.com/Windows-10X"><img src="src/screenshots/contributors/Windows-10X-d735c1af34a7.svg" width="40" height="40" alt="@Windows-10X" title="@Windows-10X"></a>
-</p>
-
-<br>
-
-![功能与截图](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### 功能展示
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="功能展示" width="1092">
-</p>
-
-<br>
-
-### 快速搜索
-
-要快速查找应用，请按 **Alt+Space** 或 **Meta+Alt+Space** 打开悬浮搜索栏。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="快速搜索" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-从程序坞打开“Apps”，即可按名称搜索、启动收藏的应用，或以网格或列表方式浏览各个类别。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · 浅色与深色模式" width="1092">
-</p>
-
-<br>
-
-### 通知
-
-按应用查看最近的通知。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="通知 · 浅色与深色模式" width="620">
-</p>
-
-<br>
-
-### Finder
-
-在 Finder 风格的窗口中浏览文件。
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · 浅色与深色模式" width="830"></a>
-</p>
-
-<br>
-
-### 历日
-
-点击时钟即可查看月历。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="历日 · 浅色与深色模式" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-连接已配对的设备并查看其剩余电量。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · 浅色与深色模式" width="620">
-</p>
-
-### Wi-Fi
-
-查看可用网络和连接状态。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · 浅色与深色模式" width="328">
-</p>
-
-<br>
-
-### 电池
-
-查看电池电量和充电状态。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="电池 · 浅色与深色模式" width="620">
-</p>
-
-<br>
-
-### 剪贴板历史记录
-
-在同一菜单中从应用切换到剪贴板，查找并再次使用复制过的文本和图片。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="剪贴板历史记录 · 浅色与深色模式" width="1092">
-</p>
-
-<br>
-
-### Plasma 主题
-
-菜单和弹窗跟随浅色或深色主题。
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Plasma 主题 · 浅色与深色模式" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### 启动画面
-
-启动时显示与主题相配的画面。
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="普利 ⁇ 斯创业点击与进步行" width="415">
 </p>
 
 <br>

@@ -66,13 +66,17 @@
 > **Непрерывный выпуск обновлений**
 > Экспериментально. Ежедневно получает обновления. Обновления могут нарушить совместимость. избегать производственных систем; [сообщайте об ошибках здесь](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> Замораживание функций действует для серии 0.8x, с выпусками, ориентированными на исправления ошибок до 0.90.
+<br>
 
-> [!WARNING]
-> **Осторожно с перепакерами платных стен: эта тема бесплатна.**
->
-> Если вы нашли эту тему через какую-либо третью сторону, вам не нужно платить, чтобы получить ее: скачать ее непосредственно из этого хранилища. Мы держим этот проект свободным, чтобы все могли наслаждаться им без оплаты. Не требуется покупка или подписка.
+### Демонстрация
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Демонстрация" width="1092">
+</p>
+
+<br>
+
+Нажмите **Alt+Пробел**, чтобы открыть Spotlight, или используйте Spotlight и Search or Ask в строке меню.
 
 <br>
 
@@ -153,131 +157,9 @@
 
 <br>
 
-![Особенности и скриншоты](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### Демонстрация
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Демонстрация" width="1092">
-</p>
-
-<br>
-
-### Быстрый поиск
-
-Чтобы быстро найти приложение, нажмите **Alt+Space** или **Meta+Alt+Space** и откройте плавающую строку поиска.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="Быстрый поиск" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-Откройте Apps из Dock, чтобы найти приложение по имени, запустить избранное приложение или просмотреть категории в виде сетки или списка.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · Светлый и тёмный режимы" width="1092">
-</p>
-
-<br>
-
-### Уведомления
-
-Просматривайте недавние уведомления, сгруппированные по приложениям.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="Уведомления · Светлый и тёмный режимы" width="620">
-</p>
-
-<br>
-
-### Finder
-
-Просматривайте файлы в окне в стиле Finder.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · Светлый и тёмный режимы" width="830"></a>
-</p>
-
-<br>
-
-### Календарь
-
-Нажмите на часы, чтобы открыть календарь на месяц.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="Календарь · Светлый и тёмный режимы" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-Подключайте сопряжённые устройства и проверяйте их заряд.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · Светлый и тёмный режимы" width="620">
-</p>
-
-### Wi-Fi
-
-Просматривайте доступные сети и состояние подключения.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · Светлый и тёмный режимы" width="328">
-</p>
-
-<br>
-
-### Батарея
-
-Проверяйте уровень заряда батареи и состояние зарядки.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="Батарея · Светлый и тёмный режимы" width="620">
-</p>
-
-<br>
-
-### История буфера обмена
-
-Переключитесь с приложений на буфер обмена в том же меню, чтобы найти и снова использовать скопированный текст и изображения.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="История буфера обмена · Светлый и тёмный режимы" width="1092">
-</p>
-
-<br>
-
-### Тема Plasma
-
-Меню и всплывающие окна используют светлую или тёмную тему.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="Тема Plasma · Светлый и тёмный режимы" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### Загрузочная заставка
-
-При запуске появляется заставка в стиле выбранной темы.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="Плимутский стартап с прогрессным панелем" width="415">
-</p>
-
-<br>
-
 ![Особенности](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **По внешнему виду:** Координированные светлые и темные темы для рабочего стола, приложений, икон и украшений окон с автоматическим переключением и обоев на мониторе. [Настройки отделки окон для приложений](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **По внешнему виду:** Координированные светлые и темные темы для рабочего стола, приложений, икон и украшений окон с автоматическим переключением и обоев на мониторе.
 - **Эффекты стекла:** Составляемая размывка, рефракция и оттенок с текстом, который адаптируется к фону в поддерживаемых меню.
 - **Док:** Вставленные приложения, загрузка, значки уведомления и конфигурируемое скрытие. Док следит за вами между экранами.
 - **Площадь меню и центр управления:** Глобальные меню приложений и быстрые системные управления, с общими настройками панели меню на дисплеях.

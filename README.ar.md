@@ -66,13 +66,17 @@
 > **سياسة الإصدارات المتجددة**
 > تجريبي تتلقى تحديثات يومية التحديثات قد تخسر التوافق. تجنب أنظمة الإنتاج [أبلغ عن المشكلات هنا](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/new).
 
-> [!NOTE]
-> يتم تجميد الميزات في التنفيذ لسلسلة 0.8x ، مع الإصدارات التي تركز على إصلاحات الأخطاء حتى 0.90.
+<br>
 
-> [!WARNING]
-> **احذر من إعادة التعبئة الجدار المدفوع: هذا الموضوع مجاني.**
->
-> إذا وجدت هذا الموضوع من خلال أي قناة من طرف ثالث، فأنت لا تحتاج إلى الدفع للحصول عليه: قم بتنزيله مباشرة من هذا المستودع. نحن نحافظ على هذا المشروع مجانًا حتى يتمكن الجميع من الاستمتاع به دون جدار دفع. لا توجد حاجة لشراء أو الاشتراك.
+### عرض توضيحي
+
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="عرض توضيحي" width="1092">
+</p>
+
+<br>
+
+اضغط **Alt+Space** لفتح Spotlight، أو استخدم Spotlight وSearch or Ask من شريط القوائم.
 
 <br>
 
@@ -153,131 +157,9 @@
 
 <br>
 
-![الميزات والصور الشاشية](https://img.shields.io/badge/features-%26%20screenshots-4B6B8A?style=for-the-badge&logo=kde&logoColor=white)
-
-### عرض توضيحي
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="عرض توضيحي" width="1092">
-</p>
-
-<br>
-
-### البحث السريع
-
-للبحث سريعًا عن تطبيق، اضغط على **Alt+Space** أو **Meta+Alt+Space** لفتح شريط البحث العائم.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-shortcuts-light-2bcd8a860460.png" alt="البحث السريع" width="538">
-</p>
-
-<br>
-
-### Launchpad
-
-افتح «التطبيقات» من Dock للبحث بالاسم أو تشغيل تطبيق مفضّل أو تصفّح الفئات في عرض الشبكة أو القائمة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-launchpad-light-dark-b92b5af89b59.gif" alt="Launchpad · الوضعان الفاتح والداكن" width="1092">
-</p>
-
-<br>
-
-### الإخطارات
-
-اطّلع على الإشعارات الأخيرة مجمّعة حسب التطبيق.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-notifications-light-dark-e75995c20e4d.gif" alt="الإخطارات · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<br>
-
-### Finder
-
-تصفّح ملفاتك في نافذة على طراز Finder.
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif"><img src="src/screenshots/previews/golden-gate-finder-light-dark-c29cb3a3472e.gif" alt="Finder · الوضعان الفاتح والداكن" width="830"></a>
-</p>
-
-<br>
-
-### التقويم
-
-افتح الساعة لعرض تقويم الشهر.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-calendar-light-dark-f3293ec32eb4.gif" alt="التقويم · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<br>
-
-### Bluetooth
-
-اتصل بالأجهزة المقترنة وتحقق من مستوى بطارياتها.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-bluetooth-light-dark-b35bef1f0240.gif" alt="Bluetooth · الوضعان الفاتح والداكن" width="620">
-</p>
-
-### Wi-Fi
-
-اعرض الشبكات المتاحة وحالة الاتصال.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-wi-fi-light-dark-d37d783e1457.gif" alt="Wi-Fi · الوضعان الفاتح والداكن" width="328">
-</p>
-
-<br>
-
-### البطارية
-
-تحقق من مستوى البطارية وحالة الشحن.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-battery-light-dark-5e08c5792f95.gif" alt="البطارية · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<br>
-
-### سجل الحافظة
-
-انتقل من التطبيقات إلى الحافظة في القائمة نفسها للعثور على النصوص والصور المنسوخة واستخدامها مجددًا.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-apps-clipboard-f81ba51a71c4.gif" alt="سجل الحافظة · الوضعان الفاتح والداكن" width="1092">
-</p>
-
-<br>
-
-### سمة Plasma
-
-تتبع القوائم والنوافذ المنبثقة السمة الفاتحة أو الداكنة.
-
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-plasma-theme-light-dark-b72994e6c496.gif" alt="سمة Plasma · الوضعان الفاتح والداكن" width="620">
-</p>
-
-<p align="center">
-  <a href="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp"><img src="src/screenshots/previews/golden-gate-settings-light-menu-4c32dba53a4b.webp" width="300" alt="System menu · light"></a> <a href="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp"><img src="src/screenshots/previews/golden-gate-settings-dark-menu-30b6aa3ffa13.webp" width="300" alt="System menu · dark"></a>
-</p>
-
-<br>
-
-### شاشة الإقلاع
-
-تظهر عند بدء التشغيل شاشة تتوافق مع السمة.
-
-<p align="center">
-  <img src="src/screenshots/previews/readme-golden-gate-light-boot-6d6f3b7d649e.webp" alt="بليموث بدء البدء مع شريط التقدم" width="415">
-</p>
-
-<br>
-
 ![الميزات](https://img.shields.io/badge/features-6B4B8A?style=for-the-badge&logo=github&logoColor=white)
 
-- **مظهر:** مواضيع خفيفة ومظلمة منسقة للمكتب، والتطبيقات، والعلامات، وتزيين النوافذ، مع التبديل الآلي ورق خلفية لكل جهاز. [إعدادات تزيين النوافذ الخاصة بالتطبيق](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/dev/docs/app-window-decorations.md)
+- **مظهر:** مواضيع خفيفة ومظلمة منسقة للمكتب، والتطبيقات، والعلامات، وتزيين النوافذ، مع التبديل الآلي ورق خلفية لكل جهاز.
 - **آثار الزجاج:** القليل من التضليل والانكسار واللون، مع نص يتكيف مع الخلفية في القوائم المدعومة.
 - **المرفأ:** تطبيقات مدمجة، زوم تحليق، شاركات الإخطار والخفاء القابل للتكوين. المرفأ يتبعك بين العروض
 - **شريط القائمة و مركز التحكم:** قائمة التطبيقات العالمية والتحكمات السريعة في النظام، مع إعدادات شريط القائمة المشتركة عبر الشاشات.
