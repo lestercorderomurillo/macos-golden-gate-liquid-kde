@@ -196,7 +196,7 @@ cd macos-golden-gate-liquid-kde
 ./installer
 ```
 
-Open **Settings → General → Software Update** to check for theme updates or turn on **Enable experimental update channel** to receive intermediate releases.
+Bug fixes are published on the **recommended** channel, which is enabled by default. To try new features, open **Settings → General → Software Update** and turn on **Enable experimental update channel**.
 
 To free disk space while keeping your Git checkout and local work:
 
