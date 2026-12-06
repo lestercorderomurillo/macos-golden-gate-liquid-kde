@@ -1,15 +1,15 @@
 {
-  "version": "0.99.10",
+  "version": "0.100.0",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Notification banner ownership and restoration of native Plasma notifications on uninstall. Classic Spotlight transitions into Applications and Clipboard. Preserve application icon colors in the launcher.",
+  "scope": "Dock recent apps preference, launcher glass presets and shared options, and clipboard transition probe.",
   "checks": [
     {
-      "command": "Tahoe release workflow 47669679877 passed for b998f19c and published the v0.99.10 source record. Its version, commit and SHA-256 asset digest matched during pinning.",
+      "command": "Tahoe release workflow passed for bbf50a5b5951f95f77da1eb01acb3681f4281063; the published source record matched the release commit, version and asset digest.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested the recommended release with the launcher fix and all committed dev work.",
-  "coverage_limits": "Desktop installation, single-banner behavior and the return to native Plasma banners on uninstall await human validation. The immutable Tahoe pin awaits publication of the matching Tahoe archive. The Spotlight transition awaits human visual review. Application icon colors await human visual review.",
-  "source_sha256": "0bca6bb565d935d66e3fb525932ca9a8e159cc6e01b5de544444788df33e6efa"
+  "approval": "The maintainer requested the recommended .100 release after viewing the installer switch.",
+  "coverage_limits": "The installer preview covers the visible control. The earlier dev CI predates the menu, presets and Dock changes. Live Dock toggling and menu behavior await desktop validation.",
+  "source_sha256": "160bc54cfd6da11275b25a391e24dfcb20202f60802a4ca1985f552e4fdf0f77"
 }
