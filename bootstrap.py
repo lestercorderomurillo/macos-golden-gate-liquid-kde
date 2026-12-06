@@ -182,9 +182,9 @@ def update_channel() -> str:
     return "experimental" if value in {"rolling", "experimental"} else "recommended"
 
 
-def latest_release(repository: str, *, details: dict | None = None) -> str | None:
+def latest_release(repository: str, *, details: dict | None = None, channel: str | None = None) -> str | None:
     """Highest eligible published version, empty if none, or None on lookup failure."""
-    experimental = update_channel() == "experimental"
+    experimental = (channel or update_channel()) == "experimental"
     best = ""
     page = 1
     while True:

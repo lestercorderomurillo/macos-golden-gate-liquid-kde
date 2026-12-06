@@ -149,6 +149,16 @@ and channel to continue after a partial release. If a workflow failed, resolve
 its failure before retrying that exact tag. The command prints the elapsed time
 and URL for each publication. Full CI continues under `test.yml`.
 
+## README demo VM
+
+Run the following from Golden Gate with the Tahoe checkout beside it and the prepared KDE neon image available locally.
+
+```sh
+./vm demo --vm-image /path/to/prepared/neon/disk.qcow2 --output build/demo-review
+```
+
+Each run looks up the recommended Golden Gate release on GitHub, reads its Tahoe pin and edition defaults, then installs that source in a new disposable overlay. The capture opens the installed Settings launcher on Appearance and saves the full desktop with its version, commits and artwork checksum in the output directory. Choose a new output directory for each review.
+
 ## Agent navigation
 
 `python3 tools/repo_graph.py bootstrap.py --limit 10` lists inferred callers

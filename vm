@@ -9,6 +9,11 @@
 
 import sys
 sys.dont_write_bytecode = True
+if sys.argv[1:2] == ["demo"]:
+    from tools.demo_vm import main as capture_demo
+    del sys.argv[1]
+    raise SystemExit(capture_demo())
+
 from bootstrap import main
 
 raise SystemExit(main('vm'))
