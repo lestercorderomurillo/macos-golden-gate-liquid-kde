@@ -74,6 +74,10 @@
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Iridescence 배경화면과 Liquid Glass 미리보기가 보이는 Golden Gate 모양 설정" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 **Alt+Space**를 눌러 Spotlight를 열거나 메뉴 막대의 Spotlight와 Search or Ask를 사용하세요.
@@ -267,7 +271,7 @@ mac-tahoe-oled-care status
 
 `./vm kubuntu` SHA-256 펌프인 Kubuntu 26.04.1 LTS ISO를 루프백 SSH 포트에 부팅합니다 `2234` 게스트 설정 후. 이 발사체 회귀 목표물은 완전한 라이브 자격을 기다리고 있습니다.
 
-이 테이블의 11개의 배포 모두 실시간 VM 자격증을 통과했습니다. 검토된 스크린샷과 테스트 결과를 위한 상태 배지를 선택하십시오.
+이 테이블의 11개의 배포 모두 실시간 VM 자격증을 통과했습니다.
 
 | | 이름 | 상태 |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ macOS 27 엠블럼과 함께 제공되는 배경 화면, 시스템 사운드, SF
 MacOS의 미학에 영감을 받아 독립적인 재시행, 애플과 연계되거나 승인되지 않습니다. "macOS"와 "Apple"는 Apple Inc의 상표입니다. 뭉친 벽화와 SF 글꼴은 여전히 애플의 소유물입니다. GPL 3.0 라이선스
 
 
-[설치자 스크린샷 및 테스트](TESTING.md).
+[설치 프로그램 테스트](TESTING.md).

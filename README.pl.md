@@ -74,6 +74,10 @@ Ten projekt dostosowuje wygląd i wrażenie Twojego desktopu KDE na Linuxie. Nie
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Ustawienia wyglądu Golden Gate z tapetą Iridescence i podglądem Liquid Glass" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Naciśnij **Alt+Spacja**, aby otworzyć Spotlight, lub użyj Spotlight i Search or Ask na pasku menu.
@@ -267,7 +271,7 @@ Spróbuj tematu w izolowanym komputerze z Plasmą.
 
 `./vm kubuntu` uruchamia SHA-256-pin Kubuntu 26.04.1 LTS ISO na portie SSH loopback `2234` po ustawieniu gości. Celem regresji jest pełna kwalifikacja na żywo.
 
-Wszystkie 11 dystrybucji w tej tabeli przeszły kwalifikację VM. Wybierz odznakę statusu dla przeglądanych zdjęć ekranu i wyników testów.
+Wszystkie 11 dystrybucji w tej tabeli przeszły kwalifikację VM.
 
 | | Nazwa | Stan |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ Referencje projektów i składniki stron trzecich:
 Niezależne ponowne wdrożenie inspirowane estetyką macOS, niepowiązane z Apple ani nie zatwierdzone przez Apple. "macOS" i "Apple" są znakami towarowymi Apple Inc. łączone tapety i czcionki SF pozostają własnością Apple. Licencjowana GPL-3.0.
 
 
-[Zdjęcia ekranu i badania instalatora](TESTING.md).
+[Testy instalatora](TESTING.md).

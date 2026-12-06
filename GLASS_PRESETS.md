@@ -22,15 +22,11 @@ Liquid KDE Settings applies changes after a brief pause and reloads the affected
 
 Spotlight offers an AI Assistance switch in both editions. It starts off in Tahoe and on in Golden Gate. An explicit choice applies in either edition. Ask AI currently shows a work-in-progress response.
 
-## Historical release photographs
+## Historical preset values
 
-The captions and tables below describe the release pictured.
+The tables below record the values used for the original release captures.
 
 ### Tahoe (Clear)
-
-| Light mode | Dark mode |
-| --- | --- |
-| ![Tahoe (Clear) light](src/screenshots/glass-tahoe-clear_v1-682fa56b8b1f.webp) | ![Tahoe (Clear) dark](src/screenshots/glass-tahoe-clear_dark_v1-7c55848e3077.webp) |
 
 | Setting | Value |
 | --- | --- |
@@ -59,10 +55,6 @@ The captions and tables below describe the release pictured.
 
 ### Tahoe (Frosted)
 
-| Light mode | Dark mode |
-| --- | --- |
-| ![Tahoe (Frosted) light](src/screenshots/glass-tahoe-frosted_v1-e2dbcccf4a13.webp) | ![Tahoe (Frosted) dark](src/screenshots/glass-tahoe-frosted_dark_v1-6dfc08fad2f9.webp) |
-
 | Setting | Value |
 | --- | --- |
 | `BlurStrength` | `12.0` |
@@ -89,10 +81,6 @@ The captions and tables below describe the release pictured.
 | `BlurDecorations` | `True` |
 
 ### Golden Gate (Official)
-
-| Light mode | Dark mode |
-| --- | --- |
-| ![Golden Gate (Official) light](src/screenshots/glass-golden-gate-official_v1-8212de02abc7.webp) | ![Golden Gate (Official) dark](src/screenshots/glass-golden-gate-official_dark_v1-2408c3003f44.webp) |
 
 | Setting | Value |
 | --- | --- |

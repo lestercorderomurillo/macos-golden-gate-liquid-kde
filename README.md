@@ -76,6 +76,10 @@ This project customizes the look and feel of your KDE desktop on Linux. It does 
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Golden Gate Appearance settings with the Iridescence wallpaper and Liquid Glass preview" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Press **Alt+Space** for Spotlight, or use Spotlight and Search or Ask in the menu bar.
@@ -278,7 +282,7 @@ Try the theme in an isolated Plasma desktop.
 SSH port `2234` after guest setup. This launcher regression target is pending
 full live qualification.
 
-All 11 distributions in this table passed live VM qualification. Select a status badge for reviewed screenshots and test results.
+All 11 distributions in this table passed live VM qualification.
 
 | | Name | Status |
 |:--:|------|---------|
@@ -363,4 +367,4 @@ Project references and third-party components:
 Independent reimplementation inspired by the macOS aesthetic, not affiliated with or endorsed by Apple. "macOS" and "Apple" are trademarks of Apple Inc.; the bundled wallpapers and SF fonts remain Apple's property. Licensed GPL-3.0.
 
 
-[Installer screenshots and testing](TESTING.md).
+[Installer testing](TESTING.md).

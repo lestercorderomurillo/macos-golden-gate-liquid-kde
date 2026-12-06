@@ -74,6 +74,10 @@
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Iridescence वॉलपेपर और Liquid Glass पूर्वावलोकन के साथ Golden Gate की दिखावट सेटिंग" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Spotlight खोलने के लिए **Alt+Space** दबाएँ, या मेनू बार में Spotlight और Search or Ask इस्तेमाल करें।
@@ -267,7 +271,7 @@ mac-tahoe-oled-care status
 
 `./vm kubuntu` loopback SSH पोर्ट पर SHA-256 pined Kubuntu 26.04.1 LTS ISO को बूट करता है `2234` अतिथि सेटअप के बाद. इस लांचर रिग्रेशन लक्ष्य पूर्ण लाइव योग्यता का इंतजार कर रहा है।
 
-इस तालिका में सभी 11 वितरणों ने लाइव वीएम योग्यता उत्तीर्ण की। समीक्षा किए गए स्क्रीनशॉट और परीक्षण परिणामों के लिए एक स्थिति बैज चुनें।
+इस तालिका में सभी 11 वितरणों ने लाइव वीएम योग्यता उत्तीर्ण की।
 
 | | नाम | स्थिति |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ macOS 27 का चिह्न, शामिल वॉलपेपर, सि�
 macOS सौंदर्यशास्त्र से प्रेरित स्वतंत्र पुनः कार्यान्वयन, Apple से संबद्ध नहीं है या Apple द्वारा अनुमोदित नहीं है। "macOS" और "Apple" Apple Inc के ट्रेडमार्क हैं। बंडल वाले वॉलपेपर और SF फ़ॉन्ट एप्पल की संपत्ति बने रहेंगे। जीपीएल-3.0 पर लाइसेंस प्राप्त।
 
 
-[इंस्टॉलर स्क्रीनशॉट और परीक्षण](TESTING.md).
+[इंस्टॉलर परीक्षण](TESTING.md).

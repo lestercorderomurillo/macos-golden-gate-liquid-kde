@@ -74,6 +74,10 @@
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="إعدادات مظهر Golden Gate مع خلفية Iridescence ومعاينة Liquid Glass" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 اضغط **Alt+Space** لفتح Spotlight، أو استخدم Spotlight وSearch or Ask من شريط القوائم.
@@ -267,7 +271,7 @@ mac-tahoe-oled-care status
 
 `./vm kubuntu` يبدأ نظام Kubuntu 26.04.1 LTS ISO المضمن SHA-256 على منفذ SSH المتردد `2234` بعد إعداد الضيوف هذا الهدف الرجعي للمطلق ينتظر التأهيل الكامل
 
-جميع التوزيعات الـ 11 في هذا الجدول اجتازت مؤهلات VM مباشرة. حدد شارة حالة لقطات الشاشة المراجعة ونتائج الاختبار.
+جميع التوزيعات الـ 11 في هذا الجدول اجتازت مؤهلات VM مباشرة.
 
 | | الاسم | الحالة |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ OpenRC و dinit يتطلبون إشعار cron يعمل [نتائج اختبار
 إعادة تنفيذ مستقلة مستوحاة من جمالية macOS ، غير مرتبطة أو مدعومة من قبل Apple. "macOS" و "Apple" هي علامات تجارية من Apple Inc. الأوراق خلفية المجمعة وخطوط SF تبقى ملكية أبل. تم ترخيصها تحت رخصة GPL-3.0.
 
 
-[صور الشاشة و اختبارات الجهاز](TESTING.md).
+[اختبارات المثبّت](TESTING.md).

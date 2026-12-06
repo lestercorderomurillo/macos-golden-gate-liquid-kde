@@ -74,6 +74,10 @@ Dieses Projekt passt das Erscheinungsbild deines KDE-Desktops unter Linux an. Es
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Darstellungseinstellungen von Golden Gate mit dem Hintergrundbild Iridescence und der Liquid-Glass-Vorschau" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Drücke **Alt+Space** für Spotlight oder nutze Spotlight und Search or Ask in der Menüleiste.
@@ -267,7 +271,7 @@ Das Design in einem isolierten Plasma-Desktop ausprobieren.
 
 `./vm kubuntu` startet die per SHA-256 festgelegte Kubuntu-26.04.1-LTS-ISO mit Loopback-SSH-Port `2234` nach Einrichtung des Gasts. Die vollständige Laufzeitprüfung dieses Starter-Regressionstestziels steht noch aus.
 
-Alle elf Distributionen in dieser Tabelle haben die Live-VM-Prüfung bestanden. Ein Statusabzeichen auswählen, um geprüfte Bildschirmfotos und Testergebnisse zu sehen.
+Alle elf Distributionen in dieser Tabelle haben die Live-VM-Prüfung bestanden.
 
 | | Name | Status |
 |:--:|------|---------|
@@ -350,4 +354,4 @@ Projektreferenzen und Komponenten Dritter:
 Unabhängige Neuimplementierung, inspiriert von der macOS-Ästhetik, ohne Verbindung zu oder Unterstützung durch Apple. „macOS“ und „Apple“ sind Marken von Apple Inc.; die mitgelieferten Hintergrundbilder und SF-Schriften bleiben Eigentum von Apple. Lizenziert unter GPL-3.0.
 
 
-[Installer-Bildschirmfotos und Tests](TESTING.md).
+[Installer-Tests](TESTING.md).

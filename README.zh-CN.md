@@ -74,6 +74,10 @@
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="采用 Iridescence 壁纸并显示 Liquid Glass 预览的 Golden Gate 外观设置" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 按 **Alt+空格** 打开 Spotlight，或使用菜单栏中的 Spotlight 和 Search or Ask。
@@ -267,7 +271,7 @@ mac-tahoe-oled-care status
 
 `./vm kubuntu` 启动以 SHA-256 固定的 Kubuntu 26.04.1 LTS ISO；配置来宾后使用回环 SSH 端口 `2234`。此启动器回归测试目标尚待完整的实际运行验证。
 
-此表中的全部 11 个发行版均通过实际虚拟机验证。选择状态徽章以查看已审阅截图和测试结果。
+此表中的全部 11 个发行版均通过实际虚拟机验证。
 
 | | 名称 | 状态 |
 |:--:|------|---------|
@@ -350,4 +354,4 @@ macOS 27 徽标、随附壁纸、系统声音及 SF Pro / SF Mono 字体仍属�
 受 macOS 美学启发的独立重新实现，与 Apple 无关联，也未获其背书。“macOS”和“Apple”是 Apple Inc. 的商标；随附壁纸和 SF 字体仍属于 Apple。以 GPL-3.0 授权。
 
 
-[安装程序截图与测试](TESTING.md)。
+[安装程序测试](TESTING.md)。

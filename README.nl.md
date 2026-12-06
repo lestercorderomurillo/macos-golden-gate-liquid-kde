@@ -74,6 +74,10 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Weergave-instellingen van Golden Gate met de Iridescence-achtergrond en de Liquid Glass-voorvertoning" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Druk op **Alt+Spatie** voor Spotlight of gebruik Spotlight en Search or Ask in de menubalk.
@@ -267,7 +271,7 @@ Probeer het thema in een geïsoleerde Plasma desktop.
 
 `./vm kubuntu` opstart de SHA-256-opgeknapt Kubuntu 26.04.1 LTS ISO op loopback SSH-poort `2234` Na de gastopstelling. Dit doel van de regressie van de lancer is in afwachting van volledige live kwalificatie.
 
-Alle 11 distributies in deze tabel hebben de live VM-kwalificatie geslaagd. Selecteer een status badge voor herzien screenshots en testresultaten.
+Alle 11 distributies in deze tabel hebben de live VM-kwalificatie geslaagd.
 
 | | Naam | Status |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ Projectreferenties en componenten van derden:
 Onafhankelijke herimplementatie geïnspireerd op de macOS-esthetiek, niet gelieerd aan of goedgekeurd door Apple. "macOS" en "Apple" zijn handelsmerken van Apple Inc. de gebundelde behangpapieren en SF-fonten blijven eigendom van Apple. Gelicentieerd GPL-3.0.
 
 
-[Installatie screenshots en testen](TESTING.md).
+[Installatietests](TESTING.md).

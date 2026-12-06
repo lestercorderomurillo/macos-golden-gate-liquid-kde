@@ -14,7 +14,7 @@ Control Center provides floating glass controls, native system models and saved 
 
 See [release evidence](../release-evidence.json) for the exact validation and hardware limits. Existing desktop photographs keep their original provenance.
 
-[Light preview](../src/screenshots/previews/golden-gate-control-center-light-1ba5e15879e3.webp) · [Dark preview](../src/screenshots/previews/golden-gate-control-center-dark-f64684891069.webp) · [Capture provenance](../src/screenshots/previews/golden-gate-aligned-gallery-c916a3ff703f.json)
+[Capture provenance](../src/screenshots/previews/golden-gate-aligned-gallery-c916a3ff703f.json)
 
 Typography uses the bundled SF Pro Text face: 13 logical pixels for labels and
 11 for secondary captions. Original monochrome symbols use consistent 18-pixel
@@ -30,4 +30,4 @@ layout and theme updates. A real striped window behind the popup verifies the
 compositor effect: the tiles blur while the gaps remain sharp. The X11 regression
 checks the published blur property after opening, theme reset and reopening.
 
-[Blur proof — light](../src/screenshots/previews/control-center-blur-golden-gate-light-cac4c9f8a511.png) · [Blur proof — dark](../src/screenshots/previews/control-center-blur-golden-gate-dark-d453d0624707.png) · [Blur capture provenance](../src/screenshots/previews/control-center-blur-golden-gate-provenance.json)
+[Blur capture provenance](../src/screenshots/previews/control-center-blur-golden-gate-provenance.json)

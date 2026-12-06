@@ -74,6 +74,10 @@ Bu proje, KDE masaüstü bilgisayarınızın görünümünü ve görünümünü 
   <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Iridescence duvar kâğıdı ve Liquid Glass önizlemesiyle Golden Gate görünüm ayarları" width="1092">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+</p>
+
 <br>
 
 Spotlight'ı açmak için **Alt+Boşluk** tuşlarına basın veya menü çubuğunda Spotlight ve Search or Ask'ı kullanın.
@@ -267,7 +271,7 @@ Temayu izole bir Plasma masaüstü ile deneyin.
 
 `./vm kubuntu` SHA-256 takılı Kubuntu 26.04.1 LTS ISO'yu loopback SSH portuna başlatır. `2234` Misafir ayarlamasından sonra. Bu fırlatıcı gerileme hedefi tam canlı kalifikasyon bekleniyor.
 
-Bu tabloda yer alan 11 dağıtım canlı VM kalifikasyonunu geçti. Tekrar gözden geçirilmiş ekran görüntüleri ve test sonuçları için bir durum badge seçin.
+Bu tabloda yer alan 11 dağıtım canlı VM kalifikasyonunu geçti.
 
 | | Adı | Durum |
 |:--:|------|---------|
@@ -349,4 +353,4 @@ Proje referansları ve üçüncü taraf bileşenleri:
 MacOS estetikinden ilham alan bağımsız yeniden uygulanma, Apple ile ilişkili veya onaylanmamıştır. "macOS" ve "Apple" Apple Inc'in ticari markalarıdır. Toplanan duvar kağıtları ve SF yazı tipi, Apple'ın mülkiyeti olarak kalır. GPL 3.0 lisanslı.
 
 
-[Kurulum ekran görüntüleri ve test](TESTING.md).
+[Kurulum testleri](TESTING.md).

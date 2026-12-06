@@ -116,8 +116,8 @@ def focused_checks(repo, commands, tahoe, scratch):
 
 def evidence(repo, checker, args, checks, extra=()):
     path = repo / 'release-evidence.json'
-    previous = json.loads(path.read_text())
-    write_json(path, {'version': args.version, 'gallery_commit': previous['gallery_commit'],
+    gallery_commit = git(repo, 'log', '-1', '--format=%H', '--', 'src/screenshots/release-capture.json')
+    write_json(path, {'version': args.version, 'gallery_commit': gallery_commit,
                       'scope': args.scope, 'checks': [{'command': command, 'result': 'passed'}
                                                       for command in [*checks, *extra]],
                       'captures': [], 'approval': args.approval, 'coverage_limits': args.coverage_limits,
