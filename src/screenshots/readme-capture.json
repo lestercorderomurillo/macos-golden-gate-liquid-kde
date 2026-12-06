@@ -4963,19 +4963,6 @@
       }
     }
   },
-  "icon_appearance_showcase": {
-    "edition": "golden-gate",
-    "path": "previews/golden-gate-icon-appearance-a35a3cb29b48.gif",
-    "sha256": "a35a3cb29b48ce9864b3be71c5fa40714a586d8aeb18e9c8866a624a30537dcc",
-    "size": [
-      1280,
-      720
-    ],
-    "frames": 12,
-    "duration_seconds": 39.0,
-    "capture_environment": "KDE neon Wayland guest. Candidate Settings, icon library and theme switcher. Desktop captured at 1920×1080 and displayed at 1280×720.",
-    "tahoe_source_commit": "970d41220da8bd5c3b696d927bda025dd947c8f3"
-  },
   "desktop_showcase": {
     "edition": "golden-gate",
     "source_commit": "066d68a0f18e181f1b5069cb2868448846cfab02",

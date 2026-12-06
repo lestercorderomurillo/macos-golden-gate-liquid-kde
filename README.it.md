@@ -158,7 +158,7 @@ I collaboratori del codice e i giornalisti di emissione in Tahoe e Golden Gate:
 ### Dimostrazione
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="Dimostrazione" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Dimostrazione" width="1092">
 </p>
 
 <br>

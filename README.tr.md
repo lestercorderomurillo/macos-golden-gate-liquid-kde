@@ -158,7 +158,7 @@ Tahoe ve Golden Gate'daki kod katılımcıları ve gazeteci yayınları:
 ### Tanıtım
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="Tanıtım" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="Tanıtım" width="1092">
 </p>
 
 <br>

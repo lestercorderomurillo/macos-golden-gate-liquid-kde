@@ -163,7 +163,7 @@ Code contributors and issue reporters across Tahoe and Golden Gate:
 
 <br>
 
-Press **Alt+Space** for Spotlight, or use Spotlight and Search or Ask in the menu bar. [Browse the desktop gallery](DESKTOP-GALLERY.md).
+Press **Alt+Space** for Spotlight, or use Spotlight and Search or Ask in the menu bar.
 
 <br>
 

@@ -158,7 +158,7 @@
 ### प्रदर्शन
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-icon-appearance-a35a3cb29b48.gif" alt="प्रदर्शन" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-settings-073348c1748a.webp" alt="प्रदर्शन" width="1092">
 </p>
 
 <br>
