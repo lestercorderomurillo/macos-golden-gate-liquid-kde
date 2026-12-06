@@ -262,6 +262,8 @@ def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
     preference.parent.mkdir()
     preference.write_text("rolling\n")
     assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) == "v0.89.0"
+    replies[endpoint + "2"] = json.dumps([release("v0.89.0", prerelease=True), release("v0.89.1")]).encode()
+    assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) == "v0.89.1"
     preference.write_text("lts\n")
     replies[endpoint + "1"] = json.dumps([unmarked]).encode()
     assert bootstrap.latest_tahoe() is None
