@@ -200,3 +200,7 @@ downgrades an installation when experimental updates are turned off.
 For a one-time upgrade from the previous installer, select **Rolling release**
 in its Software Update settings and update to the recommended release. Turn off
 experimental updates afterward to receive only recommended versions.
+
+## Archived screenshots
+
+The active gallery keeps images used by the documentation, installer artwork and capture tools. The complete historical export, its original review records and retired diagnostic screenshots are available in the [v0.102.1 source tree](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/tree/9b55eb88beaf1c768bfe09222fbe4781161019dc). The current gallery index identifies the retained exports by their original hashes.
