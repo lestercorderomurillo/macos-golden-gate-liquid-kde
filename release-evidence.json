@@ -1,19 +1,10 @@
 {
-  "version": "0.99.9",
+  "version": "0.99.10",
   "gallery_commit": "161948a31b1291688039b9abc49c97400beb23da",
-  "scope": "Fix canonical checkout detection in the maintenance failure probe and update the Tahoe pin. Red Spotlight notice in README and installer.",
-  "checks": [
-    {
-      "command": "Golden Gate wrapper test job 146026064566 passed on CI fix cc8cdad (run 47631878700). This covers the wrapper only.",
-      "result": "passed"
-    },
-    {
-      "command": "Published Tahoe tag and source asset digest matched the immutable pin.",
-      "result": "passed"
-    }
-  ],
+  "scope": "Notification banner ownership and restoration of native Plasma notifications on uninstall.",
+  "checks": [],
   "captures": [],
-  "approval": "Maintainer requested the recommended paired release with the CI fix and red Spotlight development notice.",
-  "coverage_limits": "The recorded CI results predate the notice. Full matrix results and installer appearance have not been verified for this release.",
-  "source_sha256": "9c52b19727e538c7bb7d763de3c576c4bafd6ecc0c52659dae036b4161f876d0"
+  "approval": "The maintainer requested a local 0.99.10 candidate and deferred publication.",
+  "coverage_limits": "Desktop installation, single-banner behavior and the return to native Plasma banners on uninstall await human validation. The immutable Tahoe pin awaits publication of the matching Tahoe archive.",
+  "source_sha256": "24c2dbdb2453027fab44b9a660e303eb9aac4fe57ecb444fbc63c0dd92639c7c"
 }
