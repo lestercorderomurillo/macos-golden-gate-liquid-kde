@@ -88,8 +88,9 @@ def main():
             panel = evidence.pop("panel")
             # A compact group contains two or three equal-width panel buttons.
             for fraction in (0.5, 0.75):
-                guest.click(round(panel["x"] + panel["width"] * fraction),
-                            round(panel["y"] + panel["height"] / 2))
+                # Guest.click uses the capture driver’s 3840 × 2160 coordinate space.
+                guest.click(round(2 * (panel["x"] + panel["width"] * fraction)),
+                            round(2 * (panel["y"] + panel["height"] / 2)))
                 guest.move(1370, 960)
                 time.sleep(1)
                 control = json.loads(guest.remote("bash", "-ec", "cd release-capture && "
