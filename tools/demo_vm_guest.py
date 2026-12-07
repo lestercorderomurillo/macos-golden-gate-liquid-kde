@@ -12,10 +12,35 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import time
 
 from release_capture_guest import arrange, plasma, run, session, windows
+
+
+def verify_widget_sources(source, names):
+    from desktop_widget_settings import PREFIX, installed_package, stage_configuration_route
+
+    archive = source / "src/offline/desktop-widgets/liquidglass-kde-widgets.tar.zst"
+    identities = {}
+    with tempfile.TemporaryDirectory() as scratch:
+        packages = [PREFIX + name for name in sorted(names)]
+        subprocess.run(["tar", "--zstd", "-xf", archive, "-C", scratch,
+                        *("./" + name for name in packages)], check=True)
+        for name in packages:
+            staged = Path(scratch) / name
+            stage_configuration_route(staged)
+            digest = hashlib.sha256()
+            for qml in sorted(staged.rglob("*.qml")):
+                relative = qml.relative_to(staged)
+                content = qml.read_bytes()
+                if (installed_package(name) / relative).read_bytes() != content:
+                    raise RuntimeError(f"Installed widget differs from candidate: {name}/{relative}")
+                digest.update(os.fsencode(relative) + b"\0" + hashlib.sha256(content).digest())
+            identities[name] = digest.hexdigest()
+    return identities
 
 
 def main(version):
@@ -58,6 +83,7 @@ def main(version):
     required = {"calendar", "clock-analog", "photos", "weather"}
     if not required.issubset(w.rsplit(".", 1)[-1] for w in widgets):
         raise RuntimeError(f"Demo desktop is missing widgets: {widgets}")
+    widget_sources = verify_widget_sources(source, required)
     panel_id = plasma('var w=panels().flatMap(p=>p.widgets()).find(w=>w.type.endsWith(".controlcenter"));'
                      'w.globalShortcut="Meta+Ctrl+F11";print(w.id);')
     run("qdbus6", "org.kde.kglobalaccel", "/component/plasmashell",
@@ -73,7 +99,7 @@ def main(version):
         raise RuntimeError("Control Center did not open over Appearance")
     run("spectacle", "-b", "-n", "-f", "-o", str(Path("demo.png").resolve()))
     print(json.dumps(dict(edition="golden-gate", plasma=run("plasmashell", "--version"),
-                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, control_center=control, settings_command=argv, widgets=widgets,
+                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, control_center=control, widget_qml_sha256=widget_sources, settings_command=argv, widgets=widgets,
                           glass_preview_sha256=hashlib.sha256((source / "src/installer/GlassPreview.png").read_bytes()).hexdigest())))
 
 
