@@ -157,7 +157,7 @@ Run the following from Golden Gate with the Tahoe checkout beside it and the pre
 ./vm demo --vm-image /path/to/prepared/neon/disk.qcow2 --output build/demo-review
 ```
 
-Each run looks up the recommended Golden Gate release on GitHub, reads its Tahoe pin and edition defaults, then installs that source in a new disposable overlay. The capture opens the installed Settings launcher on Appearance and saves the full desktop with its version, commits and artwork checksum in the output directory. Choose a new output directory for each review.
+Each run records both local HEAD commits, exports the Tahoe candidate, applies the Golden Gate defaults and installs it in a new disposable overlay. The capture checks the installed widget QML against the candidate, opens Appearance and Control Center, and saves the desktop frame and its provenance. Choose a new output directory for each review.
 
 ## Agent navigation
 
