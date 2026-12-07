@@ -22,7 +22,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-TAHOE = ROOT.with_name("macos-tahoe-liquid-kde")
+
 
 
 def output(*args):
@@ -40,12 +40,16 @@ def main():
     dest = args.output.resolve()
     if not dest.is_relative_to(ROOT) or dest.exists():
         parser.error("Choose a new output directory inside the Golden Gate checkout")
+    from bootstrap import local_source
+    tahoe = local_source()
+    if tahoe is None:
+        parser.error("Set GOLDEN_GATE_TAHOE_SOURCE to a local Tahoe checkout")
     wrapper = output("git", "-C", ROOT, "rev-parse", "HEAD")
-    revision = output("git", "-C", TAHOE, "rev-parse", "HEAD")
-    version = output("git", "-C", TAHOE, "show", revision + ":VERSION")
+    revision = output("git", "-C", tahoe, "rev-parse", "HEAD")
+    version = output("git", "-C", tahoe, "show", revision + ":VERSION")
     tag = "v" + version
     print(f"Preparing Golden Gate {tag} with Tahoe {revision}", flush=True)
-    sys.path.insert(0, str(TAHOE / "src/scripts"))
+    sys.path.insert(0, str(tahoe / "src/scripts"))
     from release_capture import Guest, PROFILE
     from PIL import Image
     from release_screenshots import digest as file_digest
@@ -59,7 +63,7 @@ def main():
     signal.signal(signal.SIGTERM, interrupt)
     with tempfile.TemporaryDirectory(prefix="demo-", dir=build) as tmp, chdir(tmp):
         os.environ.update(TMPDIR=tmp, XDG_CACHE_HOME=tmp, MESA_SHADER_CACHE_DIR=tmp)
-        subprocess.run(["git", "-C", TAHOE, "archive", "--format=tar", "-o",
+        subprocess.run(["git", "-C", tahoe, "archive", "--format=tar", "-o",
                         Path(tmp) / "source.tar", revision], check=True)
         defaults = Path("edition-defaults.json")
         defaults.write_text(output("git", "-C", ROOT, "show", wrapper + ":defaults.json") + "\n")
@@ -101,7 +105,7 @@ def main():
                 guest.key("esc")
             else:
                 raise RuntimeError("Control Center did not open over Appearance")
-            expected = subprocess.check_output(["git", "-C", TAHOE, "show", revision + ":src/installer/GlassPreview.png"])
+            expected = subprocess.check_output(["git", "-C", tahoe, "show", revision + ":src/installer/GlassPreview.png"])
             if hashlib.sha256(expected).hexdigest() != evidence["glass_preview_sha256"]:
                 raise ValueError("The guest glass preview differs from the selected release")
             guest.get("release-capture/demo.png", "demo.png")

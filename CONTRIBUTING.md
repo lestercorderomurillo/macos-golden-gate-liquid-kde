@@ -151,7 +151,7 @@ and URL for each publication. Full CI continues under `test.yml`.
 
 ## README demo VM
 
-Run the following from Golden Gate with the Tahoe checkout beside it and the prepared KDE neon image available locally.
+Run the following from Golden Gate with a prepared KDE neon image. Set `GOLDEN_GATE_TAHOE_SOURCE` to the Tahoe checkout to photograph, or place it beside Golden Gate.
 
 ```sh
 ./vm demo --vm-image /path/to/prepared/neon/disk.qcow2 --output build/demo-review
