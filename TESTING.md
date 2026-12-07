@@ -8,6 +8,12 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Finder and Settings sidebars on dev
+
+On KDE neon with Plasma 6.8.1, Wayland and Nautilus 46.4, the GTK and Nautilus installer steps applied Golden Gate’s flat sidebar and then restored Tahoe’s rounded sidebar in the same guest. Finder and the Settings Appearance page opened in light and dark mode for each edition. The component uninstaller removed both installed GTK themes and restored Dolphin as the folder handler. The capture covered the component lifecycle in an existing Plasma installation.
+
+The 72 shared regression cases covered GTK theme installation, upgrade and removal, Nautilus styling and Settings transparency. Five Golden Gate wrapper cases passed. Staging the candidate with the wrapper selected Golden Gate and preserved the source checkout’s Tahoe defaults.
+
 ## Installer update verification
 
 A disposable checkout of Golden Gate v0.103.1 contained the candidate updater
