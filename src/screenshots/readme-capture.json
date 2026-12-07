@@ -4333,10 +4333,10 @@
   },
   "dock_settings_animation": {
     "edition": "golden-gate",
-    "source_commit": "9096fae4ac2665c62f4df7661d59e46c3b99f166",
+    "source_commit": "d59bbfdff33d9a3caba4a6257c8572fd81075631",
     "plasma": "plasmashell 6.8.1",
-    "filename": "golden-gate-dock-settings-6ce8c3698fec.gif",
-    "sha256": "6ce8c3698fec9c4be5442290b05bc343ccd5635089a3644639c54c8827b2da91",
+    "filename": "golden-gate-dock-settings-6215ac2aeeea.gif",
+    "sha256": "6215ac2aeeea47fadc56a5da3cc7929f13c2c4864d3cca605f438180af482e65",
     "initial": {
       "appearance": "light",
       "mode": "light",
@@ -4356,91 +4356,91 @@
         "value": "dark",
         "mode": "dark",
         "color": "blue",
-        "click": 1.8474474899994675,
-        "held_until": 10.845071358999121
+        "click": 1.9222671030001948,
+        "held_until": 9.721290612000303
       },
       {
         "key": "color",
         "value": "purple",
         "mode": "dark",
         "color": "purple",
-        "click": 11.497865746998286,
-        "held_until": 17.69144623199827
+        "click": 10.323838882999553,
+        "held_until": 15.578152415000659
       },
       {
         "key": "color",
         "value": "pink",
         "mode": "dark",
         "color": "pink",
-        "click": 18.347962324995024,
-        "held_until": 24.427938053995604
+        "click": 16.242363821000254,
+        "held_until": 21.46818655500101
       },
       {
         "key": "color",
         "value": "red",
         "mode": "dark",
         "color": "red",
-        "click": 25.07823133099737,
-        "held_until": 31.021387859000242
+        "click": 22.03958083100042,
+        "held_until": 27.2716276379997
       },
       {
         "key": "color",
         "value": "orange",
         "mode": "dark",
         "color": "orange",
-        "click": 31.71188319999783,
-        "held_until": 37.74918320199504
+        "click": 27.857381043000714,
+        "held_until": 33.03762415500023
       },
       {
         "key": "color",
         "value": "yellow",
         "mode": "dark",
         "color": "yellow",
-        "click": 38.33689956899616,
-        "held_until": 44.24395943199488
+        "click": 33.65062192299956,
+        "held_until": 38.90004836600019
       },
       {
         "key": "color",
         "value": "green",
         "mode": "dark",
         "color": "green",
-        "click": 44.83172929500142,
-        "held_until": 50.772674806001305
+        "click": 39.51653879600053,
+        "held_until": 44.68623773000036
       },
       {
         "key": "color",
         "value": "gray",
         "mode": "dark",
         "color": "gray",
-        "click": 51.383996457996545,
-        "held_until": 57.274395781998464
+        "click": 45.291802318999544,
+        "held_until": 50.50133878300039
       },
       {
         "key": "color",
         "value": "blue",
         "mode": "dark",
         "color": "blue",
-        "click": 57.8281025269971,
-        "held_until": 63.7262273929955
+        "click": 51.09939894400122,
+        "held_until": 56.35092879500007
       },
       {
         "key": "appearance",
         "value": "light",
         "mode": "light",
         "color": "blue",
-        "click": 64.25054648899822,
-        "held_until": 72.23424616799457
+        "click": 56.983063986999696,
+        "held_until": 65.08697247599957
       }
     ],
     "playback_speed": 1.25,
-    "playback_seconds": 59.14999999999994,
-    "frames": 226,
+    "playback_seconds": 53.48999999999996,
+    "frames": 177,
     "loop_seam_rgb_mean_error": [
-      1.8586570936975594e-06,
-      1.8586570936975594e-06,
-      1.8586570936975594e-06
+      0.0,
+      0.0,
+      0.0
     ],
-    "path": "previews/golden-gate-dock-settings-6ce8c3698fec.gif",
+    "path": "previews/golden-gate-dock-settings-6215ac2aeeea.gif",
     "baseline": {
       "path": "previews/golden-gate-dock-baseline-2c0e9819d603.png",
       "sha256": "2c0e9819d6037236c773ed105a367023057d717b0f129851e23f46c1cc4914b7",
@@ -4450,6 +4450,9 @@
       ],
       "archive_tag": "v0.103.0"
     },
-    "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703"
+    "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703",
+    "golden_gate_wrapper_commit": "15a796bfe981220209e3c8f2135b96be3d0619b1",
+    "version": "v0.105.0",
+    "cursor": "KWin software cursor in guest framebuffer; client cursor overlay disabled"
   }
 }

@@ -1,0 +1,83 @@
+{
+  "edition": "golden-gate",
+  "plasma": "plasmashell 6.8.1",
+  "session": "wayland",
+  "window": {
+    "id": "{35b02f49-f84d-4f19-a4c0-8c5bf25676eb}",
+    "caption": "Golden Gate Settings \u00b7 v0.105.0",
+    "resourceClass": "org.kde.mac-tahoe-liquid-kde.settings",
+    "type": 0,
+    "appletPopup": false,
+    "skipTaskbar": false,
+    "hidden": false,
+    "active": true,
+    "geometry": {
+      "x": 460,
+      "y": 230,
+      "width": 1000,
+      "height": 620
+    }
+  },
+  "panel": {
+    "x": 1698,
+    "y": 4,
+    "width": 90,
+    "height": 22
+  },
+  "widget_qml_sha256": {
+    "com.jaxparrow07.macoswidgets.calendar": "682366bffecd0b68e12de58640d8066256fa0dbdc345239518c9fc1fb5a8f19f",
+    "com.jaxparrow07.macoswidgets.clock-analog": "6fe48e748e91001f3cfddbca51123ae9901c3c09356e064d62fd523c14c60e70",
+    "com.jaxparrow07.macoswidgets.photos": "45a595e093caaae7ddf6c61873ab44e1d4894a8a7198099f242c4828acdf9ed9",
+    "com.jaxparrow07.macoswidgets.weather": "40fd62273eec342bdde179e5d83c4baac906d00beef5dd62b238e74b369610e7"
+  },
+  "settings_command": [
+    "/usr/bin/python3",
+    "/home/tester/release-capture/source/installer",
+    "--mode=settings",
+    "--section=appearance"
+  ],
+  "widgets": [
+    "com.jaxparrow07.macoswidgets.calendar",
+    "com.jaxparrow07.macoswidgets.clock-analog",
+    "com.jaxparrow07.macoswidgets.photos",
+    "com.jaxparrow07.macoswidgets.weather"
+  ],
+  "glass_preview_sha256": "b681e85ee6147b1c74ddd5494ec348ce66badc661ba026c261dfe4c5288cc27a",
+  "tahoe_source_commit": "d59bbfdff33d9a3caba4a6257c8572fd81075631",
+  "golden_gate_wrapper_commit": "15a796bfe981220209e3c8f2135b96be3d0619b1",
+  "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703",
+  "cursor": "KWin software cursor in guest framebuffer; client cursor overlay disabled",
+  "capture": "Single continuous real-time VM recording",
+  "animation_duration_factor": 1.5,
+  "source_video_sha256": "3cef29016da9bebd64e50514db2fde74757e1aaa46a8aa49efa82b917bcdb20f",
+  "frames": 1496,
+  "duration_ms": 49860,
+  "loop": 0,
+  "size": [
+    1280,
+    720
+  ],
+  "events_seconds": {
+    "start": 0.0,
+    "control-center": 2.433,
+    "close": 4.048,
+    "settings": 6.348,
+    "dark": 8.191,
+    "tinted": 13.807,
+    "clear": 17.381,
+    "desktop": 20.996,
+    "apple": 23.812,
+    "finder": 26.298,
+    "file": 27.728,
+    "focus-settings": 30.748,
+    "edit": 32.93,
+    "view": 34.43,
+    "window": 35.98,
+    "default": 39.242,
+    "light": 42.644,
+    "rest": 48.59
+  },
+  "sha256": "0d1fe1ab5368aed596aa5cd5c77b2b729899120f1a77227166eb57a28e059d49",
+  "filename": "golden-gate-iridescence-appearance-0d1fe1ab5368.gif",
+  "version": "v0.105.0"
+}

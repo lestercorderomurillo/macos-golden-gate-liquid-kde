@@ -71,11 +71,11 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
 ### Demo
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-c772e6c09be4.gif" alt="Weergave-instellingen van Golden Gate met de Iridescence-achtergrond en de Liquid Glass-voorvertoning met geopend bedieningspaneel" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-0d1fe1ab5368.gif" alt="Weergave-instellingen van Golden Gate met de Iridescence-achtergrond en de Liquid Glass-voorvertoning met geopend bedieningspaneel" width="1092">
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6215ac2aeeea.gif" alt="Dock" width="1000">
 </p>
 
 <br>

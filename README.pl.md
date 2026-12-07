@@ -71,11 +71,11 @@ Ten projekt dostosowuje wygląd i wrażenie Twojego desktopu KDE na Linuxie. Nie
 ### Demo
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-c772e6c09be4.gif" alt="Ustawienia wyglądu Golden Gate z tapetą Iridescence i podglądem Liquid Glass z otwartym centrum sterowania" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-0d1fe1ab5368.gif" alt="Ustawienia wyglądu Golden Gate z tapetą Iridescence i podglądem Liquid Glass z otwartym centrum sterowania" width="1092">
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6215ac2aeeea.gif" alt="Dock" width="1000">
 </p>
 
 <br>

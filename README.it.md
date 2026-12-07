@@ -71,11 +71,11 @@ Questo progetto personalizza l'aspetto e la sensazione del desktop KDE su Linux.
 ### Demo
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-c772e6c09be4.gif" alt="Impostazioni di aspetto di Golden Gate con lo sfondo Iridescence e l’anteprima di Liquid Glass con il Centro di Controllo aperto" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-0d1fe1ab5368.gif" alt="Impostazioni di aspetto di Golden Gate con lo sfondo Iridescence e l’anteprima di Liquid Glass con il Centro di Controllo aperto" width="1092">
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6215ac2aeeea.gif" alt="Dock" width="1000">
 </p>
 
 <br>
