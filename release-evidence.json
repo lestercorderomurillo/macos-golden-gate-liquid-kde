@@ -1,14 +1,18 @@
 {
-  "version": "0.103.0",
-  "gallery_commit": "1b83c2f9e7d8325173196e09217a31d2ea81ae35",
-  "scope": "Recommended VM and documentation capture sources, linked-only gallery refresh, gallery CI and smooth installer walkthroughs in the localized READMEs.",
+  "version": "0.103.1",
+  "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
+  "scope": "Keep Appearance controls in place during a mode switch and publish the approved Iridescence cover and per-edition Dock color loops.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py tests/test_publish_pair.py",
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_publish_pair.py tests/test_release_workflow.py",
       "result": "passed"
     },
     {
-      "command": "python3 .github/scripts/check_gallery.py v0.102.1 HEAD",
+      "command": "python3 .github/scripts/check_gallery.py v0.103.0 HEAD",
+      "result": "passed"
+    },
+    {
+      "command": "python3 skills/lester-skills/screenshot-provenance/scripts/audit.py --repo . --edition golden-gate",
       "result": "passed"
     },
     {
@@ -17,7 +21,7 @@
     }
   ],
   "captures": [],
-  "approval": "The maintainer accepted the smooth installer GIFs and cleanup, and explicitly requested 0.103.0 as recommended for both editions.",
-  "coverage_limits": "Verified the recommended-source mount in a prepared Plasma neon VM, edition selection, gallery audit and localized documentation. Full desktop installation and rollback were not repeated on every distribution.",
-  "source_sha256": "81676f0c8eda9335e7262dab2e56aa1a2349fced07c66c5d51b89a272de8f733"
+  "approval": "The maintainer approved the two final VM recordings, the cover and the Appearance fix, and requested a recommended paired release.",
+  "coverage_limits": "Verified the fixed card height and control availability for both editions. The Dock was recorded on KDE neon Wayland with the fix at 9096fae4, starting and ending light blue, playing at 1.25x. The cover was recorded on v0.103.0. These focused checks do not qualify other desktop backends.",
+  "source_sha256": "8aa65a4cfd75d9be68d54b4ee4daca2ac08c10316129af92a124fd4f493f8fc4"
 }
