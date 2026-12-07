@@ -160,7 +160,7 @@ import sys
 os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
 bootstrap.ROOT = Path(sys.argv[1])
 bootstrap.prepare = lambda **kwargs: bootstrap.ROOT
-bootstrap.local_source = lambda: None
+bootstrap.local_source = lambda: bootstrap.ROOT
 raise SystemExit(bootstrap.main("vm", sys.argv[2:]))
 """
     result = subprocess.run(
