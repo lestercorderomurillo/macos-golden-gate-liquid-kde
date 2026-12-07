@@ -1,19 +1,23 @@
 {
-  "version": "0.105.0",
+  "version": "0.105.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Edition-specific Finder and Settings sidebars and the corresponding four-frame README GIF for each edition. Each README frame matched the approved comparison crop pixel for pixel.",
+  "scope": "Restore desktop preferences and supported asset collisions on removal; retain the original recovery point on reinstalls. Extended KDE neon Wayland backend exercise passed two full recovery cycles, including refusal and retry after deliberate snapshot corruption.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py tests/test_publish_pair.py",
+      "command": "python3 -m pytest -q -p no:cacheprovider tests",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag and source archive checksum.",
+      "command": "Stage the shared recovery code with the Golden Gate wrapper and run test_desktop_backup.py, test_owned_assets.py and test_nautilus_step.py.",
+      "result": "passed"
+    },
+    {
+      "command": "Verify the published Tahoe tag, source record and archive SHA-256.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer approved the side-by-side Finder and Settings GIF and requested publication and a separate README GIF for both editions, following the request for a recommended upgrade.",
-  "coverage_limits": "Visual comparison and component installation, edition switch and removal exercised on KDE neon Plasma 6.8.1 Wayland with Nautilus 46.4. No X11 or additional distribution capture.",
-  "source_sha256": "1962be63e54b0b754726c4a2b12e51dbfb33f318a6a073c79b9587ad858e3e5a"
+  "approval": "The maintainer requested additional testing and authorized publication as the next recommended 0.x release after qualification.",
+  "coverage_limits": "Live recovery ran on KDE neon Plasma Wayland. The new two-cycle fault test selected the sound theme; the prior wizard cycles covered both editions with Plymouth disabled. X11 and boot splash rollback were not exercised live.",
+  "source_sha256": "125f6414db70a02e303eabb508a03cfc2661c4f8c68afe57de08c574fcd2850f"
 }
