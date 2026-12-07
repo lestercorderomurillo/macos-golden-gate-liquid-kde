@@ -78,10 +78,6 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
   <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
-<p align="center">
-  <img src="src/screenshots/previews/golden-gate-finder-settings-bccca17320b6.gif" alt="Finder · Golden Gate" width="416">
-</p>
-
 <br>
 
 Druk op **Alt+Spatie** voor Spotlight of gebruik Spotlight en Search or Ask in de menubalk.
