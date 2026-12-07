@@ -17,7 +17,6 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import pwd
 import re
-import shlex
 import shutil
 import subprocess
 import sys
@@ -217,11 +216,14 @@ def latest_release(repository: str, *, details: dict | None = None, channel: str
 def latest_tahoe() -> dict | None:
     """The newest published Tahoe release and its commit."""
     tag = latest_release(TAHOE_REPOSITORY)
-    sha = _github(f"{TAHOE_REPOSITORY}/commits/{tag}", "application/vnd.github.sha") if tag else None
-    commit = sha.decode(errors="replace").strip() if sha else ""
-    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+    if not tag:
         return None
-    return {"repository": TAHOE_REPOSITORY, "commit": commit, "version": tag[1:]}
+    sha = _github(f"{TAHOE_REPOSITORY}/commits/{tag}", "application/vnd.github.sha")
+    commit = sha.decode(errors="replace").strip() if sha else ""
+    # Preserve the advertised version if the second request failed. Staging
+    # can still satisfy it from the audited pin or a verified prepared copy.
+    return {"repository": TAHOE_REPOSITORY, "version": tag[1:],
+            "commit": commit if re.fullmatch(r"[0-9a-f]{40}", commit) else None}
 
 
 def download(pin: dict, destination: Path) -> None:
@@ -254,11 +256,51 @@ def local_files(source: Path) -> list[str]:
                   if name and ((source / name).is_file() or (source / name).is_symlink()))
 
 
+def linked_release(root: Path, repository: str) -> Path | None:
+    """Accept only an official linked worktree belonging to this repository."""
+    release = root / "build" / "installer-release"
+    if not (release / ".git").is_file() or release.resolve() != release:
+        return None
+    if not _official_checkout(root, repository) or not _official_checkout(release, repository):
+        return None
+
+    def common_dir(path):
+        result = _git("rev-parse", "--path-format=absolute", "--git-common-dir", root=path)
+        return Path(result.stdout.strip()).resolve() if result and not result.returncode else None
+
+    common = common_dir(root)
+    if common is not None and common == common_dir(release):
+        return release
+    return None
+
+
+def committed_version(root: Path) -> str:
+    result = _git("show", "HEAD:VERSION", root=root)
+    return result.stdout.strip() if result and not result.returncode else ""
+
+
+def installed_release(root: Path, repository: str) -> Path:
+    """Use the newest installed copy, including after an offline relaunch or git pull."""
+    active = root
+    while release := linked_release(root, repository):
+        if _version(committed_version(release)) >= _version(committed_version(active)):
+            active = release
+        root = release
+    return active
+
+
+def implicit_sibling() -> Path:
+    wrapper = ROOT
+    while wrapper.name == "installer-release" and wrapper.parent.name == "build":
+        wrapper = wrapper.parent.parent
+    sibling = (wrapper.parent / "macos-tahoe-liquid-kde").resolve()
+    return installed_release(sibling, TAHOE_REPOSITORY)
+
+
 def local_source() -> Path | None:
-    """An explicit checkout wins, then the sibling repository; never modify it."""
+    """An explicit checkout wins, followed by the installer's Tahoe checkout."""
     explicit = os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
-    source = (Path(explicit).expanduser() if explicit else
-              ROOT.parent / "macos-tahoe-liquid-kde").resolve()
+    source = Path(explicit).expanduser().resolve() if explicit else implicit_sibling()
     required = ("VERSION", "installer", "src/installer/installer_ui.py",
                 "src/scripts/defaults.json", "src/scripts/launcher_defaults.py",
                 "src/offline/wallpapers/MacGoldenGate/metadata.json")
@@ -266,11 +308,6 @@ def local_source() -> Path | None:
         return source
     if explicit:
         raise ValueError(f"Incomplete local Tahoe source: {source}")
-    if (source / ".git").exists():
-        status = _git("status", "--porcelain", "--untracked-files=all", root=source)
-        if status is not None and status.returncode == 0 and status.stdout.strip():
-            raise ValueError(f"Local Tahoe source has unfinished changes and missing required files: "
-                             f"{source}. Restore the missing files to test this checkout.")
     return None
 
 
@@ -346,11 +383,14 @@ def cached_newer_release(cache: Path, recipe: bytes, pin: dict, defaults: dict) 
     return best
 
 
-def prepare(*, lease: bool = False, progress=lambda message: None) -> Path:
+def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lambda message: None) -> Path:
     # Resolve local development sources before making any network request.
     pin = json.loads((ROOT / "upstream.json").read_text())
     defaults = json.loads((ROOT / "defaults.json").read_text())
     source = local_source()
+    if (installer_launch and source and not os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
+            and _version((source / "VERSION").read_text()) < _version(pin.get("version", ""))):
+        source = None
     discover = (source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
                 and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY))
     if discover:
@@ -370,10 +410,13 @@ def prepare(*, lease: bool = False, progress=lambda message: None) -> Path:
             fcntl.flock(lock, fcntl.LOCK_EX)
         if source:
             progress(f"Checking {len(files):,} local Tahoe source files…")
-        if latest and _version(latest["version"]) > _version(pin.get("version", "")):
-            pin = latest
-        elif discover and latest is None:
+        if latest and latest.get("commit"):
+            if _version(latest["version"]) > _version(pin.get("version", "")):
+                pin = latest
+        elif discover or (installer_launch and source is None and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)):
             pin = cached_newer_release(cache, recipe, pin, defaults)
+            if latest and _version(latest["version"]) > _version(pin.get("version", "")):
+                raise ValueError(f"Could not verify the published Tahoe v{latest['version']} update.")
         digest = snapshot_digest(recipe, pin, defaults)
         for name in files:
             path = source / name
@@ -492,24 +535,22 @@ def _clean_checkout(root: Path | None = None) -> bool:
     return status is not None and status.returncode == 0 and not status.stdout.strip()
 
 
-def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool = False) -> bool:
-    """Only a newer published VERSION and a clean fast-forward may change files."""
-    def skipped() -> bool:
-        if explicit:
-            raise ValueError(f"{label} checkout could not be updated.")
-        return False
-
+def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool = False) -> Path | None:
+    """Return the checkout containing the verified update, if one was needed."""
     if not _official_checkout(root, repository):
         if explicit:
             raise ValueError(f"{label}: this copy is updated by its package or fork maintainer.")
-        return False
+        return None
 
-    try:
-        current = (root / "VERSION").read_text().strip()
-    except OSError:
-        return skipped()
+    git = _git if root == ROOT else lambda *args: _git(*args, root=root)
+
+    def git_ok(*args):
+        result = git(*args)
+        return result if result is not None and result.returncode == 0 else None
+
+    current = committed_version(root)
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+|rc[1-9]\d*)", current):
-        return skipped()
+        raise ValueError(f"Could not read the installed {label} version.")
     latest = latest_release(repository)
     try:
         hints = json.loads(os.environ.get('MAC_TAHOE_RELEASE_HINTS', '{}'))
@@ -519,38 +560,17 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     os.environ['MAC_TAHOE_RELEASE_HINTS'] = json.dumps(hints)
     if latest is None and explicit:
         raise ValueError(f"Could not check {label} for updates.")
-    if not latest or _version(latest) <= _version(current):
+    try:
+        working_version = (root / "VERSION").read_text().strip()
+    except (OSError, UnicodeError):
+        working_version = ""
+    if not latest or _version(latest) < _version(current) or (
+            _version(latest) == _version(current) and working_version == current):
         if explicit:
             print(f"{label} v{current}: no newer release on this channel.")
-        return False
+        return None
     available = f"{label} {latest} is available (local v{current})."
     release_url = f"https://github.com/{repository}/releases/tag/{latest}"
-    if not _clean_checkout(root):
-        git = _git if root == ROOT else lambda *args: _git(*args, root=root)
-        status = git("status", "--porcelain", "--untracked-files=all")
-        changes = status.stdout.splitlines() if status is not None and status.returncode == 0 else []
-        reason = (f"{len(changes)} local change(s)" if changes
-                  else "could not verify a clean checkout")
-        print(f"{available} Keeping local source at {root}: {reason}. "
-              f"{release_url}", flush=True)
-        if explicit and changes and os.environ.get("MTTKDE_SETTINGS_UPDATE") == "1":
-            print(f"MTTKDE_UPDATE_DIRTY={label}", flush=True)
-        for change in changes[:8]:
-            print(f"  {change}", flush=True)
-        if len(changes) > 8:
-            print(f"  … and {len(changes) - 8} more", flush=True)
-        print(f"Inspect with: git -C {shlex.quote(str(root))} status --short --untracked-files=all\n"
-              "Automatic updates resume after local work is preserved separately and this checkout "
-              "is clean and can fast-forward to the release. Local work is never reset or stashed "
-              "automatically.", flush=True)
-        return skipped()
-
-    git = _git if root == ROOT else lambda *args: _git(*args, root=root)
-
-    def git_ok(*args):
-        result = git(*args)
-        return result if result is not None and result.returncode == 0 else None
-
     partial = git_ok('config', '--get', 'remote.origin.partialclonefilter')
     filtering = ['--filter=blob:none'] if partial is not None and partial.stdout.strip() == 'blob:none' else []
     fetched = git_ok("fetch", "--no-tags", *filtering, f"https://github.com/{repository}.git",
@@ -559,20 +579,36 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     commit = target.stdout.strip() if target is not None else ""
     version = git_ok("show", commit + ":VERSION") if re.fullmatch(r"[0-9a-f]{40}", commit) else None
     if version is None or version.stdout.strip() != latest.removeprefix("v"):
-        print(f"{available} Could not verify the published update; keeping local source. "
-              f"{release_url}", flush=True)
-        return skipped()
-    if git_ok("merge-base", "--is-ancestor", "HEAD", commit) is None:
-        print(f"{available} Keeping local commits: the release is not a fast-forward. "
-              f"{release_url}", flush=True)
-        return skipped()
-    if (not _official_checkout(root, repository) or not _clean_checkout(root)
-            or git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit) is None):
-        print(f"{available} Could not safely update; keeping local source. "
-              f"{release_url}", flush=True)
-        return skipped()
-    print(f"Updated {label}: v{current} → {latest}", flush=True)
-    return True
+        raise ValueError(f"{available} Could not verify the published update. {release_url}")
+    if not _official_checkout(root, repository):
+        raise ValueError(f"{label} checkout changed during the update.")
+    if (_clean_checkout(root) and git_ok("merge-base", "--is-ancestor", "HEAD", commit)
+            and git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit)):
+        print(f"Updated {label}: v{current} → {latest}", flush=True)
+        return root
+
+    # Give the installer the published files without modifying the user's
+    # index, working files, ignored files or branch.
+    parent = root
+    while previous := linked_release(parent, repository):
+        if _clean_checkout(previous):
+            advanced = _git("merge", "--ff-only", "--no-overwrite-ignore", commit, root=previous)
+            head = _git("rev-parse", "HEAD", root=previous)
+            if advanced and not advanced.returncode and head and head.stdout.strip() == commit:
+                return previous
+        parent = previous
+    destination = parent / "build" / "installer-release"
+    if destination.resolve() != destination:
+        raise ValueError(f"Invalid installer worktree path: {destination}")
+    added = git_ok("worktree", "add", "--detach", str(destination), commit)
+    if not added:
+        winner = installed_release(root, repository)
+        head = _git("rev-parse", "HEAD", root=winner)
+        if (winner != destination or not head or head.returncode
+                or head.stdout.strip() != commit or not _clean_checkout(winner)):
+            raise ValueError(f"Could not prepare {label} {latest} in {destination}.")
+    print(f"Updated {label} to {latest} in {destination}", flush=True)
+    return destination
 
 
 def _updates_enabled(entry: str, args: list[str]) -> bool:
@@ -587,22 +623,24 @@ def update_wrapper(entry: str, args: list[str]) -> None:
     """Update the wrapper independently of an automatically discovered sibling."""
     if not _updates_enabled(entry, args) or os.environ.get("GOLDEN_GATE_UPDATED") == "1":
         return
-    if not _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate"):
+    updated = _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate")
+    if not updated:
         return
     os.environ["GOLDEN_GATE_UPDATED"] = "1"
     try:
-        os.execv(sys.executable, [sys.executable, str(ROOT / entry), *args])
+        os.execv(sys.executable, [sys.executable, str(updated / entry), *args])
     except OSError:
         os.environ.pop("GOLDEN_GATE_UPDATED", None)
+        raise
 
 
 def update_local_source(entry: str, args: list[str]) -> bool:
-    """An implicit sibling follows releases unless it contains local test work."""
+    """Update the implicit sibling even if a local edit removed a required file."""
     if not _updates_enabled(entry, args) or not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
         return False
-    source = local_source()
-    if source is not None:
-        return _update_checkout(source, TAHOE_REPOSITORY, "Tahoe")
+    source = implicit_sibling()
+    if (source / ".git").exists():
+        return bool(_update_checkout(source, TAHOE_REPOSITORY, "Tahoe"))
     return False
 
 
@@ -620,9 +658,16 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             print(f"Golden Gate [{time.monotonic() - started:.1f}s] {message}", file=sys.stderr, flush=True)
 
     try:
+        if entry in UPDATE_ENTRY_POINTS and not os.environ.get("GOLDEN_GATE_TAHOE_SOURCE"):
+            managed = installed_release(ROOT, GOLDEN_GATE_REPOSITORY)
+            if managed != ROOT:
+                os.execv(sys.executable, [sys.executable, str(managed / entry), *args])
+                return 0
         if entry in UPDATE_ENTRY_POINTS and args == ["--check-update"]:
-            current = (ROOT / "VERSION").read_text().strip()
-            if not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
+            official = _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)
+            current = committed_version(ROOT) if official else ""
+            current = current or (ROOT / "VERSION").read_text().strip()
+            if not official:
                 print(json.dumps(dict(current=current, latest="", available=False,
                                       reachable=False, managed_externally=True)))
                 return 0
@@ -641,11 +686,12 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             if os.environ.get("GOLDEN_GATE_UPDATED") == "1" and not _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY):
                 raise ValueError("Golden Gate: this copy is updated by its package or fork maintainer.")
             if os.environ.get("GOLDEN_GATE_UPDATED") != "1":
-                if _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate", explicit=True):
+                updated = _update_checkout(ROOT, GOLDEN_GATE_REPOSITORY, "Golden Gate", explicit=True)
+                if updated:
                     os.environ["GOLDEN_GATE_UPDATED"] = "1"
-                    os.execv(sys.executable, [sys.executable, str(ROOT / entry), *args])
-            sibling = local_source()
-            if sibling is not None:
+                    os.execv(sys.executable, [sys.executable, str(updated / entry), *args])
+            sibling = implicit_sibling()
+            if (sibling / ".git").exists():
                 _update_checkout(sibling, TAHOE_REPOSITORY, "Tahoe", explicit=True)
             return 0
         if maintenance_requested:
@@ -667,7 +713,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             os.setegid(int(os.environ["SUDO_GID"]))
             os.seteuid(int(os.environ["SUDO_UID"]))
         progress("Preparing installer files…")
-        source = prepare(lease=args != ["--prepare"], progress=progress)
+        installer_launch = entry in UPDATE_ENTRY_POINTS and args != ["--prepare"] and not maintenance_requested
+        source = prepare(lease=args != ["--prepare"], installer_launch=installer_launch, progress=progress)
         maintenance = source / "src/scripts/repository_maintenance.py"
         roots = [ROOT]
         sibling = local_source()

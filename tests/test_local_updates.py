@@ -7,6 +7,7 @@
 # A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 
 """Exercise update decisions against real disposable git histories, without GitHub."""
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import shutil
@@ -109,25 +110,29 @@ def test_update_preserves_ignored_local_files_on_new_tracked_paths(release_pair,
         bootstrap.update_local_source('installer', [])
     assert private.read_text() == 'private local work'
     assert git(root, 'rev-parse', 'HEAD') == old
-    assert not restarts
+    active = root / 'build/installer-release'
+    assert (active / 'notes.local').read_text() == 'new release content'
+    assert bool(restarts) == (target == 'wrapper')
 
 
 # Both entry points use _update_checkout. Exercise each entry and each distinct
 # checkout decision, including deletion of a required file from a sibling.
 @pytest.mark.parametrize('target,state', [
-    ('wrapper', 'clean'), ('sibling', 'clean'), ('wrapper', 'modified'),
+    ('wrapper', 'clean'), ('sibling', 'clean'), ('wrapper', 'modified'), ('wrapper', 'edited-version'),
     ('sibling', 'staged'), ('wrapper', 'untracked'), ('sibling', 'deleted'),
     ('wrapper', 'local-commit'), ('wrapper', 'equal'), ('sibling', 'newer'),
     ('wrapper', 'offline'), ('wrapper', 'mismatch'), ('sibling', 'fetch-failed'),
 ])
 def test_update_preserves_testing_and_only_advances_verified_versions(release_pair, monkeypatch,
-                                                                    target, state, capsys):
+                                                                    target, state):
     wrapper, sibling, remote, old, new, fetches, restarts = release_pair
     root = wrapper if target == 'wrapper' else sibling
     if state in ('modified', 'staged'):
         (root / 'installer').write_text('# local test\n')
         if state == 'staged':
             git(root, 'add', 'installer')
+    elif state == 'edited-version':
+        (root / 'VERSION').write_text('10.0.0\n')
     elif state == 'untracked':
         (root / 'experiment.py').write_text('# local test\n')
         git(root, 'config', 'status.showUntrackedFiles', 'no')
@@ -149,13 +154,12 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
     status = git(root, 'status', '--porcelain', '--untracked-files=all')
     files = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*')
              if p.is_file() and '.git' not in p.relative_to(root).parts}
-    if target == 'wrapper':
-        bootstrap.update_wrapper('install', ['--dark'])
-    else:
-        # Deleting a required file makes a sibling incomplete: exercise the
-        # update decision directly to prove deletions cannot be overwritten.
-        monkeypatch.setattr(bootstrap, 'local_source', lambda: sibling)
-        bootstrap.update_local_source('installer', [])
+    failure = state in ('mismatch', 'fetch-failed')
+    with pytest.raises(ValueError, match='Could not verify') if failure else nullcontext():
+        if target == 'wrapper':
+            bootstrap.update_wrapper('install', ['--dark'])
+        else:
+            bootstrap.update_local_source('installer', [])
     if state == 'clean':
         assert git(root, 'rev-parse', 'HEAD') == new
         assert (root / 'VERSION').read_text().strip() == '0.61.10'
@@ -167,11 +171,15 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
         assert git(root, 'rev-parse', 'HEAD') == before
         assert git(root, 'status', '--porcelain', '--untracked-files=all') == status
         assert all((root / name).read_bytes() == value for name, value in files.items())
-        assert not restarts
-        output = capsys.readouterr().out
-        assert ('v0.61.10 is available' in output) == (state not in ('equal', 'newer', 'offline'))
-        if state in ('modified', 'staged', 'untracked', 'deleted', 'local-commit'):
-            assert 'Keeping local' in output
+        managed = state in ('modified', 'staged', 'untracked', 'deleted', 'local-commit', 'edited-version')
+        active = root / 'build/installer-release'
+        assert active.exists() == managed
+        if managed:
+            assert git(active, 'rev-parse', 'HEAD') == new
+            assert git(active, 'status', '--porcelain') == ''
+        assert bool(restarts) == (managed and target == 'wrapper')
+        if restarts:
+            assert restarts[0][1] == [sys.executable, str(active / 'install'), '--dark']
     other = sibling if target == 'wrapper' else wrapper
     assert git(other, 'rev-parse', 'HEAD') == old
 
@@ -252,17 +260,17 @@ def test_installer_launch_updates_both_then_stages_new_source(release_pair, monk
     assert json.loads((sibling / 'src/scripts/defaults.json').read_text())['wallpaper'] == 'MacTahoe'
 
 
-def test_incomplete_development_sibling_is_not_silently_replaced(release_pair):
+def test_incomplete_sibling_can_update_without_restoring_deleted_files(release_pair):
     sibling = release_pair[1]
-    (sibling / 'src/scripts/launcher_defaults.py').unlink()
-    with pytest.raises(ValueError, match='unfinished changes'):
-        bootstrap.local_source()
-    assert not (sibling / 'src/scripts/launcher_defaults.py').exists()
-    assert not release_pair[-2]
+    path = 'src/scripts/launcher_defaults.py'
+    (sibling / path).unlink()
+    assert bootstrap.update_local_source('installer', [])
+    assert (bootstrap.local_source() / path).is_file()
+    assert not (sibling / path).exists()
 
 
 @pytest.mark.parametrize('target', ['wrapper', 'sibling'])
-def test_blocked_update_identifies_source_and_bounds_file_list(release_pair, target, capsys):
+def test_installer_update_handles_untracked_files_without_listing_them(release_pair, target, capsys):
     wrapper, sibling, remote, old, new, fetches, restarts = release_pair
     root = wrapper if target == 'wrapper' else sibling
     for index in range(12):
@@ -273,27 +281,26 @@ def test_blocked_update_identifies_source_and_bounds_file_list(release_pair, tar
     else:
         bootstrap.update_local_source('installer', [])
     output = capsys.readouterr().out
-    assert f'Keeping local source at {root}: 12 local change(s)' in output
-    assert '?? local-00.txt' in output and '?? local-07.txt' in output
-    assert 'local-08.txt' not in output and 'and 4 more' in output
-    assert 'status --short --untracked-files=all' in output
-    assert 'never reset or stashed automatically' in output
+    assert 'Updated ' in output
+    assert 'local-00.txt' not in output
     assert git(root, 'rev-parse', 'HEAD') == old
-    assert not fetches and not restarts
+    assert (root / 'local-00.txt').read_text() == 'unfinished work'
+    assert git(root / 'build/installer-release', 'rev-parse', 'HEAD') == new
 
 
-def test_developer_launch_stages_local_work_instead_of_new_release(release_pair, monkeypatch):
+def test_installer_launch_stages_release_alongside_local_work(release_pair, monkeypatch):
     wrapper, sibling, remote, old, new, fetches, restarts = release_pair
     (wrapper / 'bootstrap.py').write_text('# wrapper experiment\n')
     (sibling / 'experiment.py').write_text('# theme experiment\n')
     monkeypatch.setattr(bootstrap.os, 'chdir', lambda path: None)
     assert bootstrap.main('installer', []) == 0
-    assert not fetches
+    assert fetches == [wrapper, sibling]
     assert git(wrapper, 'rev-parse', 'HEAD') == old
     assert git(sibling, 'rev-parse', 'HEAD') == old
     staged = Path(restarts[-1][1][-1]).parent
-    assert (staged / 'VERSION').read_text().strip() == '0.61.9'
-    assert (staged / 'experiment.py').read_text() == '# theme experiment\n'
+    assert (staged / 'VERSION').read_text().strip() == '0.61.10'
+    assert not (staged / 'experiment.py').exists()
+    assert (sibling / 'experiment.py').read_text() == '# theme experiment\n'
     assert (wrapper / 'bootstrap.py').read_text() == '# wrapper experiment\n'
 
 
@@ -304,3 +311,25 @@ def test_explicit_update_fast_forwards_without_launching_wizard(release_pair):
     assert git(sibling, "rev-parse", "HEAD") == new
     assert fetches == [wrapper, sibling]
     assert len(restarts) == 1 and restarts[0][1][-1] == "--update"
+
+
+def test_relaunch_uses_newest_local_checkout_offline(release_pair, monkeypatch):
+    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
+    (wrapper / 'notes').write_text('keep')
+    bootstrap.update_wrapper('installer', [])
+    active = wrapper / 'build/installer-release'
+    assert git(active, 'rev-parse', 'HEAD') == new
+    monkeypatch.setenv('MAC_TAHOE_NO_UPDATE_CHECK', 'true')
+    restarts.clear()
+    assert bootstrap.main('installer', []) == 0
+    assert restarts == [(sys.executable, [sys.executable, str(active / 'installer')])]
+    (wrapper / 'VERSION').write_text('0.62.0\n')
+    commit(wrapper, 'newer installed version')
+    assert bootstrap.installed_release(wrapper, bootstrap.GOLDEN_GATE_REPOSITORY) == wrapper
+
+
+def test_failed_release_verification_never_launches_wizard(release_pair):
+    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
+    git(remote, 'tag', '-f', 'v0.61.10', old)
+    assert bootstrap.main('installer', []) == 1
+    assert not restarts

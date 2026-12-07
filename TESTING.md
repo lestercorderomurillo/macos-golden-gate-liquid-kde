@@ -8,6 +8,27 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Installer update verification
+
+A disposable checkout of Golden Gate v0.103.1 contained the candidate updater
+and an untracked file. Running `./installer` with no arguments fetched the
+recommended v0.103.2 release from GitHub. A probe in the Qt event loop observed
+the visible installer window and read v0.103.2 from its bridge. The original
+checkout retained v0.103.1 and its local file.
+
+A second launch from the original path with update checks disabled opened
+v0.103.2 from the prepared cache. In a separate run, Golden Gate was already
+at v0.103.2 and its adjacent Tahoe checkout was at v0.103.1 with an untracked
+file. The window opened at v0.103.2 and the original Tahoe checkout retained
+its local file. A subsequent `./installer --update` reported both editions
+current.
+
+These launches used Qt offscreen inside Bubblewrap, with a private test home
+and a read-only host filesystem. Each run ended at the installer window, before
+applying changes to a desktop.
+
+## Appearance checks
+
 The README tour shows centered Appearance settings, Control Center and a single pass through the menus. The continuous take uses the guest compositor’s pointer in light and dark modes. The GIF retains the timing of the recording. [Animation record](src/screenshots/previews/golden-gate-iridescence-appearance-provenance-b5e8a8ae54f8.json).
 
 **Local dev candidate.** A clean KDE neon Wayland overlay installed the committed Tahoe source with Golden Gate defaults. The previous README photo showed Appearance and the active Control Center. The guest compared the installed QML for the calendar, analog clock, photos and weather with the staged candidate before capture. [Capture record](src/screenshots/previews/history/golden-gate-iridescence-appearance-provenance-e5e3d382225f.json).

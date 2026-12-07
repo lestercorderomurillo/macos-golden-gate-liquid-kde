@@ -611,4 +611,31 @@ def test_online_prepare_remains_usable_offline(tmp_path, monkeypatch, same_relea
     monkeypatch.setattr(bootstrap, "latest_tahoe", lambda: None)
     monkeypatch.setattr(bootstrap, "download", lambda *_: pytest.fail("unnecessary offline download"))
     assert bootstrap.prepare() == online
+    monkeypatch.setenv("MAC_TAHOE_NO_UPDATE_CHECK", "true")
+    assert bootstrap.prepare(installer_launch=True) == online
     assert selected == [pin if same_release else release]
+
+
+def test_installer_uses_pinned_release_over_an_older_implicit_sibling(tmp_path, monkeypatch):
+    root = wrapper_at(tmp_path, monkeypatch)
+    sibling = local_checkout(tmp_path / 'macos-tahoe-liquid-kde')
+    pin = json.loads((root / 'upstream.json').read_text())
+    pin['version'] = '0.62.0'
+    (root / 'upstream.json').write_text(json.dumps(pin))
+    archive = tahoe_archive(tmp_path, '0.62.0')
+    monkeypatch.setenv('MAC_TAHOE_NO_UPDATE_CHECK', 'true')
+    monkeypatch.setattr(bootstrap, 'download', lambda pin, dest: dest.write_bytes(archive.read_bytes()))
+    prepared = bootstrap.prepare(installer_launch=True)
+    assert (prepared / 'VERSION').read_text() == '0.62.0\n'
+    assert (sibling / 'VERSION').read_text() == '0.61.0\n'
+    monkeypatch.setenv('GOLDEN_GATE_TAHOE_SOURCE', str(sibling))
+    assert (bootstrap.prepare(installer_launch=True) / 'VERSION').read_text() == '0.61.0\n'
+
+
+def test_unresolved_newer_tahoe_tag_cannot_launch_an_old_pin(tmp_path, monkeypatch):
+    wrapper_at(tmp_path, monkeypatch)
+    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v0.70.0')
+    monkeypatch.setattr(bootstrap, '_github', lambda *args: None)
+    monkeypatch.setattr(bootstrap, 'download', lambda *args: pytest.fail('stale pin selected'))
+    with pytest.raises(ValueError, match='Could not verify the published Tahoe v0.70.0'):
+        bootstrap.prepare(installer_launch=True)
