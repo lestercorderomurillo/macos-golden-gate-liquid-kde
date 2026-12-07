@@ -4332,463 +4332,124 @@
     "source_commit": "df3fc87299e6c4913170db24fcb285a961c93ffe"
   },
   "dock_settings_animation": {
-    "path": "previews/golden-gate-dock-settings-6a5f660803d0.gif",
-    "sha256": "6a5f660803d0ad244269a2749ecff9fd46f5dc569eeacf9e8a350300290d0ebb",
     "edition": "golden-gate",
-    "source_commit": "3c7811b4384fe9f96a90a814fd0f782b26e1de3b",
-    "capture_environment": "Full suite installed in KDE neon 24.04, Plasma 6.8.1 / Qt 6.11.1 Wayland, virtio-gpu GL, 3840x2160 at 2x; lossless RGB scanout",
-    "wallpaper": [
-      {
-        "screen": 0,
-        "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
-      }
-    ],
-    "crop": [
-      868,
-      370,
-      2972,
-      2160
-    ],
-    "size": [
-      1660,
-      1412
-    ],
-    "source_frames": 481,
-    "settings_events": [
-      [
-        "appearance",
-        "light",
-        1.4005550109941396,
-        6.456581578000623
-      ],
-      [
-        "color",
-        "blue",
-        10.295250570998178,
-        11.143003940000199
-      ],
-      [
-        "color",
-        "purple",
-        14.508109051996144,
-        17.05781533299887
-      ],
-      [
-        "color",
-        "pink",
-        21.012635168000998,
-        23.49529019399779
-      ],
-      [
-        "color",
-        "red",
-        27.573436837999907,
-        30.058511568997346
-      ],
-      [
-        "color",
-        "orange",
-        34.0693535850005,
-        36.5648535789951
-      ],
-      [
-        "color",
-        "yellow",
-        40.63942642099573,
-        43.21506685300119
-      ],
-      [
-        "color",
-        "green",
-        47.18042396999954,
-        49.65880585699779
-      ],
-      [
-        "color",
-        "gray",
-        53.88859535499796,
-        56.403911501998664
-      ],
-      [
-        "icons",
-        "regular",
-        60.445222388996626,
-        62.147478216997115
-      ],
-      [
-        "icons",
-        "dark",
-        65.84458992199507,
-        67.53447074099677
-      ],
-      [
-        "icons",
-        "clear",
-        71.2083399569965,
-        72.92023969699949
-      ],
-      [
-        "icons",
-        "glass",
-        76.65942721699685,
-        78.32759232099488
-      ],
-      [
-        "appearance",
-        "dark",
-        82.0399627969964,
-        87.18154075899656
-      ],
-      [
-        "color",
-        "blue",
-        91.1828434880008,
-        93.64081686399732
-      ],
-      [
-        "color",
-        "purple",
-        97.69942160699429,
-        100.25436295499821
-      ],
-      [
-        "color",
-        "pink",
-        104.21549164499447,
-        106.69769058899692
-      ],
-      [
-        "color",
-        "red",
-        110.7144171079999,
-        113.24139258599462
-      ],
-      [
-        "color",
-        "orange",
-        117.37229255800048,
-        119.87252192499727
-      ],
-      [
-        "color",
-        "yellow",
-        123.84132358199713,
-        126.42557515500084
-      ],
-      [
-        "color",
-        "green",
-        130.4628625789992,
-        132.96399511399795
-      ],
-      [
-        "color",
-        "gray",
-        137.07102631599992,
-        139.60257418299443
-      ],
-      [
-        "icons",
-        "regular",
-        143.61663692999718,
-        145.27117328999884
-      ],
-      [
-        "icons",
-        "dark",
-        148.9373234819941,
-        150.61620222900092
-      ],
-      [
-        "icons",
-        "clear",
-        154.2725588989997,
-        155.91102389899606
-      ],
-      [
-        "icons",
-        "glass",
-        159.5450753319965,
-        161.25337238499924
-      ],
-      [
-        "color",
-        "blue",
-        164.86336391099758,
-        167.37442255600035
-      ],
-      [
-        "appearance",
-        "auto",
-        171.4980745360008,
-        176.56598434999614
-      ]
-    ],
-    "animation_duration_factor": 1,
-    "screenshot": {
-      "path": "previews/golden-gate-dock-settings-c47fbaf0e197.png",
-      "sha256": "c47fbaf0e197704572a3ad000bdfcb384a103fb41f1d30c3d103f16b9f841782",
-      "size": [
-        2104,
-        1790
+    "source_commit": "9096fae4ac2665c62f4df7661d59e46c3b99f166",
+    "plasma": "plasmashell 6.8.1",
+    "filename": "golden-gate-dock-settings-6ce8c3698fec.gif",
+    "sha256": "6ce8c3698fec9c4be5442290b05bc343ccd5635089a3644639c54c8827b2da91",
+    "initial": {
+      "appearance": "light",
+      "mode": "light",
+      "color": "blue",
+      "icons": "glass",
+      "icon_appearance": "auto",
+      "wallpaper": [
+        {
+          "screen": 0,
+          "image": "file:///home/tester/.local/share/wallpapers/MacGoldenGate"
+        }
       ]
     },
-    "settings_window_class": "org.kde.mac-tahoe-liquid-kde.settings",
-    "checked_accent_pixels": {
-      "controls": [
-        "selected sidebar row",
-        "enabled switch",
-        "checked appearance card",
-        "selected radio"
-      ],
-      "colors": {
-        "purple": [
-          "af52de",
-          "af52de",
-          "af52de",
-          "af52de"
-        ],
-        "pink": [
-          "ff2d55",
-          "ff2d55",
-          "ff2d55",
-          "ff2d55"
-        ],
-        "orange": [
-          "ff9500",
-          "ff9500",
-          "ff9500",
-          "ff9500"
-        ],
-        "yellow": [
-          "ffcc00",
-          "ffcc00",
-          "ffcc00",
-          "ffcc00"
-        ],
-        "gray": [
-          "8e8e93",
-          "8e8e93",
-          "8e8e93",
-          "8e8e93"
-        ],
-        "red": [
-          "ff3b30",
-          "ff3b30",
-          "ff3b30",
-          "ff3b30"
-        ],
-        "green": [
-          "28cd41",
-          "28cd41",
-          "28cd41",
-          "28cd41"
-        ],
-        "blue": [
-          "007aff",
-          "007aff",
-          "007aff",
-          "007aff"
-        ]
-      },
-      "source_commit": "aea57ce6f4f04d6d253ebb2f5b0fe38bdddcdcd5"
-    },
-    "blur_check": {
-      "effect": "liquidglass",
-      "mean_sidebar_rgb_difference": 29.2,
-      "mean_content_rgb_difference": 0.0,
-      "source_commit": "aea57ce6f4f04d6d253ebb2f5b0fe38bdddcdcd5"
-    },
-    "settled_states": [
+    "events": [
       {
-        "mode": "light",
-        "choice": "light",
-        "last_change": 6.965874105000694,
-        "hold": 3.2553046449975227
-      },
-      {
-        "mode": "light",
-        "choice": "blue",
-        "last_change": 10.295250570998178,
-        "hold": 4.148855897998146
-      },
-      {
-        "mode": "light",
-        "choice": "purple",
-        "last_change": 17.69727576099831,
-        "hold": 3.252228372999525
-      },
-      {
-        "mode": "light",
-        "choice": "pink",
-        "last_change": 24.203037866995146,
-        "hold": 3.3204359090013895
-      },
-      {
-        "mode": "light",
-        "choice": "red",
-        "last_change": 30.73537082599796,
-        "hold": 3.2583398100032355
-      },
-      {
-        "mode": "light",
-        "choice": "orange",
-        "last_change": 37.286786516000575,
-        "hold": 3.306338488997426
-      },
-      {
-        "mode": "light",
-        "choice": "yellow",
-        "last_change": 43.83894898199651,
-        "hold": 3.25957033099985
-      },
-      {
-        "mode": "light",
-        "choice": "green",
-        "last_change": 50.50679548699554,
-        "hold": 3.32302538100339
-      },
-      {
-        "mode": "light",
-        "choice": "gray",
-        "last_change": 57.07744682399789,
-        "hold": 3.267941473000974
-      },
-      {
-        "mode": "light",
-        "choice": "regular",
-        "last_change": 62.45929686299496,
-        "hold": 3.3224432510032784
-      },
-      {
-        "mode": "light",
-        "choice": "dark",
-        "last_change": 67.84125367099477,
-        "hold": 3.302735371005838
-      },
-      {
-        "mode": "light",
-        "choice": "clear",
-        "last_change": 73.28574314399884,
-        "hold": 3.3162466149951797
-      },
-      {
-        "mode": "light",
-        "choice": "glass",
-        "last_change": 78.6819239280012,
-        "hold": 3.289017310999043
-      },
-      {
+        "key": "appearance",
+        "value": "dark",
         "mode": "dark",
-        "choice": "dark",
-        "last_change": 87.79908682099631,
-        "hold": 3.310872266003571
+        "color": "blue",
+        "click": 1.8474474899994675,
+        "held_until": 10.845071358999121
       },
       {
+        "key": "color",
+        "value": "purple",
         "mode": "dark",
-        "choice": "blue",
-        "last_change": 94.32928888400056,
-        "hold": 3.323636973997054
+        "color": "purple",
+        "click": 11.497865746998286,
+        "held_until": 17.69144623199827
       },
       {
+        "key": "color",
+        "value": "pink",
         "mode": "dark",
-        "choice": "purple",
-        "last_change": 100.87704187499912,
-        "hold": 3.283375510996848
+        "color": "pink",
+        "click": 18.347962324995024,
+        "held_until": 24.427938053995604
       },
       {
+        "key": "color",
+        "value": "red",
         "mode": "dark",
-        "choice": "pink",
-        "last_change": 107.38427053199848,
-        "hold": 3.266545533995668
+        "color": "red",
+        "click": 25.07823133099737,
+        "held_until": 31.021387859000242
       },
       {
+        "key": "color",
+        "value": "orange",
         "mode": "dark",
-        "choice": "red",
-        "last_change": 114.06028199399589,
-        "hold": 3.2591020340041723
+        "color": "orange",
+        "click": 31.71188319999783,
+        "held_until": 37.74918320199504
       },
       {
+        "key": "color",
+        "value": "yellow",
         "mode": "dark",
-        "choice": "orange",
-        "last_change": 120.4932185180005,
-        "hold": 3.290037337996182
+        "color": "yellow",
+        "click": 38.33689956899616,
+        "held_until": 44.24395943199488
       },
       {
+        "key": "color",
+        "value": "green",
         "mode": "dark",
-        "choice": "yellow",
-        "last_change": 127.09290903199872,
-        "hold": 3.324086583997996
+        "color": "green",
+        "click": 44.83172929500142,
+        "held_until": 50.772674806001305
       },
       {
+        "key": "color",
+        "value": "gray",
         "mode": "dark",
-        "choice": "green",
-        "last_change": 133.69168014699972,
-        "hold": 3.3108763130003354
+        "color": "gray",
+        "click": 51.383996457996545,
+        "held_until": 57.274395781998464
       },
       {
+        "key": "color",
+        "value": "blue",
         "mode": "dark",
-        "choice": "gray",
-        "last_change": 140.2864100049992,
-        "hold": 3.2595540589973098
+        "color": "blue",
+        "click": 57.8281025269971,
+        "held_until": 63.7262273929955
       },
       {
-        "mode": "dark",
-        "choice": "regular",
-        "last_change": 145.57514004399854,
-        "hold": 3.296865215001162
-      },
-      {
-        "mode": "dark",
-        "choice": "dark",
-        "last_change": 150.8981447509941,
-        "hold": 3.3037937200060696
-      },
-      {
-        "mode": "dark",
-        "choice": "clear",
-        "last_change": 156.2159653849958,
-        "hold": 3.2532619850026094
-      },
-      {
-        "mode": "dark",
-        "choice": "glass",
-        "last_change": 161.5340347339952,
-        "hold": 3.2541803820058703
-      },
-      {
-        "mode": "dark",
-        "choice": "blue",
-        "last_change": 168.15659081199556,
-        "hold": 3.2844173800040153
-      },
-      {
+        "key": "appearance",
+        "value": "light",
         "mode": "light",
-        "choice": "auto",
-        "last_change": 177.8994868640002,
-        "hold": 3.313758070995391
+        "color": "blue",
+        "click": 64.25054648899822,
+        "held_until": 72.23424616799457
       }
     ],
+    "playback_speed": 1.25,
+    "playback_seconds": 59.14999999999994,
+    "frames": 226,
+    "loop_seam_rgb_mean_error": [
+      1.8586570936975594e-06,
+      1.8586570936975594e-06,
+      1.8586570936975594e-06
+    ],
+    "path": "previews/golden-gate-dock-settings-6ce8c3698fec.gif",
     "baseline": {
       "path": "previews/golden-gate-dock-baseline-2c0e9819d603.png",
       "sha256": "2c0e9819d6037236c773ed105a367023057d717b0f129851e23f46c1cc4914b7",
       "size": [
         448,
         1218
-      ]
+      ],
+      "archive_tag": "v0.103.0"
     },
-    "duration_seconds": 181.27558764499554,
-    "color_latency": {
-      "before": {
-        "samples": 14,
-        "first_dock_seconds": 2.831,
-        "settled_seconds": 3.975
-      },
-      "after": {
-        "samples": 14,
-        "first_dock_seconds": 0.844,
-        "settled_seconds": 3.195
-      }
-    }
+    "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703"
   }
 }

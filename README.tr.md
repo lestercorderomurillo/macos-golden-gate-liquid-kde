@@ -71,11 +71,11 @@ Bu proje, KDE masaüstü bilgisayarınızın görünümünü ve görünümünü 
 ### Demo
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-3150d80e3a5b.webp" alt="Iridescence duvar kâğıdı ve Liquid Glass önizlemesiyle Golden Gate görünüm ayarları" width="1092">
+  <img src="src/screenshots/previews/golden-gate-iridescence-appearance-1b8679ffebd5.webp" alt="Iridescence duvar kâğıdı ve Liquid Glass önizlemesiyle Golden Gate görünüm ayarları" width="1092">
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6a5f660803d0.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
 <br>
