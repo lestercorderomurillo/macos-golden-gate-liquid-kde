@@ -78,6 +78,10 @@ Ce projet personnalise l’apparence de votre bureau KDE sous Linux. Il n’incl
   <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-finder-settings-bccca17320b6.gif" alt="Finder · Golden Gate" width="416">
+</p>
+
 <br>
 
 Appuyez sur **Alt+Espace** pour ouvrir Spotlight ou utilisez Spotlight et Search or Ask dans la barre de menus.

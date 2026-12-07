@@ -1,0 +1,1 @@
+Golden Gate installs flat, edge-to-edge sidebars in Finder and Settings. The README shows both apps in light and dark mode.

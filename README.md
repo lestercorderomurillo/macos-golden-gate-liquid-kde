@@ -80,6 +80,10 @@ This project customizes the look and feel of your KDE desktop on Linux. It does 
   <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-finder-settings-bccca17320b6.gif" alt="Finder · Golden Gate" width="416">
+</p>
+
 <br>
 
 Press **Alt+Space** for Spotlight, or use Spotlight and Search or Ask in the menu bar.

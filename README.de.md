@@ -78,6 +78,10 @@ Dieses Projekt passt das Erscheinungsbild deines KDE-Desktops unter Linux an. Es
   <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-finder-settings-bccca17320b6.gif" alt="Finder · Golden Gate" width="416">
+</p>
+
 <br>
 
 Drücke **Alt+Space** für Spotlight oder nutze Spotlight und Search or Ask in der Menüleiste.

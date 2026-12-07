@@ -78,6 +78,10 @@ Bu proje, KDE masaüstü bilgisayarınızın görünümünü ve görünümünü 
   <img src="src/screenshots/previews/golden-gate-dock-settings-6ce8c3698fec.gif" alt="Dock" width="1000">
 </p>
 
+<p align="center">
+  <img src="src/screenshots/previews/golden-gate-finder-settings-bccca17320b6.gif" alt="Finder · Golden Gate" width="416">
+</p>
+
 <br>
 
 Spotlight'ı açmak için **Alt+Boşluk** tuşlarına basın veya menü çubuğunda Spotlight ve Search or Ask'ı kullanın.
