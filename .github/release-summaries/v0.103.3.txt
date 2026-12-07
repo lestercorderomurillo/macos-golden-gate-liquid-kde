@@ -1,0 +1,1 @@
+Golden Gate opens the verified update even when the checkout contains local work, and reuses the updated installer on the next launch.
