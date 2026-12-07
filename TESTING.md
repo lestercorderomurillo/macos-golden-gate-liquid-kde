@@ -8,6 +8,19 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Pre-install desktop recovery on dev
+
+The Golden Gate wrapper staged the shared recovery code with this edition’s
+defaults. Four focused source-selection and staging tests passed.
+
+On KDE neon with Plasma 6.8.1, Wayland and Nautilus 46.4, a fresh install and
+a reinstall retained the first backup. A second exercise used the wizard’s
+light appearance and panel reset choices with Plymouth disabled. Partial
+removal restored a pre-existing sound theme while keeping Finder installed.
+Full removal restored the original panel ID, position and 40-pixel height,
+the folder handler, Nautilus click policy and custom Finder CSS. Repeating
+removal preserved the recovered desktop.
+
 ## Finder and Settings sidebars on dev
 
 On KDE neon with Plasma 6.8.1, Wayland and Nautilus 46.4, the GTK and Nautilus installer steps applied Golden Gate’s flat sidebar and then restored Tahoe’s rounded sidebar in the same guest. Finder and the Settings Appearance page opened in light and dark mode for each edition. The component uninstaller removed both installed GTK themes and restored Dolphin as the folder handler. The capture covered the component lifecycle in an existing Plasma installation.
