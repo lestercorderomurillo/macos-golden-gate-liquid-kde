@@ -1,7 +1,7 @@
 {
-  "version": "0.104.2",
+  "version": "0.105.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "KWin live plugin upgrade and rollback on KDE neon Wayland, XDG bookmarks discovery and preservation, log sharing and direct boot icon selection in both editions.",
+  "scope": "Edition-specific Finder and Settings sidebars and the corresponding four-frame README GIF for each edition. Each README frame matched the approved comparison crop pixel for pixel.",
   "checks": [
     {
       "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py tests/test_release_workflow.py tests/test_publish_pair.py",
@@ -13,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "Maintainer explicitly approved the preview showing the horizontal boot logo selector with Apple selected and authorized recommended publication in both editions.",
-  "coverage_limits": "Client Debian hardware was not available. Live native upgrade and uninstall tested on KDE neon Wayland. Browser submission simulated.",
-  "source_sha256": "603a5bf52c2790fd3694f4936b4f89955843b763e267c49c5b57eb40f833fc68"
+  "approval": "The maintainer approved the side-by-side Finder and Settings GIF and requested publication and a separate README GIF for both editions, following the request for a recommended upgrade.",
+  "coverage_limits": "Visual comparison and component installation, edition switch and removal exercised on KDE neon Plasma 6.8.1 Wayland with Nautilus 46.4. No X11 or additional distribution capture.",
+  "source_sha256": "1962be63e54b0b754726c4a2b12e51dbfb33f318a6a073c79b9587ad858e3e5a"
 }
