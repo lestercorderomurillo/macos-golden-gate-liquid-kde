@@ -84,24 +84,31 @@ def main(version):
     if not required.issubset(w.rsplit(".", 1)[-1] for w in widgets):
         raise RuntimeError(f"Demo desktop is missing widgets: {widgets}")
     widget_sources = verify_widget_sources(source, required)
-    panel_id = plasma('var w=panels().flatMap(p=>p.widgets()).find(w=>w.type.endsWith(".controlcenter"));'
-                     'w.globalShortcut="Meta+Ctrl+F11";print(w.id);')
-    run("qdbus6", "org.kde.kglobalaccel", "/component/plasmashell",
-        "org.kde.kglobalaccel.Component.invokeShortcut", "activate widget " + panel_id)
-    for _ in range(20):
-        rows = windows()
-        control = next((w for w in rows if w["caption"] == "mttkde-control-center"
-                        and w["active"] and not w["hidden"]), None)
-        if control:
-            break
-        time.sleep(.25)
-    else:
-        raise RuntimeError("Control Center did not open over Appearance")
-    run("spectacle", "-b", "-n", "-f", "-o", str(Path("demo.png").resolve()))
+    panels = json.loads(plasma('var a=[]; panels().forEach(p=>{if(p.location==="top")'
+                              'p.widgets().forEach(w=>{if(w.type.endsWith(".controlcenter"))a.push(w.geometry);});});'
+                              'print(JSON.stringify(a));'))
+    if len(panels) != 1:
+        raise RuntimeError(f"Expected one Control Center button group: {panels}")
     print(json.dumps(dict(edition="golden-gate", plasma=run("plasmashell", "--version"),
-                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, control_center=control, widget_qml_sha256=widget_sources, settings_command=argv, widgets=widgets,
+                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, panel=panels[0],
+                          widget_qml_sha256=widget_sources, settings_command=argv, widgets=widgets,
                           glass_preview_sha256=hashlib.sha256((source / "src/installer/GlassPreview.png").read_bytes()).hexdigest())))
 
 
+def capture():
+    session()
+    rows = windows()
+    control = next((w for w in rows if w["caption"] == "mttkde-control-center"
+                    and w["active"] and not w["hidden"]), None)
+    if not control:
+        print("null")
+        return
+    run("spectacle", "-b", "-n", "-f", "-o", str(Path("demo.png").resolve()))
+    print(json.dumps(control))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--capture":
+        capture()
+    else:
+        main(sys.argv[1])

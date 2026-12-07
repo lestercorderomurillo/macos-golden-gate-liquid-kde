@@ -85,6 +85,21 @@ def main():
             except subprocess.CalledProcessError as exc:
                 raise RuntimeError(exc.output) from exc
             evidence = json.loads(report.splitlines()[-1])
+            panel = evidence.pop("panel")
+            # A compact group contains two or three equal-width panel buttons.
+            for fraction in (0.5, 0.75):
+                guest.click(round(panel["x"] + panel["width"] * fraction),
+                            round(panel["y"] + panel["height"] / 2))
+                guest.move(1370, 960)
+                time.sleep(1)
+                control = json.loads(guest.remote("bash", "-ec", "cd release-capture && "
+                    "PYTHONPATH=source/src/scripts python3 demo_vm_guest.py --capture").splitlines()[-1])
+                if control:
+                    evidence["control_center"] = control
+                    break
+                guest.key("esc")
+            else:
+                raise RuntimeError("Control Center did not open over Appearance")
             expected = subprocess.check_output(["git", "-C", TAHOE, "show", revision + ":src/installer/GlassPreview.png"])
             if hashlib.sha256(expected).hexdigest() != evidence["glass_preview_sha256"]:
                 raise ValueError("The guest glass preview differs from the selected release")
