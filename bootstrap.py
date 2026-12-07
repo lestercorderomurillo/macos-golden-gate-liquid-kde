@@ -652,6 +652,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             # Maintenance uses the local source or verified offline pin, never
             # queries or installs a newer release as a side effect.
             os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
+        if entry == "vm" and local_source() is None:
+            raise ValueError("A local Tahoe checkout is required for VM testing. Set GOLDEN_GATE_TAHOE_SOURCE.")
         updates = _updates_enabled(entry, args) and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)
         if updates and os.environ.get("GOLDEN_GATE_UPDATED") != "1":
             progress("Checking Golden Gate releases…")
@@ -709,12 +711,7 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
         return 0
     os.chdir(source)
     if entry == "vm":
-        if not os.environ.get("VM_SOURCE_DIR"):
-            if original_no_update == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE"):
-                os.environ["VM_SOURCE_DIR"] = str(source)
-            else:
-                os.environ.pop("MAC_TAHOE_NO_UPDATE_CHECK", None)
-                os.environ["VM_GOLDEN_CHECKOUT"] = str(ROOT)
+        os.environ.setdefault("VM_SOURCE_DIR", str(source))
         launcher = str(source / entry)
         os.execv(launcher, [launcher, *args])
         return 0

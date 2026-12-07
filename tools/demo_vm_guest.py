@@ -51,16 +51,29 @@ def main(version):
     argv = Path(f"/proc/{pid}/cmdline").read_bytes().decode().rstrip("\0").split("\0")
     if str(source / "installer") not in argv or "--mode=settings" not in argv or "--section=appearance" not in argv:
         raise RuntimeError(f"Unexpected Settings process: {argv}")
-    arrange({title: dict(x=460, y=211, width=1000, height=620)})
+    arrange({title: dict(x=350, y=211, width=1000, height=620)})
     time.sleep(2)
     frame = next(w for w in windows() if w["caption"] == title and w["active"])
     widgets = json.loads(plasma("print(JSON.stringify(desktops()[0].widgets().map(w=>w.type)));"))
     required = {"calendar", "clock-analog", "photos", "weather"}
     if not required.issubset(w.rsplit(".", 1)[-1] for w in widgets):
         raise RuntimeError(f"Demo desktop is missing widgets: {widgets}")
+    panel_id = plasma('var w=panels().flatMap(p=>p.widgets()).find(w=>w.type.endsWith(".controlcenter"));'
+                     'w.globalShortcut="Meta+Ctrl+F11";print(w.id);')
+    run("qdbus6", "org.kde.kglobalaccel", "/component/plasmashell",
+        "org.kde.kglobalaccel.Component.invokeShortcut", "activate widget " + panel_id)
+    for _ in range(20):
+        rows = windows()
+        control = next((w for w in rows if w["caption"] == "mttkde-control-center"
+                        and w["active"] and not w["hidden"]), None)
+        if control:
+            break
+        time.sleep(.25)
+    else:
+        raise RuntimeError("Control Center did not open over Appearance")
     run("spectacle", "-b", "-n", "-f", "-o", str(Path("demo.png").resolve()))
     print(json.dumps(dict(edition="golden-gate", plasma=run("plasmashell", "--version"),
-                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, settings_command=argv, widgets=widgets,
+                          session=os.environ.get("XDG_SESSION_TYPE"), window=frame, control_center=control, settings_command=argv, widgets=widgets,
                           glass_preview_sha256=hashlib.sha256((source / "src/installer/GlassPreview.png").read_bytes()).hexdigest())))
 
 
