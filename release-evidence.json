@@ -1,19 +1,19 @@
 {
-  "version": "0.106.2",
+  "version": "0.106.3",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Keep Dock Apps independent of menu-bar Siri; scale the Dock and launcher per output.",
+  "scope": "Synchronize built-in Siri settings translations.",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider tests",
       "result": "passed"
     },
     {
-      "command": "Verified published Tahoe tag and downloaded archive digest.",
+      "command": "Verified published Tahoe tag, source metadata and pinned digest.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer requested immediate recommended promotion for both editions.",
-  "coverage_limits": "Physical dual-monitor Plasma Wayland validation; isolated Apps activation in both editions with Siri enabled. Online Siri answers were not tested.",
-  "source_sha256": "66b8e03318de7dcc100ec320792b444f74ca6e709655b7802fb375d51f14c4c5"
+  "approval": "Maintainer requested immediate paired recommended publication.",
+  "coverage_limits": "Catalog-only patch; installed desktop behavior verified for v0.106.2.",
+  "source_sha256": "9f86175c8ae5f492091b6a80cf76f5181f647dafea243abec6589c4afeaf2955"
 }
