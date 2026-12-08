@@ -112,13 +112,12 @@ def test_prepare_changes_only_defaults_and_reuses_verified_cache(tmp_path, monke
     assert len(calls) == 1
 
 
-def test_missing_upstream_support_is_not_silently_ignored(tmp_path):
+def test_edition_defaults_require_support_and_preserve_launcher_choice(tmp_path):
+    shipped = json.loads((bootstrap.ROOT / "defaults.json").read_text())
+    assert shipped["launcher_preset"] == 1
     with pytest.raises(ValueError, match="lacks edition support"):
-        bootstrap.apply_defaults(tmp_path, {"wallpaper":"MacGoldenGate"})
+        bootstrap.apply_defaults(tmp_path, {"wallpaper": "MacGoldenGate"})
 
-
-@pytest.mark.parametrize("preset", [1, 2])
-def test_launcher_preset_requires_shared_support_and_is_forwarded(tmp_path, preset):
     scripts = tmp_path / "src/scripts"
     scripts.mkdir(parents=True)
     config = scripts / "defaults.json"
@@ -126,18 +125,15 @@ def test_launcher_preset_requires_shared_support_and_is_forwarded(tmp_path, pres
     wallpaper = tmp_path / "src/offline/wallpapers/MacGoldenGate"
     wallpaper.mkdir(parents=True)
     (wallpaper / "metadata.json").write_text('{}')
-    defaults = {"wallpaper": "MacGoldenGate", "launcher_preset": preset}
-    with pytest.raises(ValueError, match="lacks launcher presets"):
-        bootstrap.apply_defaults(tmp_path, defaults)
-    assert json.loads(config.read_text())["wallpaper"] == "MacTahoe"
+    choices = (shipped, dict(shipped, launcher_preset=2))
+    for defaults in choices:
+        with pytest.raises(ValueError, match="lacks launcher presets"):
+            bootstrap.apply_defaults(tmp_path, defaults)
+        assert json.loads(config.read_text())["wallpaper"] == "MacTahoe"
     (scripts / "launcher_defaults.py").write_text("# shared preset support\n")
-    bootstrap.apply_defaults(tmp_path, defaults)
-    assert json.loads(config.read_text()) == defaults
-
-
-def test_golden_gate_defaults_to_tahoe_launcher():
-    defaults = json.loads((bootstrap.ROOT / "defaults.json").read_text())
-    assert defaults["launcher_preset"] == 1
+    for defaults in choices:
+        bootstrap.apply_defaults(tmp_path, defaults)
+        assert json.loads(config.read_text()) == defaults
 
 
 def test_launch_forwards_arguments_and_disables_independent_updates(tmp_path, monkeypatch):
@@ -579,10 +575,7 @@ def test_repair_waits_for_inactive_cache_and_survives_staging_failure(tmp_path, 
     assert bootstrap.prepared_startup_valid(prepared)
 
 
-@pytest.mark.parametrize("latest,available,reachable", [
-    ("v0.76.10", True, True), ("v0.76.9", False, True), (None, False, False)])
-def test_check_update_uses_wrapper_without_preparing(tmp_path, monkeypatch, capsys,
-                                                     latest, available, reachable):
+def test_check_update_uses_wrapper_without_preparing(tmp_path, monkeypatch, capsys):
     wrapper_at(tmp_path, monkeypatch, "0.76.9")
     def query(repository, *, details):
         details["description"] = "Performance improvements"
@@ -590,11 +583,14 @@ def test_check_update_uses_wrapper_without_preparing(tmp_path, monkeypatch, caps
         return latest
     monkeypatch.setattr(bootstrap, "latest_release", query)
     monkeypatch.setattr(bootstrap, "prepare", lambda **kw: pytest.fail("read-only check prepared sources"))
-    assert bootstrap.main("install", ["--check-update"]) == 0
-    assert json.loads(capsys.readouterr().out) == {
-        "current": "0.76.9", "latest": latest[1:] if latest else "",
-        "available": available, "reachable": reachable, "description": "Performance improvements",
-    }
+    for latest, available, reachable in (
+        ("v0.76.10", True, True), ("v0.76.9", False, True), (None, False, False)
+    ):
+        assert bootstrap.main("install", ["--check-update"]) == 0
+        assert json.loads(capsys.readouterr().out) == {
+            "current": "0.76.9", "latest": latest[1:] if latest else "",
+            "available": available, "reachable": reachable, "description": "Performance improvements",
+        }
 
 
 @pytest.mark.parametrize("same_release", [True, False])
