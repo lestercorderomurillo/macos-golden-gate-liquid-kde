@@ -19,74 +19,71 @@ import tarfile
 import pytest
 
 
-@pytest.mark.parametrize('damage, error', [
-    (None, None),
-    ('tag', 'tag differs'),
-    ('checksum', 'checksum mismatch'),
-    ('version', 'archive version differs'),
-])
-def test_pinned_release_checker_is_taken_only_from_verified_archive(tmp_path, monkeypatch, damage, error):
+VERSION = '1.2.3'
+COMMIT = 'a' * 40
+CHECKER = b'# verified checker\n'
+
+
+@pytest.fixture
+def release_gate(tmp_path, monkeypatch):
     script = Path(__file__).resolve().parents[1] / '.github/scripts/verify_upstream_release.py'
     verify = runpy.run_path(str(script))['verify_upstream_release']
-    commit = 'a' * 40
-    payload = io.BytesIO()
-    with tarfile.open(fileobj=payload, mode='w:gz') as archive:
-        for name, contents in [('VERSION', b'wrong' if damage == 'version' else b'1.2.3\n'),
-                               ('.github/scripts/release_evidence.py', b'# verified checker\n')]:
-            info = tarfile.TarInfo('macos-tahoe-liquid-kde-' + commit + '/' + name)
-            info.size = len(contents)
-            archive.addfile(info, io.BytesIO(contents))
-    data = payload.getvalue()
-    pin = {'repository': 'lestercorderomurillo/macos-tahoe-liquid-kde', 'commit': commit,
-           'version': '1.2.3', 'sha256': '0' * 64 if damage == 'checksum' else hashlib.sha256(data).hexdigest()}
-    (tmp_path / 'upstream.json').write_text(json.dumps(pin))
-    (tmp_path / 'VERSION').write_text('1.2.3\n')
-    monkeypatch.setattr(subprocess, 'check_output', lambda args, **k:
-                        data if args[0] == 'curl' else ('b' * 40 if damage == 'tag' else commit) + '\trefs/tags/v1.2.3\n')
-    output = tmp_path / 'tahoe-release-evidence.py'
-    if damage:
-        with pytest.raises(ValueError, match=error):
-            verify(tmp_path, output)
-        assert not output.exists()
-    else:
-        verify(tmp_path, output)
-        assert output.read_bytes() == b'# verified checker\n'
-
-
-@pytest.mark.parametrize('damage, error', [
-    (None, None),
-    ('tag', 'tag differs'),
-    ('asset', 'source asset checksum mismatch'),
-    ('commit', 'source asset differs'),
-    ('archive', 'archive checksum mismatch'),
-])
-def test_source_asset_reuses_tahoe_archive_evidence(tmp_path, monkeypatch, damage, error):
-    script = Path(__file__).resolve().parents[1] / '.github/scripts/verify_upstream_release.py'
-    verify = runpy.run_path(str(script))['verify_upstream_release']
-    commit = 'a' * 40
-    checker = b'# verified checker\n'
-    source = {'commit': 'b' * 40 if damage == 'commit' else commit,
-              'version': '1.2.3', 'sha256': 'b' * 64 if damage == 'archive' else 'a' * 64,
-              'checker': b64encode(checker).decode()}
-    data = json.dumps(source).encode()
-    pin = {'repository': 'lestercorderomurillo/macos-tahoe-liquid-kde', 'commit': commit,
-           'version': '1.2.3', 'sha256': 'a' * 64,
-           'source_asset_sha256': '0' * 64 if damage == 'asset' else hashlib.sha256(data).hexdigest()}
-    (tmp_path / 'upstream.json').write_text(json.dumps(pin))
-    (tmp_path / 'VERSION').write_text('1.2.3\n')
-
-    def request(args, **kwargs):
-        if args[0] == 'git':
-            return ('b' * 40 if damage == 'tag' else commit) + '\trefs/tags/v1.2.3\n'
-        assert args[-1].endswith('/releases/download/v1.2.3/tahoe-source.json')
-        return data
-
-    monkeypatch.setattr(subprocess, 'check_output', request)
+    (tmp_path / 'VERSION').write_text(VERSION + '\n')
     output = tmp_path / 'checker.py'
-    if error:
-        with pytest.raises(ValueError, match=error):
+
+    def check(data, pin, error=None, tag=COMMIT):
+        def request(args, **kwargs):
+            if args[0] == 'git':
+                return f'{tag}\trefs/tags/v{VERSION}\n'
+            assert args[0] == 'curl'
+            if 'source_asset_sha256' in pin:
+                assert args[-1].endswith(f'/releases/download/v{VERSION}/tahoe-source.json')
+            return data
+
+        monkeypatch.setattr(subprocess, 'check_output', request)
+        (tmp_path / 'upstream.json').write_text(json.dumps({
+            'repository': 'lestercorderomurillo/macos-tahoe-liquid-kde',
+            'commit': COMMIT, 'version': VERSION, **pin,
+        }))
+        if error:
+            with pytest.raises(ValueError, match=error):
+                verify(tmp_path, output)
+            assert not output.exists(), error
+        else:
             verify(tmp_path, output)
-        assert not output.exists()
-    else:
-        verify(tmp_path, output)
-        assert output.read_bytes() == checker
+            assert output.read_bytes() == CHECKER
+
+    return check
+
+
+def test_pinned_release_checker_is_taken_only_from_verified_archive(release_gate):
+    def archive_bytes(version):
+        payload = io.BytesIO()
+        with tarfile.open(fileobj=payload, mode='w:gz') as archive:
+            for name, contents in [('VERSION', version.encode()),
+                                   ('.github/scripts/release_evidence.py', CHECKER)]:
+                info = tarfile.TarInfo(f'macos-tahoe-liquid-kde-{COMMIT}/{name}')
+                info.size = len(contents)
+                archive.addfile(info, io.BytesIO(contents))
+        return payload.getvalue()
+
+    wrong = archive_bytes('wrong')
+    release_gate(wrong, {'sha256': hashlib.sha256(wrong).hexdigest()}, 'archive version differs')
+    data = archive_bytes(VERSION)
+    pin = {'sha256': hashlib.sha256(data).hexdigest()}
+    release_gate(data, pin, 'tag differs', tag='b' * 40)
+    release_gate(data, {'sha256': '0' * 64}, 'checksum mismatch')
+    release_gate(data, pin)
+
+
+def test_source_asset_reuses_tahoe_archive_evidence(release_gate):
+    source = {'commit': COMMIT, 'version': VERSION, 'sha256': 'a' * 64,
+              'checker': b64encode(CHECKER).decode()}
+    data = json.dumps(source).encode()
+    pin = {'sha256': source['sha256'], 'source_asset_sha256': hashlib.sha256(data).hexdigest()}
+    release_gate(data, pin, 'tag differs', tag='b' * 40)
+    release_gate(data, dict(pin, source_asset_sha256='0' * 64), 'source asset checksum mismatch')
+    other = json.dumps(dict(source, commit='b' * 40)).encode()
+    release_gate(other, dict(pin, source_asset_sha256=hashlib.sha256(other).hexdigest()), 'source asset differs')
+    release_gate(data, dict(pin, sha256='b' * 64), 'archive checksum mismatch')
+    release_gate(data, pin)
