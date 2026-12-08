@@ -164,20 +164,43 @@ def _version(text: str) -> tuple[int, ...]:
     return (int(major), int(minor), int(patch or 0), int(candidate is None), int(candidate or 0))
 
 
-def _github(path: str, accept: str = "application/vnd.github+json") -> bytes | None:
+def _github_read(request, timeout):
+    """Retry interrupted reads and use an existing github.com login on rate limits."""
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                data = response.read()
+                if response.headers.get("Content-Encoding") == "gzip":
+                    return gzip.decompress(data)
+                return data
+        except urllib.error.HTTPError as exc:
+            limited = exc.code == 429 or (exc.code == 403 and (
+                exc.headers.get("X-RateLimit-Remaining") == "0" or exc.headers.get("Retry-After")))
+            if not limited:
+                raise
+            if shutil.which("gh"):
+                try:
+                    result = subprocess.run(
+                        ["gh", "api", "--hostname", "github.com", "-H", "Accept: " + request.get_header("Accept"),
+                         request.selector], capture_output=True, timeout=20,
+                        env=dict(os.environ, GH_PROMPT_DISABLED="1", GH_NO_UPDATE_NOTIFIER="1"))
+                    if result.returncode == 0:
+                        return result.stdout
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
+            reset = exc.headers.get("X-RateLimit-Reset", "")
+            when = time.strftime("%H:%M %Z", time.localtime(int(reset))) if reset.isdigit() and len(reset) <= 10 else ""
+            raise OSError("GitHub API rate limit reached." + (f" Retry at {when}." if when else "")) from exc
+        except (IncompleteRead, EOFError, TimeoutError, ConnectionResetError) as exc:
+            if attempt:
+                raise OSError(f"GitHub connection interrupted ({type(exc).__name__}).") from exc
+
+
+def _github(path: str, accept: str = "application/vnd.github+json") -> bytes:
     request = urllib.request.Request(f"https://api.github.com/repos/{path}", headers={
         "Accept": accept, "Accept-Encoding": "gzip", "User-Agent": "GoldenGate-KDE",
     })
-    for _ in range(2):
-        try:
-            with urllib.request.urlopen(request, timeout=5) as response:
-                data = response.read()
-                return gzip.decompress(data) if response.headers.get("Content-Encoding") == "gzip" else data
-        except (IncompleteRead, EOFError, TimeoutError, ConnectionResetError):
-            continue
-        except (OSError, ValueError):
-            break
-    return None
+    return _github_read(request, 5)
 
 
 def update_channel() -> str:
@@ -195,10 +218,12 @@ def latest_release(repository: str, *, details: dict | None = None, channel: str
     best = ""
     page = 1
     while True:
-        data = _github(f"{repository}/releases?per_page=100&page={page}")
         try:
+            data = _github(f"{repository}/releases?per_page=100&page={page}")
             releases = json.loads(data) if data else None
-        except (ValueError, TypeError):
+        except (OSError, ValueError, TypeError) as exc:
+            if details is not None:
+                details["error"] = f"GitHub: {exc}"
             return None
         if not isinstance(releases, list):
             return None
@@ -232,7 +257,10 @@ def latest_tahoe() -> dict | None:
     tag = latest_release(TAHOE_REPOSITORY)
     if not tag:
         return None
-    sha = _github(f"{TAHOE_REPOSITORY}/commits/{tag}", "application/vnd.github.sha")
+    try:
+        sha = _github(f"{TAHOE_REPOSITORY}/commits/{tag}", "application/vnd.github.sha")
+    except OSError:
+        sha = None
     commit = sha.decode(errors="replace").strip() if sha else ""
     # Preserve the advertised version if the second request failed. Staging
     # can still satisfy it from the audited pin or a verified prepared copy.
@@ -565,7 +593,8 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     current = committed_version(root)
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+|rc[1-9]\d*)", current):
         raise ValueError(f"Could not read the installed {label} version.")
-    latest = latest_release(repository)
+    details = {}
+    latest = latest_release(repository, details=details) if explicit else latest_release(repository)
     try:
         hints = json.loads(os.environ.get('MAC_TAHOE_RELEASE_HINTS', '{}'))
     except ValueError:
@@ -573,7 +602,7 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     hints[repository] = latest.removeprefix('v') if latest else None
     os.environ['MAC_TAHOE_RELEASE_HINTS'] = json.dumps(hints)
     if latest is None and explicit:
-        raise ValueError(f"Could not check {label} for updates.")
+        raise ValueError(details.get("error") or f"Could not check {label} for updates.")
     try:
         working_version = (root / "VERSION").read_text().strip()
     except (OSError, UnicodeError):
@@ -587,9 +616,12 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     release_url = f"https://github.com/{repository}/releases/tag/{latest}"
     partial = git_ok('config', '--get', 'remote.origin.partialclonefilter')
     filtering = ['--filter=blob:none'] if partial is not None and partial.stdout.strip() == 'blob:none' else []
-    fetched = git_ok("fetch", "--no-tags", *filtering, f"https://github.com/{repository}.git",
+    fetched = git("fetch", "--no-tags", *filtering, f"https://github.com/{repository}.git",
                      "refs/tags/" + latest)
-    target = git_ok("rev-parse", "FETCH_HEAD^{commit}") if fetched is not None else None
+    if fetched is None or fetched.returncode:
+        reason = fetched.stderr.strip() if fetched is not None else "Git unavailable or fetch timed out."
+        raise ValueError(f"{available} Could not verify the published update. Git fetch: {reason}")
+    target = git_ok("rev-parse", "FETCH_HEAD^{commit}")
     commit = target.stdout.strip() if target is not None else ""
     version = git_ok("show", commit + ":VERSION") if re.fullmatch(r"[0-9a-f]{40}", commit) else None
     if version is None or version.stdout.strip() != latest.removeprefix("v"):
@@ -688,6 +720,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             details = {}
             latest = (None if (original_no_update or "").lower() == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
                       else latest_release(GOLDEN_GATE_REPOSITORY, details=details))
+            if latest is None and not details.get("error"):
+                details["error"] = ("Update checks disabled by local configuration." if (original_no_update or "").lower() == "true" or os.environ.get("GOLDEN_GATE_TAHOE_SOURCE") else "Invalid GitHub release response.")
             print(json.dumps(dict(current=current, latest=latest[1:] if latest else "",
                                   available=bool(latest and _version(latest) > _version(current)),
                                   reachable=latest is not None, **details)))

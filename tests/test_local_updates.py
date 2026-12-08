@@ -70,7 +70,7 @@ def release_pair(tmp_path, monkeypatch, published_history):
         git(tmp_path, 'clone', '-qb', 'installed', '--no-tags', str(remote), str(root))
         git(root, 'remote', 'set-url', 'origin', f'https://github.com/{project}.git')
     monkeypatch.setattr(bootstrap, 'ROOT', wrapper)
-    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo: 'v0.61.10')
+    monkeypatch.setattr(bootstrap, 'latest_release', lambda repo, **kw: 'v0.61.10')
     monkeypatch.setattr(bootstrap.os, 'geteuid', lambda: 1000)
     real_git = bootstrap._git
     fetches = []
