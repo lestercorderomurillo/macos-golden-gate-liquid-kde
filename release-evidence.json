@@ -1,10 +1,10 @@
 {
-  "version": "0.106.4",
+  "version": "0.106.5",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Golden Gate updater retries truncated GitHub responses; paired publishing and regression coverage.",
+  "scope": "Show the actual update failure and recover GitHub API rate limits with an existing login. Require a previous-version upgrade check for each release.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py::test_release_query_recovers_from_an_interrupted_response tests/test_publish_pair.py",
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py::test_rate_limited_check_uses_existing_login_or_reports_quota tests/test_bootstrap.py::test_check_update_uses_wrapper_without_preparing tests/test_local_updates.py::test_explicit_update_fast_forwards_without_launching_wizard",
       "result": "passed"
     },
     {
@@ -13,7 +13,7 @@
     }
   ],
   "captures": [],
-  "approval": "Maintainer requested immediate deployment for updating through Settings.",
-  "coverage_limits": "Verified Settings worker command in isolated checkouts and real GitHub update from Tahoe 0.106.2 to 0.106.3; desktop installation not exercised.",
-  "source_sha256": "8db0325954a86cd937fdce8a797bed0d6ae08f5ef438d3322dc554bd4ff52b38"
+  "approval": "Maintainer explicitly requested publishing the updater diagnosis and validating each release upgrade.",
+  "coverage_limits": "Real GitHub release checks from both candidate launchers reached 0.106.4. Desktop installation not exercised. Published upgrade checked separately after both tags exist.",
+  "source_sha256": "d9c56da3cccfdbc8b27993f2938ec60bf5c66524bac32ebbf7a86e71b799a211"
 }
