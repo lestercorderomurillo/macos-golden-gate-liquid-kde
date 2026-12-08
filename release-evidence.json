@@ -1,19 +1,23 @@
 {
-  "version": "0.106.10",
+  "version": "0.106.11",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Prevent Atoll Dynamic Island's transparent overlay from blurring the entire desktop.",
+  "scope": "Golden Gate Dock artwork at 92% scale, with the supplied Finder following both appearances and all eight accent colors. Tahoe retains its Dock appearance.",
   "checks": [
     {
-      "command": "Previous v0.106.9 installer discovered and applied the v0.106.10 candidate from fixture release metadata and Git transport.",
+      "command": "v0.106.10 ./installer --check-update and --update discovered and fast-forwarded to the v0.106.11 candidate using a local release fixture.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe commit, source manifest and independently downloaded archive SHA-256.",
+      "command": "Verified the published Tahoe source record, tag and independently downloaded archive digest.",
+      "result": "passed"
+    },
+    {
+      "command": "Ran the Golden Gate README animation with the existing dark, accent and light sequence and verified the localized README image references.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer requested publication of the Atoll fix for Golden Gate issue #25.",
-  "coverage_limits": "The upgrade rehearsal used a local release fixture. Blur regression tests exercised production code with synthetic window metadata. No live Atoll session on Fedora 45 was verified.",
-  "source_sha256": "0db9a774fcd8200b40ee3df2ed6bddf9703463373718a8f25c47be4a5b905374"
+  "approval": "Maintainer approved the candidate shown in 20 VM captures and requested publication and the Golden Gate README update.",
+  "coverage_limits": "KDE neon Plasma 6.8.1 Wayland. The previous installer source upgrade was rehearsed using fixture release metadata and Git transport. No full OS installer lifecycle was repeated.",
+  "source_sha256": "f97edd1160760955de455a01f7cae8614639b1788cafae6c0f7be165ea1c1df1"
 }
