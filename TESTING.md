@@ -12,6 +12,8 @@
 
 The maintainer approved the Golden Gate Finder in 20 combinations of material and appearance on a KDE neon Plasma 6.8.1 Wayland guest. Both native Dock modules were rebuilt. The README demonstration follows the same ten Settings actions as the previous animation and runs for 53.49 seconds. Each action was checked against the saved Settings state. The source upgrade rehearsal exercised the v0.106.10 installer's normal check and apply commands in isolated checkouts. Desktop coverage was limited to the prepared neon guest.
 
+On 2026-12-08, a clean Golden Gate v0.106.10 checkout discovered v0.106.11 with `./installer --check-update` on the public recommended channel. Its `./installer --update` fast-forwarded to the Golden Gate tag (`c0eb7eb98607`). VERSION matched. The pinned Tahoe tag was `5da298b5fe46`, and its independently downloaded archive matched the published SHA-256.
+
 ## Recommended 0.106.10 Atoll fix
 
 On 2026-12-08, an isolated Golden Gate checkout at v0.106.9 ran
