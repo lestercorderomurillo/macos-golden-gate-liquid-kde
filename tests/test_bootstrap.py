@@ -195,23 +195,21 @@ def tahoe_archive(tmp_path, version):
     ])
 
 
-@pytest.mark.parametrize("archived", ["0.60.0", "0.59.4"])
-def test_prepare_installs_the_latest_tahoe_release(tmp_path, monkeypatch, archived):
+def test_prepare_retries_a_mismatched_archive_and_installs_the_latest_release(tmp_path, monkeypatch):
     wrapper_at(tmp_path, monkeypatch)
     release = {"repository": bootstrap.TAHOE_REPOSITORY, "commit": "b" * 40, "version": "0.60.0"}
     monkeypatch.setattr(bootstrap, "latest_tahoe", lambda: release)
-    archive = tahoe_archive(tmp_path, archived)
+    archive = tahoe_archive(tmp_path, "0.59.4")
     calls = []
     def download(pin, destination):
         calls.append(pin)
         destination.write_bytes(archive.read_bytes())
     monkeypatch.setattr(bootstrap, "download", download)
-    if archived != release["version"]:
-        with pytest.raises(ValueError, match="does not match its version"):
-            bootstrap.prepare()
-        return
+    with pytest.raises(ValueError, match="does not match its version"):
+        bootstrap.prepare()
+    archive = tahoe_archive(tmp_path, release["version"])
     prepared = bootstrap.prepare()
-    assert calls == [release]
+    assert calls == [release, release]
     assert (prepared / ".golden-gate-ready").read_text() == "b" * 40 + "\n"
     assert json.loads((prepared / "src/scripts/defaults.json").read_text())["wallpaper"] == "MacGoldenGate"
 
