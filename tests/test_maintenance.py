@@ -62,6 +62,7 @@ def test_non_installer_entries_do_not_run_maintenance(tmp_path, monkeypatch, ent
 
 @pytest.mark.parametrize("failure,updated", [("returncode", True), ("timeout", False), ("missing", True)])
 def test_auto_maintenance_failure_does_not_stop_installer(tmp_path, monkeypatch, failure, updated):
+    monkeypatch.setattr(bootstrap, "ROOT", tmp_path)
     scripts = tmp_path / "src/scripts"
     scripts.mkdir(parents=True)
     (scripts / "repository_maintenance.py").write_text("# shared code")

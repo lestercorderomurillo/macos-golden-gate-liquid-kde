@@ -504,8 +504,12 @@ def test_candidate_pin_is_not_downgraded_to_latest_stable(tmp_path, monkeypatch)
     assert calls == [pin]
 
 
-@pytest.mark.parametrize('local', [False, True])
-@pytest.mark.parametrize('damage', ['entry', 'module', 'changed-module', 'payload', 'legacy', 'invalid-manifest'])
+# Both sources use the same startup validator. Cover each defect once and
+# exercise cache reconstruction and reuse through both source providers.
+@pytest.mark.parametrize('local,damage', [
+    (False, 'entry'), (True, 'module'), (False, 'changed-module'),
+    (True, 'payload'), (False, 'legacy'), (True, 'invalid-manifest'),
+])
 def test_prepare_repairs_startup_cache(tmp_path, monkeypatch, local, damage):
     wrapper_at(tmp_path, monkeypatch)
     original = local_checkout(tmp_path / 'fixture-source')

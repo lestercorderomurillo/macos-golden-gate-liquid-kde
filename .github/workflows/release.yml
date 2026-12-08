@@ -47,7 +47,7 @@ jobs:
           captures = json.loads(Path("release-evidence.json").read_text()).get("captures", [])
           paths = [str(gallery / name) for name in images]
           paths.extend(item["path"] for item in captures)
-          patterns = ["/*", "!/src/screenshots/*", "/src/screenshots/release-capture.json"]
+          patterns = ["/*", "!*.md", "!/src/screenshots/*", "/src/screenshots/release-capture.json"]
           for path in paths:
               literal = "".join("\\" + c if c in "\\*?[] " else c for c in path)
               patterns.append("/" + literal)
@@ -75,6 +75,7 @@ jobs:
             release_flags=(--latest)
           fi
           printf '\n[Download the shared prebuilt icon ZIP](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/download/%s/MacTahoeLiquidKde-Icons.zip)\n' "$tag" >> "$notes"
-          if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --verify-tag --title "$title" --notes-file "$notes" "${release_flags[@]}"
+          if ! gh release create "$tag" --verify-tag --title "$title" --notes-file "$notes" "${release_flags[@]}"; then
+            # A retry can reach an already published release.
+            gh release view "$tag" --json isDraft --jq .isDraft | grep -Fxq false
           fi

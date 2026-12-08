@@ -180,11 +180,13 @@ def run_pair(args, scratch, started):
     tag = 'v' + args.version
     tahoe = scratch / 'tahoe'
     golden = scratch / 'golden-gate'
-    with ExitStack() as candidates:
-        previous_tahoe = candidates.enter_context(candidate(args.tahoe, args.tahoe_ref,
-                                                            TAHOE_REPOSITORY, tahoe, tag, args.resume))
-        previous_golden = candidates.enter_context(candidate(GOLDEN, args.golden_ref,
-                                                             GOLDEN_REPOSITORY, golden, tag, args.resume))
+    with ExitStack() as tahoe_stack, ExitStack() as golden_stack:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            tahoe_candidate = pool.submit(tahoe_stack.enter_context, candidate(
+                args.tahoe, args.tahoe_ref, TAHOE_REPOSITORY, tahoe, tag, args.resume))
+            previous_golden = golden_stack.enter_context(candidate(
+                GOLDEN, args.golden_ref, GOLDEN_REPOSITORY, golden, tag, args.resume))
+            previous_tahoe = tahoe_candidate.result()
         if args.resume and not previous_tahoe:
             raise ValueError(f'Tahoe has no {tag} tag to resume')
         if not (tahoe / '.github/scripts/release_archive.py').is_file():
