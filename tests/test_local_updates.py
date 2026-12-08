@@ -192,21 +192,26 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
     assert git(other, 'rev-parse', 'HEAD') == old
 
 
-@pytest.mark.parametrize('entry,args,env', [
-    ('installer', [], {'MAC_TAHOE_NO_UPDATE_CHECK': 'true'}),
-    ('installer', ['--prepare'], {}), ('installer', ['--check-update'], {}),
-    ('installer', ['--help'], {}), ('installer', ['--uninstall'], {}),
-    ('uninstall', [], {}), ('test', [], {}), ('vm', [], {}),
-])
-def test_explicit_testing_and_read_only_entries_never_update(monkeypatch, entry, args, env):
+def test_explicit_testing_and_read_only_entries_never_update(monkeypatch):
     for key in ('MAC_TAHOE_NO_UPDATE_CHECK', 'GOLDEN_GATE_TAHOE_SOURCE', 'GOLDEN_GATE_UPDATED'):
         monkeypatch.delenv(key, raising=False)
-    for key, value in env.items():
-        monkeypatch.setenv(key, value)
-    monkeypatch.setattr(bootstrap, '_update_checkout', lambda *a: pytest.fail('checkout update'))
-    monkeypatch.setattr(bootstrap, 'local_source', lambda: pytest.fail('sibling discovery'))
-    bootstrap.update_wrapper(entry, args)
-    bootstrap.update_local_source(entry, args)
+
+    def check(entry, args):
+        def unexpected(*unused):
+            pytest.fail(f'{entry} {args} attempted checkout discovery or update')
+
+        with monkeypatch.context() as patch:
+            patch.setattr(bootstrap, '_update_checkout', unexpected)
+            patch.setattr(bootstrap, '_official_checkout', unexpected)
+            bootstrap.update_wrapper(entry, args)
+            assert not bootstrap.update_local_source(entry, args), (entry, args)
+
+    for option in ('--prepare', '--check-update', '--free-space', '--help', '-h', '--uninstall', '--supervise'):
+        check('installer', [option])
+    for entry in ('uninstall', 'test', 'vm'):
+        check(entry, [])
+    monkeypatch.setenv('MAC_TAHOE_NO_UPDATE_CHECK', 'true')
+    check('installer', [])
 
 
 def test_restarted_wrapper_skips_its_own_update(monkeypatch):
