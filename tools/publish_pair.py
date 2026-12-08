@@ -147,13 +147,14 @@ def publish(repo, repository, tag, commit, push, timeout):
 
 
 def verified_pin(release, version, commit, checker):
-    tag = GATE['release_tag_commit'](TAHOE_REPOSITORY, version)
-    if tag != commit:
-        raise ValueError('Published Tahoe tag differs from the release candidate')
     for asset in release['assets']:
         if asset['name'] == GATE['SOURCE_ASSET'] and (asset['digest'] or '').startswith('sha256:'):
             digest = asset['digest'].removeprefix('sha256:')
-            source = GATE['read_source_asset'](version, commit, digest)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                tag = pool.submit(GATE['release_tag_commit'], TAHOE_REPOSITORY, version)
+                source = GATE['read_source_asset'](version, commit, digest)
+                if tag.result() != commit:
+                    raise ValueError('Published Tahoe tag differs from the release candidate')
             if b64decode(source['checker'], validate=True) != checker:
                 raise ValueError('Published Tahoe evidence checker differs from the release candidate')
             return {'repository': TAHOE_REPOSITORY, 'commit': commit, 'sha256': source['sha256'],
