@@ -8,6 +8,15 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended 0.106.10 Atoll fix
+
+On 2026-12-08, an isolated Golden Gate checkout at v0.106.9 ran
+`./installer --check-update` and `./installer --update` against the public
+recommended channel. It discovered v0.106.10 and fast-forwarded to the
+published tag (`610d6257d180`). The resulting VERSION was 0.106.10.
+The pinned Tahoe SHA-256 matched an independent download of the tagged source.
+The change was tested with synthetic Atoll window identities. Live rendering on Fedora 45 remains unverified.
+
 ## Recommended upgrade verification for the four v0.106.9 fixes
 
 Isolated Tahoe and Golden Gate checkouts running their v0.106.8 installers
