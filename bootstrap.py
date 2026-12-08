@@ -10,7 +10,9 @@
 
 import fcntl
 from contextlib import ExitStack
+import gzip
 import hashlib
+from http.client import IncompleteRead
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -163,13 +165,19 @@ def _version(text: str) -> tuple[int, ...]:
 
 
 def _github(path: str, accept: str = "application/vnd.github+json") -> bytes | None:
-    request = urllib.request.Request(f"https://api.github.com/repos/{path}",
-                                     headers={"Accept": accept, "User-Agent": "GoldenGate-KDE"})
-    try:
-        with urllib.request.urlopen(request, timeout=5) as response:
-            return response.read()
-    except (OSError, ValueError):
-        return None
+    request = urllib.request.Request(f"https://api.github.com/repos/{path}", headers={
+        "Accept": accept, "Accept-Encoding": "gzip", "User-Agent": "GoldenGate-KDE",
+    })
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                data = response.read()
+                return gzip.decompress(data) if response.headers.get("Content-Encoding") == "gzip" else data
+        except (IncompleteRead, EOFError, TimeoutError, ConnectionResetError):
+            continue
+        except (OSError, ValueError):
+            break
+    return None
 
 
 def update_channel() -> str:

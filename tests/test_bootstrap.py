@@ -234,6 +234,27 @@ def test_disabled_updates_install_the_verified_pin(tmp_path, monkeypatch, disabl
     assert calls == [json.loads((root / "upstream.json").read_text())]
 
 
+def test_release_query_recovers_from_an_interrupted_response(monkeypatch):
+    import gzip
+    from http.client import IncompleteRead
+
+    class Interrupted(io.BytesIO):
+        def read(self):
+            raise IncompleteRead(b"partial")
+
+    complete = io.BytesIO(gzip.compress(b"[]"))
+    complete.headers = {"Content-Encoding": "gzip"}
+    responses = iter([Interrupted(), complete, Interrupted(), Interrupted()])
+
+    def open_response(request, timeout):
+        assert request.get_header("Accept-encoding") == "gzip"
+        return next(responses)
+
+    monkeypatch.setattr(bootstrap.urllib.request, "urlopen", open_response)
+    assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) == ""
+    assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) is None
+
+
 def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     def release(tag, **overrides):
