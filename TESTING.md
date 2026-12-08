@@ -8,6 +8,17 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended 0.106.8 upgrade
+
+On 2026-12-08, isolated clean Tahoe and Golden Gate checkouts at their
+respective v0.106.7 tags ran the previous installer's `--check-update` and
+`--update` against the public recommended channel. Both discovered v0.106.8
+and fast-forwarded to the published tags (Tahoe `a6cdbc2a`, Golden Gate
+`8685b127`). A second check in each checkout reported v0.106.8 current.
+The Golden Gate pin matched the independently downloaded Tahoe source archive.
+This checks source updates; the desktop flicker reproduction used a separate
+KDE neon Wayland VM with Mesa software rendering.
+
 ## Pre-install desktop recovery on dev
 
 The Golden Gate wrapper staged the shared recovery code with this edition’s
