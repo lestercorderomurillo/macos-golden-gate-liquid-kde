@@ -1,19 +1,27 @@
 {
-  "version": "0.106.7",
+  "version": "0.106.8",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Fix desktop-wide Acrylic Glass blur from transparent fullscreen overlays while preserving bounded clock and panel blur.",
+  "scope": "Fix Control Center flicker during partial repaints, rebuild glass and rounded corners when the KWin SDK changes, preserve installer proxy settings, expire completed download banners and show the active network connection.",
   "checks": [
     {
-      "command": "Verify published Tahoe tag, source manifest asset SHA-256 and archive pin via verify_upstream_release.py",
+      "command": "Golden Gate wrapper, local updates, archive and release workflow suites: 69 passed",
       "result": "passed"
     },
     {
-      "command": "Shared Acrylic Glass regression and live Wayland pixel comparison at pinned Tahoe commit",
+      "command": "Rehearse v0.106.7 installer discovery and fast-forward with a local v0.106.8 test release",
+      "result": "passed"
+    },
+    {
+      "command": "Verify Golden Gate staged fixes, wallpaper and launcher preset",
+      "result": "passed"
+    },
+    {
+      "command": "Verify public Tahoe tag, source asset digest and independent source archive SHA-256",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer requested immediate release of the previewed fix if the previous version reproduced the problem. Confirmed on v0.106.6.",
-  "coverage_limits": "Isolated KWin 6.7.4 Wayland overlay probe. X11 plugin compiled. Exact Fedora widget was unavailable.",
-  "source_sha256": "bb3de51607e019864a3e74055cf36863945eea30c417d3344331afcb778220e7"
+  "approval": "Maintainer approved the fixes-only recommended release and Ethernet indicator on 2026-12-08.",
+  "coverage_limits": "Upgrade rehearsal used a local release index. Shared compositor validation on KDE neon Wayland with Mesa llvmpipe, without RTX 4060 hardware.",
+  "source_sha256": "486cb560ec16c3cbbc61c900059bd4e2fbae6dcb36cf8e156598ed0f67b874f2"
 }
