@@ -1,23 +1,27 @@
 {
-  "version": "0.105.1",
+  "version": "0.106.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Restore desktop preferences and supported asset collisions on removal; retain the original recovery point on reinstalls. Extended KDE neon Wayland backend exercise passed two full recovery cycles, including refusal and retry after deliberate snapshot corruption.",
+  "scope": "Combined Golden Gate release with edition defaults, per-version update summaries and the shared Tahoe v0.106.0 desktop.",
   "checks": [
     {
       "command": "python3 -m pytest -q -p no:cacheprovider tests",
       "result": "passed"
     },
     {
-      "command": "Stage the shared recovery code with the Golden Gate wrapper and run test_desktop_backup.py, test_owned_assets.py and test_nautilus_step.py.",
+      "command": "./installer --prepare using the published Tahoe pin, no sibling source and update discovery disabled; verified staged version, ready marker and edition defaults.",
       "result": "passed"
     },
     {
-      "command": "Verify the published Tahoe tag, source record and archive SHA-256.",
+      "command": "Verified published Tahoe tag, source metadata digest and full downloaded archive SHA-256.",
+      "result": "passed"
+    },
+    {
+      "command": "KDE neon Wayland VM, Qt 6.11.1: General to Software Update, twelve fixture summaries and clearing the list in both editions.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested additional testing and authorized publication as the next recommended 0.x release after qualification.",
-  "coverage_limits": "Live recovery ran on KDE neon Plasma Wayland. The new two-cycle fault test selected the sound theme; the prior wizard cycles covered both editions with Plymouth disabled. X11 and boot splash rollback were not exercised live.",
-  "source_sha256": "125f6414db70a02e303eabb508a03cfc2661c4f8c68afe57de08c574fcd2850f"
+  "approval": "The maintainer requested the combined next 0.x recommended release for both editions after reviewing the Software Update preview.",
+  "coverage_limits": "Archive staging used the published source. The interactive Settings exercise used sample update records. Physical display hotplug, a real KWin package upgrade and a complete X11 installation were not repeated.",
+  "source_sha256": "5afcc2f17ee1ff67e999e37b0d432181d743e9175366b63cd079fac782fe88ac"
 }
