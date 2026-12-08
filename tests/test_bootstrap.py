@@ -502,13 +502,8 @@ def test_candidate_pin_is_not_downgraded_to_latest_stable(tmp_path, monkeypatch)
     assert calls == [pin]
 
 
-# Both sources use the same startup validator. Cover each defect once and
-# exercise cache reconstruction and reuse through both source providers.
-@pytest.mark.parametrize('local,damage', [
-    (False, 'entry'), (True, 'module'), (False, 'changed-module'),
-    (True, 'payload'), (False, 'legacy'), (True, 'invalid-manifest'),
-])
-def test_prepare_repairs_startup_cache(tmp_path, monkeypatch, local, damage):
+@pytest.mark.parametrize('local', [False, True], ids=['download', 'checkout'])
+def test_prepare_repairs_startup_cache(tmp_path, monkeypatch, local):
     wrapper_at(tmp_path, monkeypatch)
     original = local_checkout(tmp_path / 'fixture-source')
     monkeypatch.setattr(bootstrap, 'local_source', lambda: original if local else None)
@@ -523,24 +518,30 @@ def test_prepare_repairs_startup_cache(tmp_path, monkeypatch, local, damage):
         dest.write_bytes(archive.read_bytes())
     monkeypatch.setattr(bootstrap, 'download', download)
     prepared = bootstrap.prepare()
-    if damage == 'entry':
-        (prepared / 'installer').unlink()
-    elif damage == 'module':
-        (prepared / 'src/installer/installer_ui.py').unlink()
-    elif damage == 'changed-module':
-        (prepared / 'src/installer/installer_ui.py').write_text('# corrupt!\n')
-    elif damage == 'payload':
-        (prepared / 'src/offline/wallpapers/MacGoldenGate/metadata.json').write_text('{} damaged')
-    elif damage == 'legacy':
-        (prepared / '.golden-gate-startup.json').unlink()
-    else:
-        (prepared / '.golden-gate-startup.json').write_text('{bad json')
-    assert bootstrap.prepare() == prepared
-    assert (prepared / 'installer').read_bytes() == (original / 'installer').read_bytes()
-    assert (prepared / 'src/installer/installer_ui.py').read_bytes() == (original / 'src/installer/installer_ui.py').read_bytes()
-    assert bootstrap.prepared_startup_valid(prepared)
-    assert bootstrap.prepare() == prepared
-    assert len(calls) == (0 if local else 2)
+    defects = [
+        ('installer', None),
+        ('src/installer/installer_ui.py', None),
+        ('src/installer/installer_ui.py', b'# corrupt!'),
+        ('src/offline/wallpapers/MacGoldenGate/metadata.json', b'{} damaged'),
+        ('.golden-gate-startup.json', None),
+        ('.golden-gate-startup.json', b'{bad json'),
+    ]
+    for name, replacement in defects:
+        path = prepared / name
+        expected = path.read_bytes()
+        downloads = len(calls)
+        if replacement is None:
+            path.unlink()
+        else:
+            path.write_bytes(replacement)
+        assert bootstrap.prepare() == prepared, name
+        assert path.read_bytes() == expected, name
+        for entry in ("installer", "src/installer/installer_ui.py"):
+            assert (prepared / entry).read_bytes() == (original / entry).read_bytes(), (name, entry)
+        assert bootstrap.prepared_startup_valid(prepared), name
+        assert bootstrap.prepare() == prepared, name
+        assert len(calls) == downloads + (0 if local else 1), name
+    assert len(calls) == (0 if local else 1 + len(defects))
 
 
 @pytest.mark.parametrize('active', ['lease', 'cwd', 'unknown'])
