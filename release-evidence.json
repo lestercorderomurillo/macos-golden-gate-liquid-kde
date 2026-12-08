@@ -1,27 +1,23 @@
 {
-  "version": "0.106.8",
+  "version": "0.106.9",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Fix Control Center flicker during partial repaints, rebuild glass and rounded corners when the KWin SDK changes, preserve installer proxy settings, expire completed download banners and show the active network connection.",
+  "scope": "Restore desktop calendar choices, recover interrupted OLED care installs, honor the Dock Settings preference and reduce helper memory use.",
   "checks": [
     {
-      "command": "Golden Gate wrapper, local updates, archive and release workflow suites: 69 passed",
+      "command": "Golden Gate wrapper, archive, local update and release workflow tests passed.",
       "result": "passed"
     },
     {
-      "command": "Rehearse v0.106.7 installer discovery and fast-forward with a local v0.106.8 test release",
+      "command": "Staged the tagged Tahoe source and checked its independently reproduced archive against the published SHA-256.",
       "result": "passed"
     },
     {
-      "command": "Verify Golden Gate staged fixes, wallpaper and launcher preset",
-      "result": "passed"
-    },
-    {
-      "command": "Verify public Tahoe tag, source asset digest and independent source archive SHA-256",
+      "command": "Previous v0.106.8 installer discovered and fast-forwarded to the isolated v0.106.9 candidate using fixture release metadata and Git transport.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer approved the fixes-only recommended release and Ethernet indicator on 2026-12-08.",
-  "coverage_limits": "Upgrade rehearsal used a local release index. Shared compositor validation on KDE neon Wayland with Mesa llvmpipe, without RTX 4060 hardware.",
-  "source_sha256": "486cb560ec16c3cbbc61c900059bd4e2fbae6dcb36cf8e156598ed0f67b874f2"
+  "approval": "Maintainer requested a recommended release of Tahoe PRs #196, #197, #202 and #208.",
+  "coverage_limits": "Focused checks include native offscreen settings routing. Live Plasma behavior was reported by the PR authors. The prepublication source upgrade used a local release fixture.",
+  "source_sha256": "12ba6399834247f5dae5be0f9a5203a493b29507bfdd596700dc98132d8a91d8"
 }
