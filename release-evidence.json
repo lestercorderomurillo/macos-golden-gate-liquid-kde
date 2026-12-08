@@ -1,27 +1,23 @@
 {
-  "version": "0.106.0",
+  "version": "0.106.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Combined Golden Gate release with edition defaults, per-version update summaries and the shared Tahoe v0.106.0 desktop.",
+  "scope": "Deliver the approved shared Spotlight, Applications and Siri centering correction with the Golden Gate defaults.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests",
+      "command": "python -m pytest -q -p no:cacheprovider tests",
       "result": "passed"
     },
     {
-      "command": "./installer --prepare using the published Tahoe pin, no sibling source and update discovery disabled; verified staged version, ready marker and edition defaults.",
+      "command": "Verified published Tahoe tag, release metadata and downloaded archive SHA-256.",
       "result": "passed"
     },
     {
-      "command": "Verified published Tahoe tag, source metadata digest and full downloaded archive SHA-256.",
-      "result": "passed"
-    },
-    {
-      "command": "KDE neon Wayland VM, Qt 6.11.1: General to Software Update, twelve fixture summaries and clearing the list in both editions.",
+      "command": "Verified the shared Search or Ask entry point and Applications in the 4K KDE neon VM.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested the combined next 0.x recommended release for both editions after reviewing the Software Update preview.",
-  "coverage_limits": "Archive staging used the published source. The interactive Settings exercise used sample update records. Physical display hotplug, a real KWin package upgrade and a complete X11 installation were not repeated.",
-  "source_sha256": "5afcc2f17ee1ff67e999e37b0d432181d743e9175366b63cd079fac782fe88ac"
+  "approval": "Maintainer approved the displayed 4K candidate at both launcher scales for paired publication.",
+  "coverage_limits": "Wrapper tests and archive verification complement the shared KDE neon 4K Wayland preview. Physical monitor hotplug and online Siri answers were not tested.",
+  "source_sha256": "b4fc71b35f25855b2309b6a2801402635f1d565f39563d61e944a9411e27aa38"
 }
