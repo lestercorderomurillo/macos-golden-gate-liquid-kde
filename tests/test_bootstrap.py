@@ -59,16 +59,21 @@ def test_extract_rejects_unsafe_members(tmp_path, member):
     assert not (tmp_path / "escape").exists()
 
 
-@pytest.mark.parametrize('version', [None, '0.72.0'])
-def test_download_checks_digest(tmp_path, monkeypatch, version):
-    monkeypatch.setattr(bootstrap.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(b"archive"))
-    pin = {"commit": "a" * 40, "sha256": "0" * 64}
-    if version is not None:
-        pin['version'] = version
-    with pytest.raises(ValueError, match="checksum"):
-        bootstrap.download(pin, tmp_path / "download")
-    pin["sha256"] = hashlib.sha256(b"archive").hexdigest()
-    bootstrap.download(pin, tmp_path / "download")
+def test_download_enforces_checksums_for_legacy_and_versioned_pins(tmp_path, monkeypatch):
+    data = b"archive"
+    monkeypatch.setattr(bootstrap.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(data))
+    destination = tmp_path / "download"
+    for metadata in ({"commit": "a" * 40}, {"commit": "a" * 40, "version": "0.72.0"}):
+        if "version" in metadata:
+            bootstrap.download(metadata, destination)
+            assert destination.read_bytes() == data
+        else:
+            with pytest.raises(ValueError, match="checksum"):
+                bootstrap.download(metadata, destination)
+        with pytest.raises(ValueError, match="checksum"):
+            bootstrap.download(dict(metadata, sha256="0" * 64), destination)
+        bootstrap.download(dict(metadata, sha256=hashlib.sha256(data).hexdigest()), destination)
+        assert destination.read_bytes() == data, metadata
 
 
 def test_unpublished_pin_fails_before_download(tmp_path, monkeypatch):
@@ -231,13 +236,6 @@ def test_disabled_updates_install_the_verified_pin(tmp_path, monkeypatch, disabl
     monkeypatch.setattr(bootstrap, "download", download)
     bootstrap.prepare()
     assert calls == [json.loads((root / "upstream.json").read_text())]
-
-
-def test_release_download_is_checked_by_version_not_pin_digest(tmp_path, monkeypatch):
-    monkeypatch.setattr(bootstrap.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(b"archive"))
-    bootstrap.download({"commit": "a" * 40, "version": "0.60.0"}, tmp_path / "download")
-    with pytest.raises(ValueError, match="checksum"):
-        bootstrap.download({"commit": "a" * 40}, tmp_path / "download")
 
 
 def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
@@ -544,39 +542,41 @@ def test_prepare_repairs_startup_cache(tmp_path, monkeypatch, local):
     assert len(calls) == (0 if local else 1 + len(defects))
 
 
-@pytest.mark.parametrize('active', ['lease', 'cwd', 'unknown'])
-def test_repair_preserves_running_cache(tmp_path, monkeypatch, active):
+def test_repair_waits_for_inactive_cache_and_survives_staging_failure(tmp_path, monkeypatch):
     import os
     wrapper_at(tmp_path, monkeypatch)
     local_checkout(tmp_path / 'macos-tahoe-liquid-kde')
     prepared = bootstrap.prepare()
-    fd = bootstrap.lease_prepared(prepared) if active == 'lease' else None
-    if active != 'lease':
-        monkeypatch.setattr(bootstrap, 'active_prepared', lambda cache: {prepared} if active == 'cwd' else None)
     (prepared / 'installer').unlink()
-    try:
+    ready = prepared / '.golden-gate-ready'
+    original = ready.read_bytes()
+
+    def assert_repair_blocked():
         with pytest.raises(ValueError, match='Close running'):
             bootstrap.prepare()
-        assert (prepared / '.golden-gate-ready').is_file()
+        assert ready.read_bytes() == original
         assert not (prepared / 'installer').exists()
+
+    fd = bootstrap.lease_prepared(prepared)
+    try:
+        assert_repair_blocked()
     finally:
-        if fd is not None:
-            os.close(fd)
+        os.close(fd)
+    for detected in ({prepared}, None):
+        with monkeypatch.context() as patch:
+            patch.setattr(bootstrap, 'active_prepared', lambda cache: detected)
+            assert_repair_blocked()
 
-
-def test_failed_repair_preserves_previous_cache(tmp_path, monkeypatch):
-    wrapper_at(tmp_path, monkeypatch)
-    local_checkout(tmp_path / 'macos-tahoe-liquid-kde')
-    prepared = bootstrap.prepare()
-    (prepared / 'installer').unlink()
-    original = (prepared / '.golden-gate-ready').read_bytes()
     def fail(*args):
         raise OSError('staging failed')
-    monkeypatch.setattr(bootstrap, 'apply_defaults', fail)
-    with pytest.raises(OSError, match='staging failed'):
-        bootstrap.prepare()
-    assert (prepared / '.golden-gate-ready').read_bytes() == original
+    with monkeypatch.context() as patch:
+        patch.setattr(bootstrap, 'apply_defaults', fail)
+        with pytest.raises(OSError, match='staging failed'):
+            bootstrap.prepare()
+    assert ready.read_bytes() == original
     assert (prepared / 'src/installer/installer_ui.py').exists()
+    assert bootstrap.prepare() == prepared
+    assert bootstrap.prepared_startup_valid(prepared)
 
 
 @pytest.mark.parametrize("latest,available,reachable", [
