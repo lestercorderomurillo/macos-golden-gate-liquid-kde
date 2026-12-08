@@ -250,7 +250,7 @@ def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
     endpoint = f"{bootstrap.TAHOE_REPOSITORY}/releases?per_page=100&page="
     unmarked = release("v0.87.0", name="v0.87.0")
     replies = {
-        endpoint + "1": json.dumps([unmarked] * 99 + [release("v0.86.9", name="v0.86.9 (LTS)")]).encode(),
+        endpoint + "1": json.dumps([unmarked] * 99 + [release("v0.86.9", name="v0.86.9 (LTS)", body="Update summary: Older note")]).encode(),
         endpoint + "2": json.dumps([release("v0.86.10"), release("v0.88.0", draft=True),
                                     release("v0.90.0rc1", prerelease=True), release("v0.89.0", prerelease=True, name="v0.89.0")]).encode(),
         f"{bootstrap.TAHOE_REPOSITORY}/commits/v0.86.10": b"c" * 40 + b"\n",
@@ -265,6 +265,7 @@ def test_latest_tahoe_resolves_the_release_commit(monkeypatch, tmp_path):
     details = {}
     assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY, channel="recommended", details=details) == "v0.86.10"
     assert details["versions"] == ["0.86.9", "0.86.10"]
+    assert details["summaries"] == {"0.86.9": "Older note", "0.86.10": ""}
     replies[endpoint + "2"] = json.dumps([release("v0.89.0", prerelease=True), release("v0.89.1")]).encode()
     assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) == "v0.89.1"
     preference.write_text("lts\n")

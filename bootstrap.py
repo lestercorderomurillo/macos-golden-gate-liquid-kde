@@ -204,14 +204,16 @@ def latest_release(repository: str, *, details: dict | None = None, channel: str
                         and release.get("name") in {f"{tag} (Recommended)", f"{tag} (LTS)"}))):
                 if details is not None:
                     details.setdefault("versions", []).append(tag[1:])
+                    body = release.get("body") or ""
+                    first_line = body.splitlines()[0] if isinstance(body, str) and body else ""
+                    summary = (first_line.removeprefix("Update summary: ").strip()[:320]
+                               if first_line.startswith("Update summary: ") else "")
+                    details.setdefault("summaries", {})[tag[1:]] = summary
                 if _version(tag) <= _version(best):
                     continue
                 best = tag
                 if details is not None:
-                    body = release.get("body") or ""
-                    first_line = body.splitlines()[0] if isinstance(body, str) and body else ""
-                    details["description"] = (first_line.removeprefix("Update summary: ").strip()[:320]
-                                              if first_line.startswith("Update summary: ") else "")
+                    details["description"] = summary
         if len(releases) < 100:
             return best
         page += 1
