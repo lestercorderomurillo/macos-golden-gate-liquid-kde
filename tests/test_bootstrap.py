@@ -255,23 +255,16 @@ def test_release_query_recovers_from_an_interrupted_response(monkeypatch):
     assert bootstrap.latest_release(bootstrap.TAHOE_REPOSITORY) is None
 
 
-def test_rate_limited_check_uses_existing_login_or_reports_quota(monkeypatch):
+def test_rate_limited_check_reports_quota_without_using_credentials(monkeypatch):
     import urllib.error
 
     def limited(request, timeout):
         raise urllib.error.HTTPError(request.full_url, 403, "Forbidden",
                                      {"X-RateLimit-Remaining": "0"}, None)
 
-    def logged_in(args, **kwargs):
-        assert args[:4] == ["gh", "api", "--hostname", "github.com"]
-        assert args[-1].startswith("/repos/" + bootstrap.GOLDEN_GATE_REPOSITORY + "/releases?")
-        return subprocess.CompletedProcess(args, 0, stdout=b"[]")
-
     monkeypatch.setattr(bootstrap.urllib.request, "urlopen", limited)
-    monkeypatch.setattr(bootstrap.shutil, "which", lambda name: "/usr/bin/gh")
-    monkeypatch.setattr(subprocess, "run", logged_in)
-    assert bootstrap.latest_release(bootstrap.GOLDEN_GATE_REPOSITORY) == ""
-    monkeypatch.setattr(bootstrap.shutil, "which", lambda name: None)
+    monkeypatch.setattr(bootstrap.shutil, "which", lambda name: pytest.fail("lookup of external client"))
+    monkeypatch.setattr(subprocess, "run", lambda *args, **kw: pytest.fail("external credential access"))
     details = {}
     assert bootstrap.latest_release(bootstrap.GOLDEN_GATE_REPOSITORY, details=details) is None
     assert "rate limit" in details["error"]
