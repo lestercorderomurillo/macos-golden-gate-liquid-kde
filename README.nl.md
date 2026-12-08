@@ -75,7 +75,7 @@ Dit project past het uiterlijk en het gevoel van uw KDE-desktop op Linux aan. He
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6215ac2aeeea.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-cbf69b8e0ada.gif" alt="Dock" width="1000">
 </p>
 
 <br>

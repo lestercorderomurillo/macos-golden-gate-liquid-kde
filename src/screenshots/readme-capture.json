@@ -4333,10 +4333,10 @@
   },
   "dock_settings_animation": {
     "edition": "golden-gate",
-    "source_commit": "d59bbfdff33d9a3caba4a6257c8572fd81075631",
+    "source_commit": "4a592dd2eca6e7f1c26207e0e8c67a791abbe055",
     "plasma": "plasmashell 6.8.1",
-    "filename": "golden-gate-dock-settings-6215ac2aeeea.gif",
-    "sha256": "6215ac2aeeea47fadc56a5da3cc7929f13c2c4864d3cca605f438180af482e65",
+    "filename": "golden-gate-dock-settings-cbf69b8e0ada.gif",
+    "sha256": "cbf69b8e0adab1eb06e296d564a57b76a3bfbb5d0433ff51a14f3910e66d2b86",
     "initial": {
       "appearance": "light",
       "mode": "light",
@@ -4356,91 +4356,101 @@
         "value": "dark",
         "mode": "dark",
         "color": "blue",
-        "click": 1.9222671030001948,
-        "held_until": 9.721290612000303
+        "click": 0.5570806659998198,
+        "held_until": 17.468901783999172,
+        "playback_click_seconds": 1.54
       },
       {
         "key": "color",
         "value": "purple",
         "mode": "dark",
         "color": "purple",
-        "click": 10.323838882999553,
-        "held_until": 15.578152415000659
+        "click": 17.46892700099852,
+        "held_until": 39.86948754200057,
+        "playback_click_seconds": 8.26
       },
       {
         "key": "color",
         "value": "pink",
         "mode": "dark",
         "color": "pink",
-        "click": 16.242363821000254,
-        "held_until": 21.46818655500101
+        "click": 39.869510515,
+        "held_until": 67.20353636099753,
+        "playback_click_seconds": 12.99
       },
       {
         "key": "color",
         "value": "red",
         "mode": "dark",
         "color": "red",
-        "click": 22.03958083100042,
-        "held_until": 27.2716276379997
+        "click": 67.20355897300033,
+        "held_until": 90.65680575499937,
+        "playback_click_seconds": 17.63
       },
       {
         "key": "color",
         "value": "orange",
         "mode": "dark",
         "color": "orange",
-        "click": 27.857381043000714,
-        "held_until": 33.03762415500023
+        "click": 90.65682759599804,
+        "held_until": 120.20891394799764,
+        "playback_click_seconds": 22.29
       },
       {
         "key": "color",
         "value": "yellow",
         "mode": "dark",
         "color": "yellow",
-        "click": 33.65062192299956,
-        "held_until": 38.90004836600019
+        "click": 120.20893832299771,
+        "held_until": 142.04484086699813,
+        "playback_click_seconds": 26.92
       },
       {
         "key": "color",
         "value": "green",
         "mode": "dark",
         "color": "green",
-        "click": 39.51653879600053,
-        "held_until": 44.68623773000036
+        "click": 142.04486069400082,
+        "held_until": 164.68413373699877,
+        "playback_click_seconds": 31.61
       },
       {
         "key": "color",
         "value": "gray",
         "mode": "dark",
         "color": "gray",
-        "click": 45.291802318999544,
-        "held_until": 50.50133878300039
+        "click": 164.68415587799973,
+        "held_until": 194.9249322600008,
+        "playback_click_seconds": 36.23
       },
       {
         "key": "color",
         "value": "blue",
         "mode": "dark",
         "color": "blue",
-        "click": 51.09939894400122,
-        "held_until": 56.35092879500007
+        "click": 194.9249951879974,
+        "held_until": 224.84442779500023,
+        "playback_click_seconds": 40.88
       },
       {
         "key": "appearance",
         "value": "light",
         "mode": "light",
         "color": "blue",
-        "click": 56.983063986999696,
-        "held_until": 65.08697247599957
+        "click": 224.84473273500043,
+        "held_until": 243.8804188510003,
+        "playback_click_seconds": 45.59
       }
     ],
     "playback_speed": 1.25,
-    "playback_seconds": 53.48999999999996,
-    "frames": 177,
+    "playback_seconds": 53.49,
+    "frames": 85,
     "loop_seam_rgb_mean_error": [
-      0.0,
-      0.0,
-      0.0
+      0.04032356564776855,
+      0.04049296896573698,
+      0.04046508910933152
     ],
-    "path": "previews/golden-gate-dock-settings-6215ac2aeeea.gif",
+    "path": "previews/golden-gate-dock-settings-cbf69b8e0ada.gif",
     "baseline": {
       "path": "previews/golden-gate-dock-baseline-2c0e9819d603.png",
       "sha256": "2c0e9819d6037236c773ed105a367023057d717b0f129851e23f46c1cc4914b7",
@@ -4450,9 +4460,12 @@
       ],
       "archive_tag": "v0.103.0"
     },
-    "vm_image_sha256": "74004cc15d7180e9b23c93a2c097824853375651b0984f68d9e940c45d461703",
-    "golden_gate_wrapper_commit": "15a796bfe981220209e3c8f2135b96be3d0619b1",
-    "version": "v0.105.0",
-    "cursor": "KWin software cursor in guest framebuffer; client cursor overlay disabled"
+    "vm_image_sha256": "6a1e482532df2284c98488e2da04a5d66ed0216a1b1b9d4b61dc59f6573d8bf5",
+    "golden_gate_wrapper_commit": "b857519a48b4b825628013131b65a8fe6562703",
+    "version": "v0.106.11",
+    "cursor": "Guest pointer input over the local QEMU VNC connection.",
+    "edit": "Retained the existing ten-step sequence and matched the previous GIF timing by shortening idle holds.",
+    "capture_environment": "KDE neon Plasma 6.8.1 Wayland at 3840×2160, 2× scale. Both candidate native Dock modules rebuilt and installed over a prepared Golden Gate desktop.",
+    "baseline_note": "The v0.103.0 atlas is a historical reference preceding the approved Golden Gate Dock change."
   }
 }

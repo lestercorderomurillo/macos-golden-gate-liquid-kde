@@ -6,6 +6,7 @@ hash recorded in [upstream.json](upstream.json). The copyright and license
 notices of that exact source remain applicable; this wrapper does not replace
 them or claim ownership of the upstream components.
 
+- The Golden Gate Dock uses [Finder (Golden Gate) by appmaker](https://macosicons.com/icon/finder-golden-gate-QBpqXA0Dmz). The shared source records the original ICNS and the adapted colors and materials.
 - Preserve the downloaded source's `LICENSE`, component license files, and
   copyright/SPDX headers. The [Tahoe notice index](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/main/THIRD_PARTY_NOTICES.md)
   is a navigation aid; check the actual pinned source when redistributing.

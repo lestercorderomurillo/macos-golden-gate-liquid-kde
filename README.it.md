@@ -75,7 +75,7 @@ Questo progetto personalizza l'aspetto e la sensazione del desktop KDE su Linux.
 </p>
 
 <p align="center">
-  <img src="src/screenshots/previews/golden-gate-dock-settings-6215ac2aeeea.gif" alt="Dock" width="1000">
+  <img src="src/screenshots/previews/golden-gate-dock-settings-cbf69b8e0ada.gif" alt="Dock" width="1000">
 </p>
 
 <br>
