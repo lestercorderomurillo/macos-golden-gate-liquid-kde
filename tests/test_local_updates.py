@@ -119,11 +119,11 @@ def test_update_preserves_ignored_local_files_on_new_tracked_paths(release_pair,
 # checkout decision, including deletion of a required file from a sibling.
 @pytest.mark.parametrize('target,state', [
     ('wrapper', 'clean'), ('sibling', 'clean'), ('wrapper', 'modified'), ('wrapper', 'edited-version'),
-    ('sibling', 'staged'), ('wrapper', 'untracked'), ('sibling', 'deleted'),
+    ('sibling', 'staged'), ('wrapper', 'untracked'), ('sibling', 'untracked'), ('sibling', 'deleted'),
     ('wrapper', 'local-commit'), ('wrapper', 'equal'), ('sibling', 'newer'),
     ('wrapper', 'offline'), ('wrapper', 'mismatch'), ('sibling', 'fetch-failed'),
 ])
-def test_update_preserves_testing_and_only_advances_verified_versions(release_pair, monkeypatch,
+def test_update_preserves_testing_and_only_advances_verified_versions(release_pair, monkeypatch, capsys,
                                                                     target, state):
     wrapper, sibling, remote, old, new, fetches, restarts = release_pair
     root = wrapper if target == 'wrapper' else sibling
@@ -134,7 +134,8 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
     elif state == 'edited-version':
         (root / 'VERSION').write_text('10.0.0\n')
     elif state == 'untracked':
-        (root / 'experiment.py').write_text('# local test\n')
+        for index in range(12):
+            (root / f'local-{index:02}.txt').write_text('unfinished work')
         git(root, 'config', 'status.showUntrackedFiles', 'no')
     elif state == 'deleted':
         (root / 'src/scripts/launcher_defaults.py').unlink()
@@ -159,7 +160,14 @@ def test_update_preserves_testing_and_only_advances_verified_versions(release_pa
         if target == 'wrapper':
             bootstrap.update_wrapper('install', ['--dark'])
         else:
-            bootstrap.update_local_source('installer', [])
+            updated = bootstrap.update_local_source('installer', [])
+            if state == 'deleted':
+                assert updated
+                assert (bootstrap.local_source() / 'src/scripts/launcher_defaults.py').is_file()
+    if state == 'untracked':
+        output = capsys.readouterr().out
+        assert 'Updated ' in output
+        assert 'local-00.txt' not in output
     if state == 'clean':
         assert git(root, 'rev-parse', 'HEAD') == new
         assert (root / 'VERSION').read_text().strip() == '0.61.10'
@@ -258,34 +266,6 @@ def test_installer_launch_updates_both_then_stages_new_source(release_pair, monk
     assert (staged / 'VERSION').read_text().strip() == '0.61.10'
     assert json.loads((staged / 'src/scripts/defaults.json').read_text())['wallpaper'] == 'MacGoldenGate'
     assert json.loads((sibling / 'src/scripts/defaults.json').read_text())['wallpaper'] == 'MacTahoe'
-
-
-def test_incomplete_sibling_can_update_without_restoring_deleted_files(release_pair):
-    sibling = release_pair[1]
-    path = 'src/scripts/launcher_defaults.py'
-    (sibling / path).unlink()
-    assert bootstrap.update_local_source('installer', [])
-    assert (bootstrap.local_source() / path).is_file()
-    assert not (sibling / path).exists()
-
-
-@pytest.mark.parametrize('target', ['wrapper', 'sibling'])
-def test_installer_update_handles_untracked_files_without_listing_them(release_pair, target, capsys):
-    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
-    root = wrapper if target == 'wrapper' else sibling
-    for index in range(12):
-        (root / f'local-{index:02}.txt').write_text('unfinished work')
-    git(root, 'config', 'status.showUntrackedFiles', 'no')
-    if target == 'wrapper':
-        bootstrap.update_wrapper('installer', [])
-    else:
-        bootstrap.update_local_source('installer', [])
-    output = capsys.readouterr().out
-    assert 'Updated ' in output
-    assert 'local-00.txt' not in output
-    assert git(root, 'rev-parse', 'HEAD') == old
-    assert (root / 'local-00.txt').read_text() == 'unfinished work'
-    assert git(root / 'build/installer-release', 'rev-parse', 'HEAD') == new
 
 
 def test_installer_launch_stages_release_alongside_local_work(release_pair, monkeypatch):
