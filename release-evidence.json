@@ -1,23 +1,19 @@
 {
-  "version": "0.106.1",
+  "version": "0.106.2",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Deliver the approved shared Spotlight, Applications and Siri centering correction with the Golden Gate defaults.",
+  "scope": "Keep Dock Apps independent of menu-bar Siri; scale the Dock and launcher per output.",
   "checks": [
     {
       "command": "python -m pytest -q -p no:cacheprovider tests",
       "result": "passed"
     },
     {
-      "command": "Verified published Tahoe tag, release metadata and downloaded archive SHA-256.",
-      "result": "passed"
-    },
-    {
-      "command": "Verified the shared Search or Ask entry point and Applications in the 4K KDE neon VM.",
+      "command": "Verified published Tahoe tag and downloaded archive digest.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer approved the displayed 4K candidate at both launcher scales for paired publication.",
-  "coverage_limits": "Wrapper tests and archive verification complement the shared KDE neon 4K Wayland preview. Physical monitor hotplug and online Siri answers were not tested.",
-  "source_sha256": "b4fc71b35f25855b2309b6a2801402635f1d565f39563d61e944a9411e27aa38"
+  "approval": "Maintainer requested immediate recommended promotion for both editions.",
+  "coverage_limits": "Physical dual-monitor Plasma Wayland validation; isolated Apps activation in both editions with Siri enabled. Online Siri answers were not tested.",
+  "source_sha256": "66b8e03318de7dcc100ec320792b444f74ca6e709655b7802fb375d51f14c4c5"
 }
