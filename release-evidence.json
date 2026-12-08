@@ -1,19 +1,19 @@
 {
-  "version": "0.106.6",
+  "version": "0.106.7",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Remove automatic use of GitHub CLI credentials from public update checks; preserve the visible failure and retry time.",
+  "scope": "Fix desktop-wide Acrylic Glass blur from transparent fullscreen overlays while preserving bounded clock and panel blur.",
   "checks": [
     {
-      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_bootstrap.py::test_rate_limited_check_reports_quota_without_using_credentials",
+      "command": "Verify published Tahoe tag, source manifest asset SHA-256 and archive pin via verify_upstream_release.py",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag and source archive checksum.",
+      "command": "Shared Acrylic Glass regression and live Wayland pixel comparison at pinned Tahoe commit",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "Maintainer asked to fix the published updater and remove credential use.",
-  "coverage_limits": "Focused rate-limit and release-query checks. Previous-version upgrade verified separately after publication.",
-  "source_sha256": "d0af5ee4eacc73dc31c3436df2b1728761ed37b3b5aefc1d7ca76e5b9f8613d5"
+  "approval": "Maintainer requested immediate release of the previewed fix if the previous version reproduced the problem. Confirmed on v0.106.6.",
+  "coverage_limits": "Isolated KWin 6.7.4 Wayland overlay probe. X11 plugin compiled. Exact Fedora widget was unavailable.",
+  "source_sha256": "bb3de51607e019864a3e74055cf36863945eea30c417d3344331afcb778220e7"
 }
