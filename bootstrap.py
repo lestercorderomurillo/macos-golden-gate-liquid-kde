@@ -201,7 +201,11 @@ def latest_release(repository: str, *, details: dict | None = None, channel: str
             if (isinstance(tag, str) and re.fullmatch(r"v\d+\.\d+\.\d+", tag)
                     and release.get("draft") is False and isinstance(release.get("prerelease"), bool)
                     and (experimental or (release["prerelease"] is False
-                        and release.get("name") in {f"{tag} (Recommended)", f"{tag} (LTS)"})) and _version(tag) > _version(best)):
+                        and release.get("name") in {f"{tag} (Recommended)", f"{tag} (LTS)"}))):
+                if details is not None:
+                    details.setdefault("versions", []).append(tag[1:])
+                if _version(tag) <= _version(best):
+                    continue
                 best = tag
                 if details is not None:
                     body = release.get("body") or ""
