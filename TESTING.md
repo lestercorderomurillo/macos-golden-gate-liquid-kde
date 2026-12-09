@@ -8,6 +8,10 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended v0.106.12 source update
+
+On 2026-12-09, an isolated Golden Gate checkout at v0.106.11 discovered v0.106.12 through the public recommended channel using `./installer --check-update`. Running `./installer --update` fast-forwarded to the published tag (`6268e2896f9b`), and the next check reported v0.106.12 current. This exercised the installer source update. Desktop validation covered the Dock on Wayland. The reporter’s displaced second outline could not be reproduced.
+
 ## Recommended 0.106.11 Golden Gate Dock
 
 The maintainer approved the Golden Gate Finder in 20 combinations of material and appearance on a KDE neon Plasma 6.8.1 Wayland guest. Both native Dock modules were rebuilt. The README demonstration follows the same ten Settings actions as the previous animation and runs for 53.49 seconds. Each action was checked against the saved Settings state. The source upgrade rehearsal exercised the v0.106.10 installer's normal check and apply commands in isolated checkouts. Desktop coverage was limited to the prepared neon guest.
