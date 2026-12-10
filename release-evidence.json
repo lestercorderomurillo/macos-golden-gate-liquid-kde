@@ -1,23 +1,19 @@
 {
-  "version": "0.106.12",
+  "version": "0.106.13",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Keep the themed floating Dock clear of maximized windows while preserving native visibility choices. On Wayland reserve the floating margin with Always Visible.",
+  "scope": "Recognize the task manager Dock during panel repair and screen switching, and restore the rounded bottom outline on the attached Dock while preserving floating clearance.",
   "checks": [
     {
-      "command": "v0.106.11 ./installer --check-update and --update fast-forwarded to the isolated v0.106.12 release candidate and subsequent discovery reported current.",
+      "command": "The previous recommended installer discovered, applied and rechecked the isolated v0.106.13 source candidate using local release metadata and Git transport.",
       "result": "passed"
     },
     {
-      "command": "Three Golden Gate bootstrap staging cases passed on the release base.",
-      "result": "passed"
-    },
-    {
-      "command": "Verified the published Tahoe workflow source record, release tag, evidence checker and independently downloaded source archive SHA-256.",
+      "command": "Verified the published Tahoe release tag, source asset and independently downloaded archive digest.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested a recommended release after reviewing the reported result and being shown the before-and-after Dock candidate ab269536.",
-  "coverage_limits": "Plasma 6.7.4 isolated CachyOS Wayland sessions and a single-output Golden Gate KDE neon Plasma 6.8.1 Wayland VM. The displaced second outline in the original report was not reproduced. X11 and physical hotplug were outside these runs. The upgrade rehearsal covered installer source updates with local release metadata and Git transport.",
-  "source_sha256": "3094db5438d50466af9badc04df47cac02bc989b15e4a1afd79a0d6a55e97c98"
+  "approval": "The maintainer reviewed the before/after corner comparison and the two-output repair result and explicitly approved releasing only these two fixes on the recommended channel.",
+  "coverage_limits": "Isolated KDE neon, Plasma and KWin 6.8.1 on Wayland. Screen disconnect/reconnect used virtual DRM outputs. Rendering used VirGL with a maximized window at 2x scale. No physical display or X11 coverage. Upgrade rehearsal covered installer source updates.",
+  "source_sha256": "8a195cb8bc1238449494dd0dfe69897745fe83a4d1ecd9652daff48c8b2c99cd"
 }
