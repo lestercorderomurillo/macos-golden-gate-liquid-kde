@@ -8,6 +8,10 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended v0.106.13 source update
+
+On 2026-12-10, an isolated Golden Gate v0.106.12 checkout discovered v0.106.13 with `./installer --check-update` on the public recommended channel. Running `./installer --update` advanced it to tagged commit `d6708bae33f7`; the next check reported it current. The pin matches the independently downloaded Tahoe archive for `f9ac7386068f`. Three focused bootstrap tests passed. The shared Dock qualification on Plasma 6.8.1 Wayland is recorded in Tahoe's TESTING.md.
+
 ## Recommended v0.106.12 source update
 
 On 2026-12-09, an isolated Golden Gate checkout at v0.106.11 discovered v0.106.12 through the public recommended channel using `./installer --check-update`. Running `./installer --update` fast-forwarded to the published tag (`6268e2896f9b`), and the next check reported v0.106.12 current. This exercised the installer source update. Desktop validation covered the Dock on Wayland. The reporter’s displaced second outline could not be reproduced.
