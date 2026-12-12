@@ -1,19 +1,19 @@
 {
-  "version": "0.106.13",
+  "version": "0.107.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Recognize the task manager Dock during panel repair and screen switching, and restore the rounded bottom outline on the attached Dock while preserving floating clearance.",
+  "scope": "The Dock magnifies nearby icons as you move the pointer and respects your Apps icon and theme. Downloads labels look smoother. The battery menu shows Energy Mode, charge status and time remaining, and the charging bolt updates when you plug in.",
   "checks": [
     {
-      "command": "The previous recommended installer discovered, applied and rechecked the isolated v0.106.13 source candidate using local release metadata and Git transport.",
+      "command": "The v0.106.13 installer discovered, applied and rechecked the v0.107.0 experimental source candidate in a disposable clone with local release metadata and Git fetch transport.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe release tag, source asset and independently downloaded archive digest.",
+      "command": "Verified the published Tahoe tag, version, release manifest and independently downloaded source archive against the Golden Gate pin.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer reviewed the before/after corner comparison and the two-output repair result and explicitly approved releasing only these two fixes on the recommended channel.",
-  "coverage_limits": "Isolated KDE neon, Plasma and KWin 6.8.1 on Wayland. Screen disconnect/reconnect used virtual DRM outputs. Rendering used VirGL with a maximized window at 2x scale. No physical display or X11 coverage. Upgrade rehearsal covered installer source updates.",
-  "source_sha256": "8a195cb8bc1238449494dd0dfe69897745fe83a4d1ecd9652daff48c8b2c99cd"
+  "approval": "After reviewing the integrated previews and corrected Apps icon comparison, the maintainer explicitly requested experimental publication of this candidate.",
+  "coverage_limits": "Source updates only. Shared desktop checks used Tahoe on Wayland with simulated battery states. No full desktop installation, physical battery, X11 or separate Golden Gate desktop test. QEMU crashed during shutdown after icon captures. The final Plasma metadata binding was checked separately in Qt QML.",
+  "source_sha256": "f23fe45f1fba6b4ae86168071bc445a42d5232dfc00b6841176bfe226467c0d9"
 }
