@@ -8,6 +8,10 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.107.0 source update
+
+On 2026-12-12, an isolated v0.106.13 installer first exercised the candidate with local release metadata and Git transport. After publication, a fresh v0.106.13 checkout discovered v0.107.0 on the public experimental channel with `./installer --check-update`. Running `./installer --update` advanced the checkout to the tagged commit `ebf50d5a7982`. VERSION matched and a second check reported it current. This covered the installer source update. The Golden Gate pin matched Tahoe's published manifest and the independently downloaded archive. Three focused bootstrap tests passed. Desktop testing used the shared Tahoe sources.
+
 ## Recommended v0.106.13 source update
 
 On 2026-12-10, an isolated Golden Gate v0.106.12 checkout discovered v0.106.13 with `./installer --check-update` on the public recommended channel. Running `./installer --update` advanced it to tagged commit `d6708bae33f7`; the next check reported it current. The pin matches the independently downloaded Tahoe archive for `f9ac7386068f`. Three focused bootstrap tests passed. The shared Dock qualification on Plasma 6.8.1 Wayland is recorded in Tahoe's TESTING.md.
