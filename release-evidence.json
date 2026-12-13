@@ -1,19 +1,19 @@
 {
-  "version": "0.106.13",
+  "version": "0.106.14",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Recognize the task manager Dock during panel repair and screen switching, and restore the rounded bottom outline on the attached Dock while preserving floating clearance.",
+  "scope": "Keep application captions readable when smaller launcher icons are selected (#219).",
   "checks": [
     {
-      "command": "The previous recommended installer discovered, applied and rechecked the isolated v0.106.13 source candidate using local release metadata and Git transport.",
+      "command": "An isolated v0.106.13 installer discovered, applied and rechecked the v0.106.14 source candidate using local metadata and Git transport.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe release tag, source asset and independently downloaded archive digest.",
+      "command": "Verified the published Tahoe tag, version, source manifest and archive SHA-256.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer reviewed the before/after corner comparison and the two-output repair result and explicitly approved releasing only these two fixes on the recommended channel.",
-  "coverage_limits": "Isolated KDE neon, Plasma and KWin 6.8.1 on Wayland. Screen disconnect/reconnect used virtual DRM outputs. Rendering used VirGL with a maximized window at 2x scale. No physical display or X11 coverage. Upgrade rehearsal covered installer source updates.",
-  "source_sha256": "8a195cb8bc1238449494dd0dfe69897745fe83a4d1ecd9652daff48c8b2c99cd"
+  "approval": "The maintainer requested recommended publication after the launcher preview.",
+  "coverage_limits": "Source upgrade only. The shared launcher was exercised on Tahoe in an isolated X11 viewer. No separate Golden Gate desktop, Wayland or reporter environment check.",
+  "source_sha256": "5cca6893304346e40e977307fbb7e5ef5214d96d369cfc4f180f206c7d3e347b"
 }
