@@ -1,19 +1,23 @@
 {
-  "version": "0.107.0",
+  "version": "0.108.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "The Dock magnifies nearby icons as you move the pointer and respects your Apps icon and theme. Downloads labels look smoother. The battery menu shows Energy Mode, charge status and time remaining, and the charging bolt updates when you plug in.",
+  "scope": "Apps keeps labels readable with smaller icons. The Dock magnifies nearby icons and respects your Apps icon. Downloads labels look smoother, and the battery menu shows Energy Mode, charge status and time remaining.",
   "checks": [
     {
-      "command": "The v0.106.13 installer discovered, applied and rechecked the v0.107.0 experimental source candidate in a disposable clone with local release metadata and Git fetch transport.",
+      "command": "Isolated installer source updates from v0.106.14 and v0.107.0 to the v0.108.0 candidate passed with local metadata and Git transport.",
       "result": "passed"
     },
     {
-      "command": "Verified the published Tahoe tag, version, release manifest and independently downloaded source archive against the Golden Gate pin.",
+      "command": "Reused the approved v0.107.0 Wayland coverage and Small icon Xvfb launcher probe for the unchanged combined implementation. See TESTING.md.",
+      "result": "passed"
+    },
+    {
+      "command": "Published Tahoe manifest, archive digest and tag verified.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "After reviewing the integrated previews and corrected Apps icon comparison, the maintainer explicitly requested experimental publication of this candidate.",
-  "coverage_limits": "Source updates only. Shared desktop checks used Tahoe on Wayland with simulated battery states. No full desktop installation, physical battery, X11 or separate Golden Gate desktop test. QEMU crashed during shutdown after icon captures. The final Plasma metadata binding was checked separately in Qt QML.",
-  "source_sha256": "f23fe45f1fba6b4ae86168071bc445a42d5232dfc00b6841176bfe226467c0d9"
+  "approval": "The maintainer explicitly selected recommended v0.108.0 for both editions after reviewing the launcher fix and the v0.107.0 feature previews.",
+  "coverage_limits": "Source updates only. Reused shared desktop checks on Tahoe, including simulated battery changes. No fresh desktop install or separate Golden Gate session.",
+  "source_sha256": "e83943a621003fd7e188ef6fd29cd56b5db7de6b93b19eb7f08907975dc0e2a1"
 }
