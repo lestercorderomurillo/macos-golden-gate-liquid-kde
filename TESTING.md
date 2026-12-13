@@ -8,6 +8,12 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended v0.106.14 source update
+
+On 2026-12-12, an isolated v0.106.13 checkout applied the candidate using local metadata and Git transport. After publication, a fresh v0.106.13 checkout discovered v0.106.14 on the public recommended channel. Running `./installer --update` advanced it to the tagged commit `e58a994cf5b1`. VERSION matched and a second check reported it current. This exercised the source update only.
+
+Golden Gate's pin matched Tahoe's release manifest and independently downloaded archive. The shared launcher was tested in Tahoe only.
+
 ## Experimental v0.107.0 source update
 
 On 2026-12-12, an isolated v0.106.13 installer first exercised the candidate with local release metadata and Git transport. After publication, a fresh v0.106.13 checkout discovered v0.107.0 on the public experimental channel with `./installer --check-update`. Running `./installer --update` advanced the checkout to the tagged commit `ebf50d5a7982`. VERSION matched and a second check reported it current. This covered the installer source update. The Golden Gate pin matched Tahoe's published manifest and the independently downloaded archive. Three focused bootstrap tests passed. Desktop testing used the shared Tahoe sources.
