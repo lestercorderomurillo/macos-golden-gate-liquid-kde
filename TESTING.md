@@ -8,6 +8,18 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published experimental v0.110.0 update
+
+On 2026-12-16, an isolated clean v0.109.0 checkout ran
+`./installer --check-update` anonymously against GitHub. Recommended stayed
+on v0.108.0. Experimental offered [v0.110.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.110.0)
+with instructions for the desktop `crash_logs` shortcut. Running
+`./installer --update` reached tagged commit `9deeae883302` and VERSION 0.110.0
+with a clean checkout.
+Golden Gate used Tahoe commit a343d9683a63 and the verified archive SHA-256.
+This exercised the public source upgrade. The component install, report
+review and uninstall ran separately in the disposable guest.
+
 ## Experimental v0.110.0 Plasma safety
 
 On 2026-12-16, a disposable KDE neon Wayland guest with Plasma 6.8.1
