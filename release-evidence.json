@@ -1,23 +1,39 @@
 {
-  "version": "0.108.0",
+  "version": "0.109.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Apps keeps labels readable with smaller icons. The Dock magnifies nearby icons and respects your Apps icon. Downloads labels look smoother, and the battery menu shows Energy Mode, charge status and time remaining.",
+  "scope": "Dock icons grow in a wave with labels above them. Set separate shortcuts for Spotlight and Siri AI. Enable two-finger history animations in native Firefox. Settings adds Qt Quick support on Fedora and a fallback to KDE controls. Ukrainian is available in the installer, Settings, Spotlight and widgets.",
   "checks": [
     {
-      "command": "Isolated installer source updates from v0.106.14 and v0.107.0 to the v0.108.0 candidate passed with local metadata and Git transport.",
+      "command": "Isolated v0.108.0 installer discovery, update, exact version, summary and downgrade checks with local release metadata and Git transport. See TESTING.md.",
       "result": "passed"
     },
     {
-      "command": "Reused the approved v0.107.0 Wayland coverage and Small icon Xvfb launcher probe for the unchanged combined implementation. See TESTING.md.",
+      "command": "Tahoe dev b5c0de3c passed GitHub Actions tests 49703807848, including Nix, and Gallery 49703807801.",
       "result": "passed"
     },
     {
-      "command": "Published Tahoe manifest, archive digest and tag verified.",
+      "command": "Reused the approved Dock, Firefox, Fedora Qt Quick and Spotlight shortcut exercises recorded in Tahoe TESTING.md. The Ukrainian language change, persistence and rollback passed in the KDE neon guest with Golden Gate defaults.",
+      "result": "passed"
+    },
+    {
+      "command": "Golden Gate staging matched nine shared files, selected the edition wallpaper and launcher defaults, and displayed Ukrainian installer help.",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -m pytest -q tests/test_local_updates.py tests/test_release_workflow.py tests/test_bootstrap.py (68 passed)",
+      "result": "passed"
+    },
+    {
+      "command": "Golden Gate dev c2d94ef passed Gallery 49702838443.",
+      "result": "passed"
+    },
+    {
+      "command": "Verified the published Tahoe v0.109.0 release workflow, experimental channel, tag, source asset, checker and independent archive SHA-256.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer explicitly selected recommended v0.108.0 for both editions after reviewing the launcher fix and the v0.107.0 feature previews.",
-  "coverage_limits": "Source updates only. Reused shared desktop checks on Tahoe, including simulated battery changes. No fresh desktop install or separate Golden Gate session.",
-  "source_sha256": "e83943a621003fd7e188ef6fd29cd56b5db7de6b93b19eb7f08907975dc0e2a1"
+  "approval": "The maintainer approved the Dock, optional Firefox swipe animation, Settings and shortcut previews and explicitly requested publication of all five changes, including Ukrainian, on the experimental channel.",
+  "coverage_limits": "Isolated source upgrade and staging, with the targeted desktop checks in Tahoe TESTING.md. No fresh full desktop installation, live X11 desktop, physical touchpad or Apple keyboard. Ukrainian review did not cover every widget visually or include a native-speaker editorial pass.",
+  "source_sha256": "3d9c6c5feca6ffbe144fcd3c7f8cd0f9d610a58c7ea63fa06385362e6e627355"
 }
