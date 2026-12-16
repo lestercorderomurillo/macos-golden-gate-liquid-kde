@@ -8,6 +8,18 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published experimental v0.110.1 update
+
+On 2026-12-16, an isolated clean v0.110.0 checkout ran
+`./installer --check-update` anonymously against GitHub. Recommended stayed
+on v0.108.0. Experimental offered [v0.110.1](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.110.1)
+with the five-minute freeze recovery summary. Running
+`./installer --update` reached tagged commit `6c0aa0d3611d` and VERSION 0.110.1
+with a clean checkout.
+Golden Gate used Tahoe commit `e1312c153852` and the verified archive SHA-256.
+This exercised the public source upgrade. The component install, report
+review and uninstall ran separately in the disposable guest.
+
 ## Experimental v0.110.1 Plasma freeze recovery
 
 On 2026-12-16, the wrapper downloaded the Tahoe v0.110.1 archive for
