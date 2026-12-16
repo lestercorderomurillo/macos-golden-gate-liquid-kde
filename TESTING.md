@@ -8,6 +8,31 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.110.0 Plasma safety
+
+On 2026-12-16, a disposable KDE neon Wayland guest with Plasma 6.8.1
+and Qt 6.11.1 upgraded the v0.109.0 switcher using Golden Gate defaults.
+Plasma remained stopped for 38 seconds. The watcher recorded one absence,
+a managed start and one requested restart. The Spanish command printed
+`Desktop/crash_logs/plasma-events.log`. It pointed to the same owner-only
+file as the private state path. We cancelled the report preview before
+sharing. Removing the switcher removed its watcher, shortcut and log,
+leaving the shell PID unchanged. The 89-second run released its 765 MiB
+overlay. See [Tahoe's test record](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.110.0/TESTING.md)
+for the other guest checks and limits.
+
+The wrapper downloaded the published Tahoe archive. Its version, tagged
+commit `a343d9683a63`, archive digest and evidence checker matched the
+published manifest. Eight staged files matched Tahoe with Golden Gate's
+wallpaper and launcher defaults selected. All 26 focused checks on this
+source and 68 wrapper tests passed.
+
+A fresh v0.109.0 checkout exercised Experimental discovery, the release
+summary and the update using local metadata and Git transport. It reached
+v0.110.0 cleanly and neither offered a repeat update nor downgraded on
+Recommended. The original crash had no trace. These checks cover the
+switcher and source upgrade on an existing desktop.
+
 ## Published experimental v0.109.0 update
 
 On 2026-12-16, a clean v0.108.0 checkout queried GitHub anonymously using
