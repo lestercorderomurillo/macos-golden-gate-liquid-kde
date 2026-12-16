@@ -8,6 +8,17 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published experimental v0.109.0 update
+
+On 2026-12-16, a clean v0.108.0 checkout queried GitHub anonymously using
+\`./installer --check-update\`. The recommended channel stayed on v0.108.0.
+The experimental channel offered [v0.109.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.109.0)
+with the five-change summary. Running \`./installer --update\` reached tagged
+commit \`49ced83b02e8\` and VERSION 0.109.0 with a clean working tree.
+The Golden Gate pin matched the published Tahoe tag, source manifest and
+archive SHA-256. The wrapper staged the published archive with Golden Gate
+defaults. This verified source updates without applying a new desktop layout.
+
 ## Experimental v0.109.0 with Ukrainian support
 
 On 2026-12-16, the maintainer chose all five changes for the experimental
