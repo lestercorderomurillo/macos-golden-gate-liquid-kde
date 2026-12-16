@@ -8,6 +8,22 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Initial four-change rehearsal for experimental v0.109.0
+
+On 2026-12-15, an isolated checkout of the published v0.108.0 tag used
+local release metadata and Git transport. The recommended channel stayed
+on v0.108.0. On the experimental channel, `./installer --check-update`
+offered v0.109.0 with the candidate summary. Running `./installer --update`
+reached the expected candidate commit and VERSION. A second check found
+no update. Returning to recommended kept v0.109.0 installed.
+
+The wrapper staged the local Tahoe candidate with the Golden Gate
+wallpaper and launcher preset. Six shared files matched Tahoe, including the
+shortcut editor and the native launcher code for Siri AI.
+The wrapper update, release workflow and defaults checks passed 30 tests.
+The rehearsal did not use a published v0.109.0 archive or install the
+full desktop.
+
 ## Ukrainian localization, 2026-12-15
 
 For [Golden Gate #26](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/26),
