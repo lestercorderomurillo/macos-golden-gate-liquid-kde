@@ -93,6 +93,8 @@ In dit voorbeeld betekent **Up to date** dat je de nieuwste themaversie voor het
 
 Ga voor de klassieke KDE-instellingen naar **Systeminstellingen…** → **Algemeen** → **KDE-systeeminstellingen openen**.
 
+Als Plasma steeds opnieuw opstart, bekijk dan de recente gebeurtenissen via **Algemeen → Een fout melden**. Open na de eerste gebeurtenis `crash_logs/plasma-events.log` op je bureaublad. Als de instellingen niet openen, voer dan `~/.local/bin/mac-tahoe-theme-switch logs` uit in een terminal. Het thema bewaart maximaal 4 KiB op je computer. Je kiest zelf wat je deelt.
+
 <br>
 
 ![De bijdrage](https://img.shields.io/badge/contributing-A04B4B?style=for-the-badge&logo=github&logoColor=white)
