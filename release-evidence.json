@@ -1,35 +1,31 @@
 {
-  "version": "0.110.0",
+  "version": "0.110.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Stop forced Plasma recovery, bound restart and appearance retries, and record recent shell events in a single private 4 KiB log. A Desktop crash_logs shortcut, the logs command and the existing bug report preview give users control over sharing.",
+  "scope": "Restore one automatic recovery for a confirmed Plasma UI freeze. Require five minutes of successful UI replies from the same shell before another attempt. Preserve the pause across watcher restarts and record recovery decisions in the existing private 4 KiB event log.",
   "checks": [
     {
-      "command": "Verified Tahoe release workflow 49855701897 on a343d9683a63, prerelease status, public tag and source asset SHA-256. Rebuilt the manifest from the downloaded source archive and compared the version, archive SHA-256 and evidence checker before updating the pin.",
+      "command": "Verified Tahoe release workflow 49868836452, tag e1312c153852, prerelease status, source asset SHA-256 and release checker. Independently recomputed the archive checksum and manifest before updating the pin.",
       "result": "passed"
     },
     {
-      "command": "The published archive with Golden Gate defaults matched eight shared files. All 26 staged checks passed, including the bounded log, safe Desktop shortcut, report preview and switcher uninstall.",
+      "command": "All 49 focused checks passed on the published Tahoe archive staged with Golden Gate defaults. Eight shared files matched the tagged source. The 68 local update, release workflow and bootstrap tests passed.",
       "result": "passed"
     },
     {
-      "command": "python3 -m pytest -q tests/test_local_updates.py tests/test_release_workflow.py tests/test_bootstrap.py (68 passed).",
+      "command": "Golden Gate defaults in an isolated KDE neon Plasma 6.8.1 Wayland guest. The first sustained freeze recovered in 36 seconds. A watcher relaunch and second freeze did not restart the shell. Recovery was still paused at 290 seconds, rearmed at 300 seconds of healthy replies and worked on the next freeze. The report preview and uninstall passed.",
       "result": "passed"
     },
     {
-      "command": "Disposable KDE neon Wayland guest. Upgraded the v0.109.0 switcher with Golden Gate defaults. Kept Plasma stopped for 38 seconds, verified a single local record, exercised managed restarts, opened the report preview, cancelled and removed the switcher and log.",
+      "command": "Isolated v0.110.0 upgrade to fe22dea6dbfa with local metadata and Git transport. Verified the five-minute summary, clean checkout, no repeat offer and no downgrade on Recommended.",
       "result": "passed"
     },
     {
-      "command": "Isolated v0.109.0 installer upgrade to c1ddb614 using local metadata and Git transport. Verified Experimental summary, clean checkout, no repeat offer and no downgrade on Recommended.",
-      "result": "passed"
-    },
-    {
-      "command": "Golden Gate dev c1ddb614 passed GitHub Actions tests 49856417841, including native icons from the pinned source, and Gallery 49856417960.",
+      "command": "Golden Gate dev fe22dea6dbfa passed GitHub Actions 49869397611, including the wrapper suite and native icon rendering from the published pin.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested this experimental safety release and easy access to crash logs from the Desktop. The change uses the existing report preview and sends nothing automatically.",
-  "coverage_limits": "The reporter supplied no crash trace. The tests reproduced a forced recovery risk and simulated restarts. The isolated KDE neon Wayland runs exercised the switcher, service, report preview and removal on an existing desktop. No complete desktop installation or live X11, OpenRC or dinit session was tested.",
-  "source_sha256": "dcbdb80050b6b3375657033cf6c28e1a682a544925575d2bd2cc77bc31fa187e"
+  "approval": "The maintainer requested the experimental Plasma safety release, asked to restore recovery without repeated restarts and accepted a five-minute interval. This correction stays on Experimental.",
+  "coverage_limits": "The original crash had no trace. A disposable KDE neon Wayland session exercised the managed service on a real suspended shell. The non-systemd replacement path was tested with simulated commands. No live X11, OpenRC or dinit session or full desktop installation was exercised.",
+  "source_sha256": "7b44d51df9c450b960acec8d0b61b589bd9afeaee2212eb996cc68a89af7594c"
 }

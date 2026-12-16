@@ -8,6 +8,25 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.110.1 Plasma freeze recovery
+
+On 2026-12-16, the wrapper downloaded the Tahoe v0.110.1 archive for
+commit `e1312c153852`. The public tag, asset SHA-256, archive SHA-256,
+version and evidence checker matched. Eight staged files matched Tahoe
+and the wrapper selected Golden Gate's wallpaper and launcher defaults.
+All 49 checks against the prepared archive and 68 wrapper tests passed.
+
+A v0.110.0 checkout exercised Experimental discovery and the update using
+local metadata and Git transport. Its summary and version matched the
+candidate `fe22dea6dbfa`. A repeat check had no offer and switching to
+Recommended left the clean checkout on v0.110.1.
+
+See [Tahoe's guest record](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.110.1/TESTING.md)
+for the timed freeze, watcher relaunch, five-minute recovery interval,
+report review and removal with Golden Gate defaults on KDE neon Wayland.
+This targeted exercise used an existing desktop. Non-systemd recovery
+was covered by simulated commands.
+
 ## Published experimental v0.110.0 update
 
 On 2026-12-16, an isolated clean v0.109.0 checkout ran
