@@ -8,6 +8,22 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Ukrainian localization, 2026-12-15
+
+For [Golden Gate #26](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/26),
+the Golden Gate wrapper staged the local Tahoe development source and
+displayed Ukrainian installer help. An isolated KDE neon guest ran Plasma
+6.8.1 on Wayland with Qt 6.11.1 and Golden Gate defaults. Selecting
+**Українська** on the welcome page persisted in Settings. The language and
+Spotlight pages displayed Ukrainian labels. Standalone Spotlight found the
+screen lock action by both its Ukrainian and English names without activating
+it. Switching back to the automatic language persisted across a new launch.
+
+The guest was disposable. This check covered language selection and rollback.
+It did not perform a full installation or upgrade, replace a system lock screen,
+empty the trash or inspect every widget visually. The contributor used AI
+assistance. Native-speaker editorial review remains welcome.
+
 ## Recommended v0.108.0 source update
 
 On 2026-12-13, isolated v0.107.0 and v0.106.14 checkouts applied the candidate using local metadata and Git transport. After publication, fresh checkouts on the experimental channel at v0.107.0 and the recommended channel at v0.106.14 each discovered v0.108.0 through the public installer. Both ran `./installer --update` and reached tagged commit `92b36ebc5f97` with VERSION 0.108.0. The Golden Gate pin matched the published Tahoe manifest and independently downloaded archive.
