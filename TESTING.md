@@ -8,6 +8,29 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.111.0 release checks
+
+On 2026-12-16, [Tahoe workflow 49963034392](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/49963034392)
+published commit `26cf098881a8` as a prerelease. The public tag, source
+manifest, embedded release checker and recomputed archive SHA-256 matched
+the values used for the Golden Gate pin. The icon asset digest matched the
+checksum in Tahoe.
+
+All 68 wrapper tests passed. With no sibling checkout or source override,
+`./installer --prepare` downloaded the published Tahoe archive. The startup
+manifest passed and 194 files matched the tagged source. The staged defaults
+matched Golden Gate, including dynamic contrast and both the menu bar and
+Settings enabled. All 41 selected tests against this copy passed, covering
+installer navigation, upgrade choices, Settings recovery and panel repair.
+
+A clean v0.110.1 checkout used local release metadata and Git transport.
+The installer showed the summary and advanced to `809e4b37f754` with
+VERSION 0.111.0. Rechecking offered no further update or downgrade.
+The shared desktop checks and their limits are recorded in
+[Tahoe's test report](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.111.0/TESTING.md#top-bar-settings-and-control-center-candidate).
+Golden Gate's checks exercised staging and source upgrades without a
+separate full desktop installation.
+
 ## Published experimental v0.110.1 update
 
 On 2026-12-16, an isolated clean v0.110.0 checkout ran

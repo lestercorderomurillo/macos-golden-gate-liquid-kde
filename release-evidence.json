@@ -1,31 +1,27 @@
 {
-  "version": "0.110.1",
+  "version": "0.111.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Restore one automatic recovery for a confirmed Plasma UI freeze. Require five minutes of successful UI replies from the same shell before another attempt. Preserve the pause across watcher restarts and record recovery decisions in the existing private 4 KiB event log.",
+  "scope": "Menu bar contrast for video and custom wallpapers, theme and fixed color modes, independent installation choices for the bar and Liquid KDE Settings, and input and output selection in Control Center.",
   "checks": [
     {
-      "command": "Verified Tahoe release workflow 49868836452, tag e1312c153852, prerelease status, source asset SHA-256 and release checker. Independently recomputed the archive checksum and manifest before updating the pin.",
+      "command": "Verified Tahoe workflow 49963034392, prerelease v0.111.0 at 26cf098881a8, public tag, manifest, archive SHA-256, embedded checker and icon asset digest before pinning the release.",
       "result": "passed"
     },
     {
-      "command": "All 49 focused checks passed on the published Tahoe archive staged with Golden Gate defaults. Eight shared files matched the tagged source. The 68 local update, release workflow and bootstrap tests passed.",
+      "command": "All 68 wrapper tests passed. The installer prepared the published Tahoe archive with Golden Gate defaults. The startup manifest, 194 shared files and 41 selected tests against the prepared copy passed.",
       "result": "passed"
     },
     {
-      "command": "Golden Gate defaults in an isolated KDE neon Plasma 6.8.1 Wayland guest. The first sustained freeze recovered in 36 seconds. A watcher relaunch and second freeze did not restart the shell. Recovery was still paused at 290 seconds, rearmed at 300 seconds of healthy replies and worked on the next freeze. The report preview and uninstall passed.",
+      "command": "Reused 22 passing checks on Tahoe PR #225 and the shared KDE neon Plasma 6.8.1 Wayland checks for custom wallpaper and video contrast, theme and fixed modes, independent controls, panel restoration and PipeWire input and output selection.",
       "result": "passed"
     },
     {
-      "command": "Isolated v0.110.0 upgrade to fe22dea6dbfa with local metadata and Git transport. Verified the five-minute summary, clean checkout, no repeat offer and no downgrade on Recommended.",
-      "result": "passed"
-    },
-    {
-      "command": "Golden Gate dev fe22dea6dbfa passed GitHub Actions 49869397611, including the wrapper suite and native icon rendering from the published pin.",
+      "command": "Isolated Golden Gate v0.110.1 upgraded to candidate 809e4b37f754 using local metadata and Git transport. Verified the summary, clean checkout, no repeat offer and no downgrade on Recommended.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer requested the experimental Plasma safety release, asked to restore recovery without repeated restarts and accepted a five-minute interval. This correction stays on Experimental.",
-  "coverage_limits": "The original crash had no trace. A disposable KDE neon Wayland session exercised the managed service on a real suspended shell. The non-systemd replacement path was tested with simulated commands. No live X11, OpenRC or dinit session or full desktop installation was exercised.",
-  "source_sha256": "7b44d51df9c450b960acec8d0b61b589bd9afeaee2212eb996cc68a89af7594c"
+  "approval": "On 2026-12-16 the maintainer requested an experimental release after receiving the candidate screenshots and the test report for Tahoe PR #225. This approval covers the paired experimental release.",
+  "coverage_limits": "The wrapper checks covered staging, offscreen installer flows and source updates. The live shared desktop tests used virtual devices and a custom video plugin. They excluded a separate full Golden Gate installation, the actual Waves and Waywallen plugins and physical audio hardware. See Tahoe TESTING.md for the VM limits.",
+  "source_sha256": "73868fb666bbbf5afe0166d1a0b2cfe4d50ebd3989fb391cb27915fe345407d5"
 }
