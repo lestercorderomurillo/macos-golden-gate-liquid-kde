@@ -8,6 +8,18 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published experimental v0.111.0 update
+
+On 2026-12-16, [workflow 49964289648](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/49964289648)
+published [v0.111.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.111.0) as a prerelease.
+An isolated clean v0.110.1 checkout ran `./installer --check-update`
+anonymously against GitHub. Experimental offered the published summary.
+Running `./installer --update` reached tagged commit `489b95d167ed` and
+VERSION 0.111.0 with a clean checkout. Experimental then offered no further
+update. Recommended stayed on v0.108.0 without offering a downgrade.
+Golden Gate retained the verified Tahoe pin at `26cf098881a8`.
+This check covered the public source upgrade. Desktop coverage is recorded below.
+
 ## Experimental v0.111.0 release checks
 
 On 2026-12-16, [Tahoe workflow 49963034392](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/49963034392)
