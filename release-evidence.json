@@ -1,27 +1,27 @@
 {
-  "version": "0.113.0",
+  "version": "0.113.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Experimental v0.113.0 defers Plasma recovery during system pressure and reduces idle work, Spotlight file search costs and Acrylic Glass readbacks.",
+  "scope": "v0.113.1 fixes optional terminal selection and widget dependencies, batches installed package checks and reduces idle Dock, clipboard and City III work.",
   "checks": [
     {
-      "command": "The previous Golden Gate release passed CI run 49998228244 at 1491f743b9ca. Verified successful Tahoe workflow 50134309476, Experimental tag bc15668572c7, version, source manifest, checker, icon digest and archive SHA-256.",
+      "command": "Verified baseline CI run 50134930431 and Tahoe release workflow 50152266607. Confirmed the published tag, version, evidence checker, source and icon checksums for b42e5985795a.",
       "result": "passed"
     },
     {
-      "command": "Ran all 80 Golden Gate tests. Prepared the published archive with ./installer --prepare in isolation. Verified edition defaults, five implementation hashes, the manifest and evidence. Loaded the staged installer and passed 100 recovery, appearance and readback checks.",
+      "command": "Passed 80 Golden Gate tests. Used ./installer --prepare with the published archive. Verified shared files and edition defaults. Exercised --terminal and --no-terminal with both public launchers.",
       "result": "passed"
     },
     {
-      "command": "The identical shared code in Tahoe TESTING.md retained the same shell during 79 seconds of CPU pressure, recovered an isolated stall in 69.2 seconds and reduced the measured costs of several operations. The maintainer identified rendering as a possible trigger for #226.",
+      "command": "Passed 476 applicable tests in the prepared tree. Verified the Git-only updater case in a checkout of b42e5985795a with Golden Gate defaults. Verified that the archive defers updates to Golden Gate without a network call.",
       "result": "passed"
     },
     {
-      "command": "From v0.112.1, ran ./installer --check-update, --update and --check-update on Experimental using local release data. Verified the summary, candidate 308386614c99, version, clean tree, retained channel and no repeat offer.",
+      "command": "Compared the shared implementation to the measured Tahoe release and rehearsed normal updates from Recommended v0.112.1 and Experimental v0.113.0 to a2d8d287b32c using local release metadata.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-17 the maintainer requested an Experimental release of the recovery and performance fixes for Tahoe #226 and #227. The maintainer identified 3D rendering as a possible trigger. These changes preserve the intended appearance.",
-  "coverage_limits": "The earlier Golden Gate CI run covers the baseline. Local update checks used a clean source checkout with fixture metadata. Golden Gate tested the downloaded installer and reused the shared Tahoe desktop results. The targeted KDE neon VM used synthetic load, virgl on AMD and paused Baloo. QEMU faulted during teardown after evidence collection. A real NVIDIA render, global FPS and battery life remain unmeasured.",
-  "source_sha256": "0a2c0f264d7546529a2d7676421ca105ca0997a45264ea28f2aad8cbaff85b41"
+  "approval": "On 2026-12-17 the maintainer requested the dependency and desktop performance fixes from the v0.113.0 review. The repository directs nonvisual corrections to Recommended. There are no intended appearance changes.",
+  "coverage_limits": "Prior Golden Gate CI covers the baseline. One Git-only case initially failed in the extracted archive and passed in its intended checkout. The shared performance results come from Tahoe’s identical implementation. Golden Gate was tested as a wrapper and prepared source without another desktop installation.",
+  "source_sha256": "9e2638d3eda22c4a63e3da65be2f2b2e4ef805ff13fc6798bd8da7f7a4782311"
 }

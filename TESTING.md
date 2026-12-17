@@ -8,6 +8,39 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Dependency and desktop checks for v0.113.1
+
+On 2026-12-17 the [Tahoe workflow](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50152266607)
+published v0.113.1 on Recommended at `b42e5985795a`. The annotated tag,
+version, release manifest and its evidence checker matched. The independently
+downloaded archive had SHA-256
+`1b5c5ebe111aaa4786143d662042756c88c252a4eb44be48e274f03cf798ce43`.
+The icon asset also matched its local checksum.
+[Golden Gate CI run 50134930431](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50134930431)
+covers the previous v0.113.0 baseline.
+
+All 80 wrapper tests passed. In an isolated copy, `./installer --prepare`
+downloaded the pinned archive and applied Golden Gate defaults. The changed
+shared sources, component manifest and release evidence matched Tahoe.
+Both `./install` and `./installer` opened offscreen with each terminal flag
+and passed the selected value through to the backend plan.
+
+Of 477 shared cases, 476 passed in the prepared tree. The remaining case,
+`test_auto_update_pulls_and_reexecs_install`, expects a Git checkout, so
+it failed in the extracted archive. It passed in a checkout of the pinned
+commit with Golden Gate defaults. The archive itself correctly declined to
+update Tahoe independently, making no Git or network call.
+
+The [shared measurements](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.113.1/TESTING.md#dependency-and-desktop-checks-for-v01131)
+cover package queries, Downloads, Trash, the clipboard and World Clock III.
+Golden Gate uses that same implementation. The wrapper checks did not
+repeat the VM benchmarks or install the desktop.
+
+With local release metadata, isolated Recommended v0.112.1 and Experimental
+v0.113.0 checkouts ran the normal installer check, update and recheck. Both
+reached `a2d8d287b32c` with the intended summary, a clean v0.113.1 tree,
+the original channel and no further update.
+
 ## Published experimental v0.113.0 update
 
 On 2026-12-17, [workflow 50134931004](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50134931004)
