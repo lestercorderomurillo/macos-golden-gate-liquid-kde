@@ -8,6 +8,27 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Installer help checks for v0.113.2
+
+On 2026-12-17 Golden Gate verified [Tahoe release workflow 50154128000](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50154128000),
+its v0.113.2 tag, commit `4195b8193591`, manifest, evidence checker and
+archive SHA-256 `8eb62607815796026b40461e17bf88aa037cecbdd131dc74b9a42fc0e18010ae`.
+The [previous wrapper CI](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50152992517)
+passed both jobs for v0.113.1.
+
+The v0.113.1 Tahoe multilingual check had caught a stale installer help
+key. In a fresh wrapper copy the published v0.113.2 archive passed preparation
+with Golden Gate defaults. All 15 catalogs matched Tahoe. The prepared source
+passed 270 multilingual, localization and installer UI tests. The wrapper
+showed the expected help and option errors in every translated language.
+The source archive, release workflow, paired publication and local update
+suites passed 33 tests.
+
+An isolated Recommended v0.113.1 checkout used the installer check, update
+and recheck with local release metadata. It reached `8c852b832953` with
+a clean v0.113.2 checkout, matching summary, unchanged channel and no
+further offer. No desktop implementation changed after v0.113.1.
+
 ## Published recommended v0.113.1 update
 
 On 2026-12-17, [workflow 50152991971](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50152991971)

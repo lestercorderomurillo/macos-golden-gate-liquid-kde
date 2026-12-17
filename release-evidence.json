@@ -1,27 +1,27 @@
 {
-  "version": "0.113.1",
+  "version": "0.113.2",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "v0.113.1 fixes optional terminal selection and widget dependencies, batches installed package checks and reduces idle Dock, clipboard and City III work.",
+  "scope": "v0.113.2 restores translated installer help for the current reset instructions and adds the optional terminal help and option error in all 15 catalogs.",
   "checks": [
     {
-      "command": "Verified baseline CI run 50134930431 and Tahoe release workflow 50152266607. Confirmed the published tag, version, evidence checker, source and icon checksums for b42e5985795a.",
+      "command": "Verified Golden Gate v0.113.1 CI run 50152992517 and Tahoe workflow 50154128000 for v0.113.2, including tag, version, manifest, checker and archive checksum.",
       "result": "passed"
     },
     {
-      "command": "Passed 80 Golden Gate tests. Used ./installer --prepare with the published archive. Verified shared files and edition defaults. Exercised --terminal and --no-terminal with both public launchers.",
+      "command": "Ran 33 wrapper release and update tests. Prepared the published archive with Golden Gate defaults and verified all changed files against the pinned source.",
       "result": "passed"
     },
     {
-      "command": "Passed 476 applicable tests in the prepared tree. Verified the Git-only updater case in a checkout of b42e5985795a with Golden Gate defaults. Verified that the archive defers updates to Golden Gate without a network call.",
+      "command": "Ran 270 shared multilingual, localization and installer UI cases, including the 15 previously failing cases. Verified both public help and incompatible terminal options in all 15 translations through the wrapper.",
       "result": "passed"
     },
     {
-      "command": "Compared the shared implementation to the measured Tahoe release and rehearsed normal updates from Recommended v0.112.1 and Experimental v0.113.0 to a2d8d287b32c using local release metadata.",
+      "command": "Used ./installer --check-update, --update and --check-update from v0.113.1 on Recommended with local metadata. Verified 8c852b832953, the offered summary, clean checkout and saved channel.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-17 the maintainer requested the dependency and desktop performance fixes from the v0.113.0 review. The repository directs nonvisual corrections to Recommended. There are no intended appearance changes.",
-  "coverage_limits": "Prior Golden Gate CI covers the baseline. One Git-only case initially failed in the extracted archive and passed in its intended checkout. The shared performance results come from Tahoe’s identical implementation. Golden Gate was tested as a wrapper and prepared source without another desktop installation.",
-  "source_sha256": "9e2638d3eda22c4a63e3da65be2f2b2e4ef805ff13fc6798bd8da7f7a4782311"
+  "approval": "On 2026-12-17 the maintainer requested the dependency and desktop performance fixes from the v0.113.0 review. CI revealed a missing translated help key after the reset description changed. The repository directs nonvisual corrections to Recommended. There are no intended appearance changes.",
+  "coverage_limits": "The previous wrapper CI covered v0.113.1. This patch corrects translated help only. Desktop measurements are reused from the identical implementation in v0.113.1. Prepublication updates used local metadata.",
+  "source_sha256": "552b3f4242feff40897f441e9f16c857ec7282547e237e15068d57d64f098ae1"
 }
