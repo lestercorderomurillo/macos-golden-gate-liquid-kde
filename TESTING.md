@@ -8,6 +8,27 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended v0.112.1 release checks
+
+On 2026-12-17, [Tahoe workflow 49997166422](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/49997166422)
+published commit `43cb86ab4a43`. Both downloads matched the SHA-256 in the
+published source manifest. The embedded checker and icon digest matched
+the tag. Golden Gate prepared that archive in isolation. The installer
+loaded the prepared copy with the edition defaults and 15 checked files
+matching Tahoe. All 80 wrapper tests and 30 selected installer, recovery
+and wizard tests passed.
+
+A clean v0.112.0 checkout used local release metadata and Git transport
+to update on Recommended. The installer showed the patch summary, reached
+`3c2a2b420361` with VERSION 0.112.1 and a clean tree, kept the channel and
+offered no further update.
+
+The [shared desktop checks](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.112.1/TESTING.md#plasma-recovery-and-global-menu-focus-changes)
+cover the live Wayland stall, the native global menu tests and monitor
+recovery after interrupted activation. In a KDE neon Wayland guest all
+110 shell probes succeeded during 60 focus switches. Golden Gate reused
+that desktop run. The initial trigger of the live stall remains uncertain.
+
 ## Published recommended v0.112.0 update
 
 On 2026-12-16, [workflow 49985323754](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/49985323754)

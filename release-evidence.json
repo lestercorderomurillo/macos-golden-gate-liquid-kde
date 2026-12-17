@@ -1,27 +1,27 @@
 {
-  "version": "0.112.0",
+  "version": "0.112.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Recommended v0.112.0 adds four panel text color choices to the panel context menu, Desktop and Settings. It promotes the experimental updates since v0.108.0, including live wallpaper contrast, independent Settings and menu bar controls, the Fedora Settings fix, audio device selection and Plasma freeze recovery.",
+  "scope": "Recommended v0.112.1 addresses a Plasma stall during rapid focus changes and restores the recovery monitor when installation or activation is interrupted.",
   "checks": [
     {
-      "command": "Tahoe workflow 49984895335 published Recommended v0.112.0 at f60dc9e01897. Verified the public tag, source manifest, archive SHA-256, embedded checker and icon asset digest before updating upstream.json.",
+      "command": "Checked successful Tahoe workflow 49997166422, public tag 43cb86ab4a43, source manifest and checker, icon digest, and both downloads of the published archive against SHA-256.",
       "result": "passed"
     },
     {
-      "command": "All 80 wrapper tests passed. The installer prepared the published Tahoe archive with Golden Gate defaults. The startup manifest, 378 shared files and 41 selected tests against the prepared copy passed.",
+      "command": "Ran all 80 Golden Gate wrapper tests and verified 15 source files and the applied edition defaults after ./installer --prepare. Ran 30 selected installer, recovery and wizard tests against staged Tahoe.",
       "result": "passed"
     },
     {
-      "command": "Reused the shared four-choice menu, Settings, live wallpaper, audio, restoration and Fedora checks in Tahoe TESTING.md. A fresh KDE neon Plasma 6.8.1 Wayland guest confirmed matching colors for tray icons, date and time.",
+      "command": "Reused the shared Plasma recovery checks in Tahoe TESTING.md, including the maintainer’s Wayland stall, native menu tests and 110 successful shell probes across 60 focus switches in KDE neon.",
       "result": "passed"
     },
     {
-      "command": "The installer updated clean v0.108.0 Recommended and v0.111.0 Experimental checkouts to 8d757f2b273d using local release data and Git transport. Verified the summary, version, commit, clean tree, retained channel and no repeat offer.",
+      "command": "Ran ./installer --check-update, --update and --check-update again from v0.112.0 on Recommended against the local release fixture. Verified the summary, candidate 3c2a2b420361, clean tree, retained channel and no repeat offer.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-16 the maintainer requested the next minor release on Recommended after reviewing the four-choice panel, Desktop and Settings previews. The request covers both editions.",
-  "coverage_limits": "Golden Gate checks covered staging, edition defaults, wizard navigation and source updates. Desktop coverage comes from the shared Tahoe components. No separate full Golden Gate desktop installation or physical device testing was performed. See Tahoe TESTING.md for the VM limits.",
-  "source_sha256": "fdadb6bbb9779cec4c6ea1c0cc5d08be13aece7e8f763812fb36718149a8142d"
+  "approval": "On 2026-12-17 the maintainer requested a recommended patch release of the verified Plasma fix and asked that verified nonvisual fixes ship without a separate release request.",
+  "coverage_limits": "The upgrade rehearsal used local release metadata and a clean source checkout. Golden Gate ran the prepared source checks in isolation. Desktop validation used the shared Tahoe implementation. A single live stack sample cannot identify the initial trigger of the freeze.",
+  "source_sha256": "db0fba44da8c3ec2b77a282e5e9f0afa7694f572b35496c37c125130964fcd51"
 }
