@@ -1,27 +1,27 @@
 {
-  "version": "0.111.0",
+  "version": "0.112.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Menu bar contrast for video and custom wallpapers, theme and fixed color modes, independent installation choices for the bar and Liquid KDE Settings, and input and output selection in Control Center.",
+  "scope": "Recommended v0.112.0 adds four panel text color choices to the panel context menu, Desktop and Settings. It promotes the experimental updates since v0.108.0, including live wallpaper contrast, independent Settings and menu bar controls, the Fedora Settings fix, audio device selection and Plasma freeze recovery.",
   "checks": [
     {
-      "command": "Verified Tahoe workflow 49963034392, prerelease v0.111.0 at 26cf098881a8, public tag, manifest, archive SHA-256, embedded checker and icon asset digest before pinning the release.",
+      "command": "Tahoe workflow 49984895335 published Recommended v0.112.0 at f60dc9e01897. Verified the public tag, source manifest, archive SHA-256, embedded checker and icon asset digest before updating upstream.json.",
       "result": "passed"
     },
     {
-      "command": "All 68 wrapper tests passed. The installer prepared the published Tahoe archive with Golden Gate defaults. The startup manifest, 194 shared files and 41 selected tests against the prepared copy passed.",
+      "command": "All 80 wrapper tests passed. The installer prepared the published Tahoe archive with Golden Gate defaults. The startup manifest, 378 shared files and 41 selected tests against the prepared copy passed.",
       "result": "passed"
     },
     {
-      "command": "Reused 22 passing checks on Tahoe PR #225 and the shared KDE neon Plasma 6.8.1 Wayland checks for custom wallpaper and video contrast, theme and fixed modes, independent controls, panel restoration and PipeWire input and output selection.",
+      "command": "Reused the shared four-choice menu, Settings, live wallpaper, audio, restoration and Fedora checks in Tahoe TESTING.md. A fresh KDE neon Plasma 6.8.1 Wayland guest confirmed matching colors for tray icons, date and time.",
       "result": "passed"
     },
     {
-      "command": "Isolated Golden Gate v0.110.1 upgraded to candidate 809e4b37f754 using local metadata and Git transport. Verified the summary, clean checkout, no repeat offer and no downgrade on Recommended.",
+      "command": "The installer updated clean v0.108.0 Recommended and v0.111.0 Experimental checkouts to 8d757f2b273d using local release data and Git transport. Verified the summary, version, commit, clean tree, retained channel and no repeat offer.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-16 the maintainer requested an experimental release after receiving the candidate screenshots and the test report for Tahoe PR #225. This approval covers the paired experimental release.",
-  "coverage_limits": "The wrapper checks covered staging, offscreen installer flows and source updates. The live shared desktop tests used virtual devices and a custom video plugin. They excluded a separate full Golden Gate installation, the actual Waves and Waywallen plugins and physical audio hardware. See Tahoe TESTING.md for the VM limits.",
-  "source_sha256": "73868fb666bbbf5afe0166d1a0b2cfe4d50ebd3989fb391cb27915fe345407d5"
+  "approval": "On 2026-12-16 the maintainer requested the next minor release on Recommended after reviewing the four-choice panel, Desktop and Settings previews. The request covers both editions.",
+  "coverage_limits": "Golden Gate checks covered staging, edition defaults, wizard navigation and source updates. Desktop coverage comes from the shared Tahoe components. No separate full Golden Gate desktop installation or physical device testing was performed. See Tahoe TESTING.md for the VM limits.",
+  "source_sha256": "fdadb6bbb9779cec4c6ea1c0cc5d08be13aece7e8f763812fb36718149a8142d"
 }
