@@ -1,27 +1,27 @@
 {
-  "version": "0.112.1",
+  "version": "0.113.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Recommended v0.112.1 addresses a Plasma stall during rapid focus changes and restores the recovery monitor when installation or activation is interrupted.",
+  "scope": "Experimental v0.113.0 defers Plasma recovery during system pressure and reduces idle work, Spotlight file search costs and Acrylic Glass readbacks.",
   "checks": [
     {
-      "command": "Checked successful Tahoe workflow 49997166422, public tag 43cb86ab4a43, source manifest and checker, icon digest, and both downloads of the published archive against SHA-256.",
+      "command": "The previous Golden Gate release passed CI run 49998228244 at 1491f743b9ca. Verified successful Tahoe workflow 50134309476, Experimental tag bc15668572c7, version, source manifest, checker, icon digest and archive SHA-256.",
       "result": "passed"
     },
     {
-      "command": "Ran all 80 Golden Gate wrapper tests and verified 15 source files and the applied edition defaults after ./installer --prepare. Ran 30 selected installer, recovery and wizard tests against staged Tahoe.",
+      "command": "Ran all 80 Golden Gate tests. Prepared the published archive with ./installer --prepare in isolation. Verified edition defaults, five implementation hashes, the manifest and evidence. Loaded the staged installer and passed 100 recovery, appearance and readback checks.",
       "result": "passed"
     },
     {
-      "command": "Reused the shared Plasma recovery checks in Tahoe TESTING.md, including the maintainer’s Wayland stall, native menu tests and 110 successful shell probes across 60 focus switches in KDE neon.",
+      "command": "The identical shared code in Tahoe TESTING.md retained the same shell during 79 seconds of CPU pressure, recovered an isolated stall in 69.2 seconds and reduced the measured costs of several operations. The maintainer identified rendering as a possible trigger for #226.",
       "result": "passed"
     },
     {
-      "command": "Ran ./installer --check-update, --update and --check-update again from v0.112.0 on Recommended against the local release fixture. Verified the summary, candidate 3c2a2b420361, clean tree, retained channel and no repeat offer.",
+      "command": "From v0.112.1, ran ./installer --check-update, --update and --check-update on Experimental using local release data. Verified the summary, candidate 308386614c99, version, clean tree, retained channel and no repeat offer.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-17 the maintainer requested a recommended patch release of the verified Plasma fix and asked that verified nonvisual fixes ship without a separate release request.",
-  "coverage_limits": "The upgrade rehearsal used local release metadata and a clean source checkout. Golden Gate ran the prepared source checks in isolation. Desktop validation used the shared Tahoe implementation. A single live stack sample cannot identify the initial trigger of the freeze.",
-  "source_sha256": "db0fba44da8c3ec2b77a282e5e9f0afa7694f572b35496c37c125130964fcd51"
+  "approval": "On 2026-12-17 the maintainer requested an Experimental release of the recovery and performance fixes for Tahoe #226 and #227. The maintainer identified 3D rendering as a possible trigger. These changes preserve the intended appearance.",
+  "coverage_limits": "The earlier Golden Gate CI run covers the baseline. Local update checks used a clean source checkout with fixture metadata. Golden Gate tested the downloaded installer and reused the shared Tahoe desktop results. The targeted KDE neon VM used synthetic load, virgl on AMD and paused Baloo. QEMU faulted during teardown after evidence collection. A real NVIDIA render, global FPS and battery life remain unmeasured.",
+  "source_sha256": "0a2c0f264d7546529a2d7676421ca105ca0997a45264ea28f2aad8cbaff85b41"
 }

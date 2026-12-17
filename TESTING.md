@@ -8,6 +8,34 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.113.0 performance and recovery checks
+
+On 2026-12-17, [Tahoe workflow 50134309476](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50134309476)
+published commit `bc15668572c7` on Experimental. The tag, version,
+source manifest, embedded checker and icon digest matched. An independent
+download and the Golden Gate installer both verified the archive SHA-256.
+
+In an isolated copy without a Tahoe sibling, `./installer --prepare`
+applied the MacGoldenGate wallpaper and launcher preset 1. All five changed
+implementation files matched the hashes from the KDE neon guest. The
+component manifest and release evidence matched the published files. The
+prepared installer loaded. All 80 wrapper tests and 100 staged recovery,
+appearance and readback tests passed.
+
+A clean v0.112.1 checkout used the installer on Experimental with local
+release data and Git transport. It displayed the expected summary and
+reached `308386614c99` with VERSION 0.113.0, kept the channel, left a clean
+tree and offered no further update.
+
+The [shared desktop checks](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.113.0/TESTING.md#experimental-v01130-performance-and-recovery-checks)
+covered the maintainer's concern about rendering load in Tahoe #226 and
+the performance report in #227. Under CPU contention, the same shell
+resumed after 79 seconds. A separate isolated stall triggered one restart
+after 69.2 seconds. The component measurements cover a targeted Tahoe
+installation with synthetic load on virgl and AMD graphics. Golden Gate
+used those same sources without a second desktop installation. A real
+NVIDIA render, global FPS and battery life remain unmeasured.
+
 ## Published recommended v0.112.1 update
 
 On 2026-12-17, [workflow 49998227869](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/49998227869)
