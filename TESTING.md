@@ -8,6 +8,21 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published recommended v0.113.3 update
+
+On 2026-12-17, [workflow 50235033600](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50235033600)
+published [v0.113.3](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.113.3)
+on Recommended. In an isolated v0.113.2 checkout,
+`./installer --check-update` queried GitHub anonymously
+and offered the expected version and summary. Running `./installer --update`
+reached the tagged commit `3f88b3af37f2` with VERSION 0.113.3 and a clean
+tree. The installer kept Recommended and offered no further update.
+Golden Gate retained the verified Tahoe pin at `1c4e32220590`.
+[Both CI jobs](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50235034201)
+passed on the tagged commit, including the icon render from the pinned source.
+The updated source passed the release evidence check. Desktop coverage
+is recorded below.
+
 ## Dock unread counts in Recommended v0.113.3
 
 On 2026-12-17 the maintainer approved the two Dock previews for
