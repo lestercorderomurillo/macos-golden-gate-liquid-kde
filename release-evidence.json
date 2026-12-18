@@ -1,23 +1,27 @@
 {
-  "version": "0.115.0",
+  "version": "0.116.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Experimental v0.115.0 pins the Tahoe Settings update safeguards at bf322c7527ec and keeps Golden Gate's existing wrapper and defaults.",
+  "scope": "Pin the verified Tahoe v0.116.0 archive and promote both Experimental releases with the shared installer fixes.",
   "checks": [
     {
-      "command": "Both baseline Golden Gate CI jobs passed in run 50251417730. Verified successful Tahoe release workflow 50258113299, prerelease state, tag, commit, version, source record, checker, icon ZIP digest and source archive SHA-256. The live anonymous Tahoe update from v0.114.0 reached bf322c7527ec.",
+      "command": "Verify Tahoe release tag, source manifest, checker and archive SHA-256 against the published release",
       "result": "passed"
     },
     {
-      "command": "Prepared the 484628374-byte published source with Golden Gate defaults and verified the startup manifest and all six changed code, test, evidence and version files. All 33 wrapper release, archive, local update and paired publication checks passed.",
+      "command": "Stage the verified archive and check changed files, edition defaults and startup marker",
       "result": "passed"
     },
     {
-      "command": "Rehearsed a clean v0.114.0 upgrade to e9e0201ebed1 with local metadata. Verified the summary, retained Experimental channel, version, commit, pin, clean tree and no further offer. Recommended stayed at v0.113.3.",
+      "command": "33 wrapper release, local update, archive and paired publication tests",
+      "result": "passed"
+    },
+    {
+      "command": "Isolated v0.115.0 installer upgrade with a local Recommended release response and fetched candidate commit",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-18 the maintainer requested publication after reviewing the isolated Settings update feature in Tahoe 85615dc6. The existing Experimental channel carries the feature.",
-  "coverage_limits": "Golden Gate keeps its own wrapper update route. The new separate checkout fallback applies to standalone Tahoe Settings. The shared offscreen tests did not apply a privileged desktop installation. Baseline CI predates the new pin.",
-  "source_sha256": "e22025a631b04bc6f86fbf2fba7d4776a21dd0ae792bf584e37ac1093cfc7c4a"
+  "approval": "On 2026-12-18 the maintainer requested Recommended publication with the size and fullscreen timing fixes and explicitly approved promotion of v0.114.0 and v0.115.0.",
+  "coverage_limits": "The rehearsal used local release metadata and Git transport. Qt navigation used offscreen phase events. Existing v0.114.0 and v0.115.0 evidence covers the promoted changes. No fresh Plasma VM install, physical monitor test or performance benchmark was run for this packaging and timing fix.",
+  "source_sha256": "0fa02d5a0fbe4d696a84f9c75a6620fac75219c682287cf5b15bbf08458f521f"
 }
