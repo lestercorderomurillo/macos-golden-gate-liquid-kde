@@ -8,6 +8,14 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published Recommended v0.116.0 update
+
+On 2026-12-18 [workflow 50261437522](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50261437522) published [v0.116.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.116.0) as Recommended at `2d2bbd0b01bc10aa57db7951b69d964e6c904dda`.
+
+Isolated clean checkouts running `./installer --update` found the release anonymously from Recommended v0.113.3 and Experimental v0.115.0. Both reached the tagged commit, reported version 0.116.0, retained their update channel and passed release evidence verification. These checks updated the source checkout only.
+
+Both upgrades retained the verified Tahoe pin at `7a8d814a02e6f098e70480507740f808b7031b5f`. The staged archive matched SHA-256 `57f1d967833ff69f00ac8608ede86ed384a4895e702a000db7129a0a524b9c1e`.
+
 ## Recommended v0.116.0 upgrade rehearsal
 
 On 2026-12-18 the maintainer approved both prior Experimental releases for Recommended. Pin the verified Tahoe v0.116.0 archive and promote both Experimental releases with the shared installer fixes.
