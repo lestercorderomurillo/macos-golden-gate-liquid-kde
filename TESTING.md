@@ -8,6 +8,32 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Dock unread counts in Recommended v0.113.3
+
+On 2026-12-17 the maintainer approved the two Dock previews for
+[Tahoe #228](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/issues/228).
+The Golden Gate crop had SHA-256 prefix `fe8306366048`. The
+[shared desktop checks](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.113.3/TESTING.md)
+used the actual task manager, test messages and both edition markers
+in one KDE neon VM. With a 48-pixel icon cell, the Golden Gate badge
+measured 17 logical pixels with magnification on and off. Tests did
+not use live accounts or install the entire Golden Gate desktop.
+
+[The Tahoe workflow](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50234710299)
+published v0.113.3 at `1c4e32220590`. The tag, version, source manifest,
+evidence checker, icon ZIP and source archive digests matched. In an
+isolated copy, `./installer --prepare` fetched that archive. The prepared
+`Task.qml` matched the approved build (`670973f8b904`). The overlay,
+component hashes, regression tests and Golden Gate defaults matched too.
+
+All 33 wrapper release, archive and local update checks passed.
+An isolated Recommended v0.113.2 checkout ran `./installer --check-update`,
+`./installer --update` and a second check against local release metadata.
+It reached `33433d49335b` with VERSION 0.113.3, the expected summary
+and a clean checkout. It retained Recommended and offered no further
+update. [The previous CI run](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50154672478)
+covered the v0.113.2 baseline.
+
 ## Published recommended v0.113.2 update
 
 On 2026-12-17, [workflow 50154673275](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50154673275)

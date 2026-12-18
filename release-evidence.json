@@ -1,27 +1,27 @@
 {
-  "version": "0.113.2",
+  "version": "0.113.3",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "v0.113.2 restores translated installer help for the current reset instructions and adds the optional terminal help and option error in all 15 catalogs.",
+  "scope": "v0.113.3 pins the approved Tahoe Dock correction for #228. Unread counts regain their red background and upper-right placement while retaining Golden Gate icon sizing.",
   "checks": [
     {
-      "command": "Verified Golden Gate v0.113.1 CI run 50152992517 and Tahoe workflow 50154128000 for v0.113.2, including tag, version, manifest, checker and archive checksum.",
+      "command": "Verified Tahoe workflow 50234710299, the v0.113.3 tag and commit, version, manifest, evidence checker, archive SHA-256 and icon ZIP digest. Verified baseline Golden Gate CI run 50154672478.",
       "result": "passed"
     },
     {
-      "command": "Ran 33 wrapper release and update tests. Prepared the published archive with Golden Gate defaults and verified all changed files against the pinned source.",
+      "command": "Ran 33 local update, archive, release workflow and paired publication tests. Prepared the pinned Tahoe archive in an isolated Golden Gate wrapper. Compared the approved Dock QML, component hashes, evidence, regression tests and Golden Gate defaults.",
       "result": "passed"
     },
     {
-      "command": "Ran 270 shared multilingual, localization and installer UI cases, including the 15 previously failing cases. Verified both public help and incompatible terminal options in all 15 translations through the wrapper.",
+      "command": "Checked the Golden Gate Dock in the shared Plasma 6.8.1 guest with test counts. Both texture sizes showed a 17-pixel badge in the 48-pixel test cell. Clearing and restoring counts reproduced the corrected frame.",
       "result": "passed"
     },
     {
-      "command": "Used ./installer --check-update, --update and --check-update from v0.113.1 on Recommended with local metadata. Verified 8c852b832953, the offered summary, clean checkout and saved channel.",
+      "command": "Rehearsed the Recommended update from v0.113.2 to 33433d49335b with local release metadata. Verified the summary, candidate commit, clean checkout and channel. The second check offered no update.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-17 the maintainer requested the dependency and desktop performance fixes from the v0.113.0 review. CI revealed a missing translated help key after the reset description changed. The repository directs nonvisual corrections to Recommended. There are no intended appearance changes.",
-  "coverage_limits": "The previous wrapper CI covered v0.113.1. This patch corrects translated help only. Desktop measurements are reused from the identical implementation in v0.113.1. Prepublication updates used local metadata.",
-  "source_sha256": "552b3f4242feff40897f441e9f16c857ec7282547e237e15068d57d64f098ae1"
+  "approval": "On 2026-12-17 the maintainer explicitly approved the Tahoe and Golden Gate Dock previews and the Recommended release for issue #228. The reviewed crops have SHA-256 prefixes d098ee6b536e and fe8306366048. The installed Task.qml matched 670973f8b904.",
+  "coverage_limits": "The VM used the Golden Gate edition marker, test launchers and synthetic messages. The wrapper prepared the published source separately. This check did not install the whole desktop or exercise live chat accounts. The prepublication upgrade used local metadata.",
+  "source_sha256": "d1c740a9e433b78b1c23ad54f72106f92624a4353c6c5d76335704695682499e"
 }
