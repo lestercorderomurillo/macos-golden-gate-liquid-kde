@@ -1,27 +1,27 @@
 {
-  "version": "0.113.3",
+  "version": "0.114.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "v0.113.3 pins the approved Tahoe Dock correction for #228. Unread counts regain their red background and upper-right placement while retaining Golden Gate icon sizing.",
+  "scope": "Experimental v0.114.0 pins the shared desktop performance improvements at Tahoe da5ca9c3112a while preserving the Golden Gate wallpaper and launcher defaults.",
   "checks": [
     {
-      "command": "Verified Tahoe workflow 50234710299, the v0.113.3 tag and commit, version, manifest, evidence checker, archive SHA-256 and icon ZIP digest. Verified baseline Golden Gate CI run 50154672478.",
+      "command": "Reviewed Golden Gate baseline CI run 50235034201. Verified successful Tahoe release workflow 50251023365 and the Experimental prerelease, tag, commit, version, evidence checker, source manifest, archive SHA-256 and icon ZIP digest. The anonymous Tahoe upgrade from v0.113.3 reached da5ca9c3112a.",
       "result": "passed"
     },
     {
-      "command": "Ran 33 local update, archive, release workflow and paired publication tests. Prepared the pinned Tahoe archive in an isolated Golden Gate wrapper. Compared the approved Dock QML, component hashes, evidence, regression tests and Golden Gate defaults.",
+      "command": "Ran 33 release workflow, archive, local update and paired publication tests, plus three wrapper staging and defaults tests. The pinned upstream checker matched the Tahoe source.",
       "result": "passed"
     },
     {
-      "command": "Checked the Golden Gate Dock in the shared Plasma 6.8.1 guest with test counts. Both texture sizes showed a 17-pixel badge in the 48-pixel test cell. Clearing and restoring counts reproduced the corrected frame.",
+      "command": "Prepared the downloaded 484623533-byte release archive in an isolated wrapper and verified its startup manifest. All 41 changed runtime, test, version, evidence and component manifest files matched the released source. The prepared defaults selected MacGoldenGate and launcher preset 1.",
       "result": "passed"
     },
     {
-      "command": "Rehearsed the Recommended update from v0.113.2 to 33433d49335b with local release metadata. Verified the summary, candidate commit, clean checkout and channel. The second check offered no update.",
+      "command": "Rehearsed the Golden Gate upgrade from v0.113.3 with local release metadata. Recommended stayed at v0.113.3. Experimental offered the expected summary and updated to b20258ab213e with a clean checkout, correct version, retained channel and verified Tahoe pin. No further update was offered.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-17 the maintainer explicitly approved the Tahoe and Golden Gate Dock previews and the Recommended release for issue #228. The reviewed crops have SHA-256 prefixes d098ee6b536e and fe8306366048. The installed Task.qml matched 670973f8b904.",
-  "coverage_limits": "The VM used the Golden Gate edition marker, test launchers and synthetic messages. The wrapper prepared the published source separately. This check did not install the whole desktop or exercise live chat accounts. The prepublication upgrade used local metadata.",
-  "source_sha256": "d1c740a9e433b78b1c23ad54f72106f92624a4353c6c5d76335704695682499e"
+  "approval": "On 2026-12-18 the maintainer requested the next 0.x Experimental release after reviewing the performance report for Tahoe 9f7d47c2. The candidate keeps the existing appearance settings.",
+  "coverage_limits": "The wrapper staged the verified Tahoe release archive. Shared desktop install, uninstall, guest checks and GPU timing used Tahoe on KDE neon Wayland. The Golden Gate wallpaper had a separate sampling benchmark. No separate Golden Gate desktop session, X11 runtime or physical wireless devices were tested. The prepublication upgrade used local metadata. Baseline CI predates this pin.",
+  "source_sha256": "dc3cc5fa51b519a818447e961415d0690e5c0bd92cebe74032074612fe54fa48"
 }

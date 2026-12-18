@@ -8,6 +8,29 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.114.0 upgrade rehearsal
+
+On 2026-12-18 [Tahoe workflow 50251023365](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50251023365)
+published v0.114.0 on Experimental. The tag resolved to `da5ca9c3112a`.
+The source record, evidence checker, icon ZIP digest and 484,623,533-byte
+archive matched the release. The archive SHA-256 starts with `3ae5286816b1`.
+An isolated wrapper prepared the verified archive and matched 41 changed
+files. Its startup manifest passed and the edition kept the MacGoldenGate
+wallpaper and launcher preset 1.
+
+All 33 local update, archive and publication tests passed. Three wrapper
+checks covered staging and defaults. In an isolated v0.113.3 checkout,
+local release metadata left Recommended at v0.113.3. Experimental offered
+the v0.114.0 summary. Running `./installer --update` reached `b20258ab213e`
+with a clean tree, the expected version, channel and pin. A second check
+found no further update.
+
+The [shared performance review](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.114.0/TESTING.md#desktop-cpu-and-gpu-review-on-dev)
+covers the desktop install, widget removal and uninstall in a Tahoe Wayland
+guest. The Golden Gate wallpaper sampling probe took 22 ms for ten panel
+geometry changes, down from 206 ms with the same sample checksum.
+A separate Golden Gate desktop session was outside this check.
+
 ## Published recommended v0.113.3 update
 
 On 2026-12-17, [workflow 50235033600](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50235033600)
