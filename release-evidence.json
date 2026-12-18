@@ -1,27 +1,23 @@
 {
-  "version": "0.114.0",
+  "version": "0.115.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Experimental v0.114.0 pins the shared desktop performance improvements at Tahoe da5ca9c3112a while preserving the Golden Gate wallpaper and launcher defaults.",
+  "scope": "Experimental v0.115.0 pins the Tahoe Settings update safeguards at bf322c7527ec and keeps Golden Gate's existing wrapper and defaults.",
   "checks": [
     {
-      "command": "Reviewed Golden Gate baseline CI run 50235034201. Verified successful Tahoe release workflow 50251023365 and the Experimental prerelease, tag, commit, version, evidence checker, source manifest, archive SHA-256 and icon ZIP digest. The anonymous Tahoe upgrade from v0.113.3 reached da5ca9c3112a.",
+      "command": "Both baseline Golden Gate CI jobs passed in run 50251417730. Verified successful Tahoe release workflow 50258113299, prerelease state, tag, commit, version, source record, checker, icon ZIP digest and source archive SHA-256. The live anonymous Tahoe update from v0.114.0 reached bf322c7527ec.",
       "result": "passed"
     },
     {
-      "command": "Ran 33 release workflow, archive, local update and paired publication tests, plus three wrapper staging and defaults tests. The pinned upstream checker matched the Tahoe source.",
+      "command": "Prepared the 484628374-byte published source with Golden Gate defaults and verified the startup manifest and all six changed code, test, evidence and version files. All 33 wrapper release, archive, local update and paired publication checks passed.",
       "result": "passed"
     },
     {
-      "command": "Prepared the downloaded 484623533-byte release archive in an isolated wrapper and verified its startup manifest. All 41 changed runtime, test, version, evidence and component manifest files matched the released source. The prepared defaults selected MacGoldenGate and launcher preset 1.",
-      "result": "passed"
-    },
-    {
-      "command": "Rehearsed the Golden Gate upgrade from v0.113.3 with local release metadata. Recommended stayed at v0.113.3. Experimental offered the expected summary and updated to b20258ab213e with a clean checkout, correct version, retained channel and verified Tahoe pin. No further update was offered.",
+      "command": "Rehearsed a clean v0.114.0 upgrade to e9e0201ebed1 with local metadata. Verified the summary, retained Experimental channel, version, commit, pin, clean tree and no further offer. Recommended stayed at v0.113.3.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-18 the maintainer requested the next 0.x Experimental release after reviewing the performance report for Tahoe 9f7d47c2. The candidate keeps the existing appearance settings.",
-  "coverage_limits": "The wrapper staged the verified Tahoe release archive. Shared desktop install, uninstall, guest checks and GPU timing used Tahoe on KDE neon Wayland. The Golden Gate wallpaper had a separate sampling benchmark. No separate Golden Gate desktop session, X11 runtime or physical wireless devices were tested. The prepublication upgrade used local metadata. Baseline CI predates this pin.",
-  "source_sha256": "dc3cc5fa51b519a818447e961415d0690e5c0bd92cebe74032074612fe54fa48"
+  "approval": "On 2026-12-18 the maintainer requested publication after reviewing the isolated Settings update feature in Tahoe 85615dc6. The existing Experimental channel carries the feature.",
+  "coverage_limits": "Golden Gate keeps its own wrapper update route. The new separate checkout fallback applies to standalone Tahoe Settings. The shared offscreen tests did not apply a privileged desktop installation. Baseline CI predates the new pin.",
+  "source_sha256": "e22025a631b04bc6f86fbf2fba7d4776a21dd0ae792bf584e37ac1093cfc7c4a"
 }

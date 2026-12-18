@@ -8,6 +8,22 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.115.0 upgrade rehearsal
+
+On 2026-12-18 [Tahoe workflow 50258113299](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50258113299)
+published v0.115.0 at `bf322c7527ec`. The verified 484,628,374-byte archive
+had SHA-256 prefix `137966523944`. An isolated wrapper prepared the archive,
+retained the Golden Gate wallpaper and launcher preset 1, and matched all
+six changed code, test, evidence and version files. All 33 release,
+archive, local update and paired publication checks passed.
+
+Using local metadata, the v0.114.0 installer offered the Experimental
+summary and updated to `e9e0201ebed1`. The version, clean tree, pin and
+channel matched. A second check offered no further update. Recommended
+stayed at v0.113.3. Golden Gate keeps its own wrapper update path.
+The [shared Settings review](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.115.0/TESTING.md#isolated-tahoe-settings-update-review)
+covers the new standalone Tahoe behavior.
+
 ## Published Experimental v0.114.0 update
 
 On 2026-12-18 [workflow 50251418671](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50251418671)
