@@ -1,27 +1,31 @@
 {
-  "version": "0.116.0",
+  "version": "0.116.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Pin the verified Tahoe v0.116.0 archive and promote both Experimental releases with the shared installer fixes.",
+  "scope": "Use the verified Tahoe release for the Dock menu and Software Update fixes in Golden Gate issues #31 and #35.",
   "checks": [
     {
-      "command": "Verify Tahoe release tag, source manifest, checker and archive SHA-256 against the published release",
+      "command": "Verify the published Tahoe tag, source asset digest, evidence checker, version and archive SHA-256",
       "result": "passed"
     },
     {
-      "command": "Stage the verified archive and check changed files, edition defaults and startup marker",
+      "command": "Stage the verified archive and check its startup manifest, edition defaults and shared fixes",
       "result": "passed"
     },
     {
-      "command": "33 wrapper release, local update, archive and paired publication tests",
+      "command": "33 wrapper update, archive, release workflow and paired publication tests",
       "result": "passed"
     },
     {
-      "command": "Isolated v0.115.0 installer upgrade with a local Recommended release response and fetched candidate commit",
+      "command": "Exercise the staged Settings update status and launcher removal in an isolated home",
+      "result": "passed"
+    },
+    {
+      "command": "Rehearse ./installer --update from v0.116.0 with local release responses and Git transport on Experimental, keeping Recommended at v0.116.0",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-18 the maintainer requested Recommended publication with the size and fullscreen timing fixes and explicitly approved promotion of v0.114.0 and v0.115.0.",
-  "coverage_limits": "The rehearsal used local release metadata and Git transport. Qt navigation used offscreen phase events. Existing v0.114.0 and v0.115.0 evidence covers the promoted changes. No fresh Plasma VM install, physical monitor test or performance benchmark was run for this packaging and timing fix.",
-  "source_sha256": "0fa02d5a0fbe4d696a84f9c75a6620fac75219c682287cf5b15bbf08458f521f"
+  "approval": "On 2026-12-21 the maintainer approved the Golden Gate Wayland comparison 0a6b71eeb45b showing 10 px of clearance for both menu heights and explicitly approved Experimental publication of both editions.",
+  "coverage_limits": "The isolated KDE neon Wayland guest exercised the Golden Gate Dock components. QEMU crashed during teardown after the verified captures. Settings used offscreen Qt and isolated installation records. The report did not include the installed-version file. The upgrade rehearsal used local release data and updated the source checkout only. No full Fedora or CachyOS desktop installation was performed.",
+  "source_sha256": "46c0ab51a1a5c73cd90e8facaf77ccdaff6a0f922c927766732fae5efe7ce19b"
 }

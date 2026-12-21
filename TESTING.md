@@ -8,6 +8,32 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.116.1 candidate
+
+On 2026-12-21 the published [Tahoe release](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/tag/v0.116.1)
+matched commit `4f01b242d1aa7efc60f191b3f67ec8b14ddf9a19`.
+The source manifest digest and embedded checker verified. The downloaded
+archive matched SHA-256 `0db31155a3d754f74fa444109b3e34097a87ad844b341d04f308a933b559bf1e`.
+The prepared source passed startup verification with Golden Gate defaults,
+the correct release marker, component manifest and matching files for
+[#31](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/31)
+and [#35](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/issues/35).
+
+- 33 wrapper update, archive and publication tests passed. The locally staged
+  Settings launcher cleared a stale offer after a completed installation,
+  retained the newer Experimental release and removed the badge when current.
+  This used an isolated home and local release responses.
+- In the approved Golden Gate KDE neon Wayland comparison, both menu heights
+  cleared the Dock by 10 px at 130% and 150% magnification. At 100% the images
+  matched v0.116.0. QEMU crashed during teardown after the captures were
+  verified. The overlay was removed. [Tahoe's testing record](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.116.1/TESTING.md)
+  describes the component checks and coverage limits.
+- An isolated v0.116.0 installer kept Recommended at v0.116.0 and offered
+  v0.116.1 on Experimental. Using local release data and Git transport,
+  `./installer --update` reached `0c8233f063ec`. The next check found no
+  update. The tree was clean and retained the Experimental channel.
+  This rehearsal updated the source checkout only.
+
 ## Published Recommended v0.116.0 update
 
 On 2026-12-18 [workflow 50261437522](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50261437522) published [v0.116.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.116.0) as Recommended at `2d2bbd0b01bc10aa57db7951b69d964e6c904dda`.
