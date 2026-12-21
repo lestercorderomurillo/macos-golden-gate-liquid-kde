@@ -8,6 +8,29 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Recommended v0.116.2 checks
+
+On 2026-12-21 the [Tahoe release workflow](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/50887120428)
+published v0.116.2 at `5d0480479afa212e5fe2cf54d0fd65d439ce0503`.
+The tag, version, source asset digest and evidence checker matched. The
+445,284,831-byte archive matched the SHA-256 in [upstream.json](upstream.json).
+
+- On CachyOS, 72 wrapper, update, archive and release tests passed. The wrapper
+  prepared the verified archive from a local mirror and reused its cache.
+  The startup manifest, MacGoldenGate wallpaper and launcher preset 1 matched.
+- Another 13 tests passed in the prepared tree. They covered
+  [TejasLamba2006](https://github.com/TejasLamba2006)'s two-screen Dock and
+  update watcher fixes and the Plasma SDK checks added to
+  [RoxasYTB](https://github.com/RoxasYTB)'s native build work.
+  [Tahoe's checks](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/blob/v0.116.2/TESTING.md#recommended-v01162-checks)
+  document the individual contributions.
+- With local release data and Git transport, `./installer --check-update`
+  and `./installer --update` took isolated checkouts from v0.116.0 Recommended
+  and v0.116.1 Experimental to `4d3819440f79`. Each kept its channel and a
+  clean tree. Both read the expected summary and offered no further update.
+  This exercised source updates, simulated KWin events and isolated watcher
+  processes. It did not install or render a live desktop.
+
 ## Published Experimental v0.116.1 update
 
 On 2026-12-21 [workflow 50740368453](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50740368453)

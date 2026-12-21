@@ -1,31 +1,31 @@
 {
-  "version": "0.116.1",
+  "version": "0.116.2",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Use the verified Tahoe release for the Dock menu and Software Update fixes in Golden Gate issues #31 and #35.",
+  "scope": "Use Tahoe v0.116.2 for reliable per-screen Dock behavior, update watcher handoff and safe native build reuse.",
   "checks": [
     {
-      "command": "Verify the published Tahoe tag, source asset digest, evidence checker, version and archive SHA-256",
+      "command": "Verify published Tahoe release workflow 50887120428, tag, release asset, checker and archive SHA-256",
       "result": "passed"
     },
     {
-      "command": "Stage the verified archive and check its startup manifest, edition defaults and shared fixes",
+      "command": "72 wrapper, update, release workflow, publication and source archive tests",
       "result": "passed"
     },
     {
-      "command": "33 wrapper update, archive, release workflow and paired publication tests",
+      "command": "Prepare the verified archive, validate edition defaults and startup manifest and reuse the prepared cache",
       "result": "passed"
     },
     {
-      "command": "Exercise the staged Settings update status and launcher removal in an isolated home",
+      "command": "13 staged tests for the update watcher, Dock and Plasma dependency changes",
       "result": "passed"
     },
     {
-      "command": "Rehearse ./installer --update from v0.116.0 with local release responses and Git transport on Experimental, keeping Recommended at v0.116.0",
+      "command": "Rehearse source updates from v0.116.0 Recommended and v0.116.1 Experimental with local release data and Git transport",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-21 the maintainer approved the Golden Gate Wayland comparison 0a6b71eeb45b showing 10 px of clearance for both menu heights and explicitly approved Experimental publication of both editions.",
-  "coverage_limits": "The isolated KDE neon Wayland guest exercised the Golden Gate Dock components. QEMU crashed during teardown after the verified captures. Settings used offscreen Qt and isolated installation records. The report did not include the installed-version file. The upgrade rehearsal used local release data and updated the source checkout only. No full Fedora or CachyOS desktop installation was performed.",
-  "source_sha256": "46c0ab51a1a5c73cd90e8facaf77ccdaff6a0f922c927766732fae5efe7ce19b"
+  "approval": "The maintainer requested integration of verified fixes in both editions. This release addresses behavior and installation, with no new design changes. The v0.116.1 appearance review remains recorded in its tagged evidence.",
+  "coverage_limits": "Isolated CachyOS homes, a local mirror of the verified archive, simulated KWin events and SDK changes. No live desktop installation. An already running watcher from a previous release needs a new login.",
+  "source_sha256": "41956adc423192613f4dda6b08177cce071e11e0dec12ae19080f736dc55c74b"
 }
