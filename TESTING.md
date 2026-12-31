@@ -8,6 +8,20 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published Experimental v0.117.0 update
+
+On 2026-12-31 [workflow 53046425244](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53046425244)
+published [Golden Gate v0.117.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.117.0)
+at `ff21990e2262563de5418028feb98567cd917ba9`.
+
+In an isolated checkout of v0.116.2, an anonymous public update check
+kept Recommended at v0.116.2. Switching to Experimental offered v0.117.0
+with the expected summary. `./installer --update` reached the tagged commit
+and preserved the channel. The checkout was clean, the release evidence
+passed verification and the next check offered no further update.
+This exercised the source updater without changing the host desktop.
+The updated wrapper retained the verified Tahoe pin at `2799736294dc`.
+
 ## Experimental v0.117.0 candidate checks
 
 On 2026-12-31, 66 wrapper checks passed on CachyOS. A local copy of the
