@@ -1,7 +1,7 @@
 {
   "version": "0.118.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Fix side Dock magnification and tooltip lifetime (Golden Gate #36 and #43), Desktop wallpaper loading (Golden Gate #42) and incorrect KWin script warnings (Tahoe #262) on Experimental.",
+  "scope": "Fix side Dock magnification, glass and tooltip lifetime (Golden Gate #36, #37 and #43), Desktop wallpaper loading (Golden Gate #42) and incorrect KWin script warnings (Tahoe #262) on Experimental.",
   "checks": [
     {
       "command": "Run 80 Golden Gate wrapper tests on CachyOS before the pin update",
@@ -18,10 +18,22 @@
     {
       "command": "Rehearse ./installer --check-update and ./installer --update from v0.117.0 and v0.116.2 with local release metadata and Git transport. Check Experimental advances once and Recommended stays at v0.116.2.",
       "result": "passed"
+    },
+    {
+      "command": "Prepare Tahoe with Golden Gate defaults, compare the component manifest and run 66 Dock and glass checks",
+      "result": "passed"
+    },
+    {
+      "command": "Upgrade the shared applet on KDE neon, compare side and bottom Dock frames in light and dark modes, check the pointer sweep and dismissal, then switch back to light.",
+      "result": "passed"
+    },
+    {
+      "command": "Rehearse the revised Experimental summary and installer update from v0.117.0 to Tahoe 64bc39ff and Golden Gate 1a00e0f with local Git and metadata. Check the next query offers nothing.",
+      "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer authorized implementation. The Plasma comparison and motion sample were submitted for visual review on 2026-12-31. Publication is pending.",
-  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin.",
-  "source_sha256": "8330e676c751b167cdaaaef20c41326e79c0540256f46b5227cd694b3052d1f4"
+  "approval": "The maintainer approved the first preview and requested matching glass on the sides. The revised comparison was supplied on 2026-12-31. Publication is pending visual review.",
+  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38).",
+  "source_sha256": "8b10435b39506e0244efd0c056d7e44359cb7d5e8ce46fa45a3ebb1fb2c323d8"
 }
