@@ -1,7 +1,7 @@
 {
   "version": "0.117.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Prepare Golden Gate with the shared Tahoe Experimental changes for the Dock, launcher, screens, PIM calendar, wallpapers and installer reuse.",
+  "scope": "Pin Tahoe v0.117.0 Experimental for the eight reviewed screen, capture, Dock, launcher, calendar, wallpaper and installer changes.",
   "checks": [
     {
       "command": "66 Golden Gate wrapper tests on CachyOS",
@@ -14,10 +14,22 @@
     {
       "command": "Rehearse ./installer --check-update and ./installer --update from v0.116.2 with local release metadata and Git transport",
       "result": "passed"
+    },
+    {
+      "command": "Verify successful Tahoe workflow 53046105904, tag, source manifest, evidence checker and SHA-256 of the published archive",
+      "result": "passed"
+    },
+    {
+      "command": "Check both editions and the published Tahoe archive with check_pair.py, then prepare it with Golden Gate defaults, validate its startup manifest and reuse the cache",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -m pytest tests -q against Golden Gate with the published pin (80 tests)",
+      "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer approved candidate preparation. Visual approval of the shared Tahoe changes is pending.",
-  "coverage_limits": "Prepublication rehearsal only. The live desktop check used Tahoe. The Golden Gate pin is still at v0.116.2 pending the Tahoe workflow and published archive verification.",
-  "source_sha256": "313aa170ec6a104332a01257c0e3c2d6b9bcea815edc2eca703f2961d93cec91"
+  "approval": "On 2026-12-31 the maintainer directed publication of both editions after the shared launcher, Dock and calendar comparison.",
+  "coverage_limits": "Golden Gate wrapper, source staging and upgrade rehearsal on CachyOS. The live Plasma exercise used the shared Tahoe implementation on KDE neon. No separate Golden Gate desktop installation or physical hotplug. Remote CI runs separately.",
+  "source_sha256": "0583dc56fbb88e709b8482abfb824474216b2f0b5b608f20d52f7b7a968f0f31"
 }

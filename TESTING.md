@@ -22,8 +22,13 @@ tag with a clean checkout. The channel remained Experimental and the next
 check offered no further update.
 
 This was a wrapper and staged source rehearsal. The live Wayland desktop
-exercise used Tahoe. Published source verification, the final archive
-pin and an anonymous public update check require the Tahoe release.
+exercise used Tahoe. After [Tahoe workflow 53046105904](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/53046105904)
+published the tag at `2799736294dca2dad2fe96f41c32d1aa29f2c8e8`, the
+source manifest and checker matched the downloaded archive. Its SHA-256
+was `5276e958a9a1794c8461dd578d26e39c564bb9f2ea49f966d82bd59b771c4e44`.
+The paired release check and all 80 Golden Gate tests passed with this pin.
+The installer downloaded the pinned archive, applied the edition defaults
+and reused the prepared directory with a valid startup manifest.
 
 ## Published Recommended v0.116.2 update
 
