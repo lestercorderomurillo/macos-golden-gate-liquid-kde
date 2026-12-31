@@ -1,35 +1,27 @@
 {
-  "version": "0.117.0",
+  "version": "0.118.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Pin Tahoe v0.117.0 Experimental for the eight reviewed screen, capture, Dock, launcher, calendar, wallpaper and installer changes.",
+  "scope": "Fix side Dock magnification and tooltip lifetime (Golden Gate #36 and #43), Desktop wallpaper loading (Golden Gate #42) and incorrect KWin script warnings (Tahoe #262) on Experimental.",
   "checks": [
     {
-      "command": "66 Golden Gate wrapper tests on CachyOS",
+      "command": "Run 80 Golden Gate wrapper tests on CachyOS before the pin update",
       "result": "passed"
     },
     {
-      "command": "Stage the local Tahoe candidate with edition-specific defaults, run 60 tests and recheck 178 tests after the Plasma receipt update",
+      "command": "Prepare local Tahoe 36f6fc5e with Golden Gate defaults and run 50 focused tests in the prepared tree",
       "result": "passed"
     },
     {
-      "command": "Rehearse ./installer --check-update and ./installer --update from v0.116.2 with local release metadata and Git transport",
+      "command": "Exercise the shared installer and desktop with Golden Gate defaults in an isolated KDE neon Wayland upgrade from v0.117.0, including side Dock, touch input, wallpaper loading and script detection",
       "result": "passed"
     },
     {
-      "command": "Verify successful Tahoe workflow 53046105904, tag, source manifest, evidence checker and SHA-256 of the published archive",
-      "result": "passed"
-    },
-    {
-      "command": "Check both editions and the published Tahoe archive with check_pair.py, then prepare it with Golden Gate defaults, validate its startup manifest and reuse the cache",
-      "result": "passed"
-    },
-    {
-      "command": "python3 -m pytest tests -q against Golden Gate with the published pin (80 tests)",
+      "command": "Rehearse ./installer --check-update and ./installer --update from v0.117.0 and v0.116.2 with local release metadata and Git transport. Check Experimental advances once and Recommended stays at v0.116.2.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-31 the maintainer directed publication of both editions after the shared launcher, Dock and calendar comparison.",
-  "coverage_limits": "Golden Gate wrapper, source staging and upgrade rehearsal on CachyOS. The live Plasma exercise used the shared Tahoe implementation on KDE neon. No separate Golden Gate desktop installation or physical hotplug. Remote CI runs separately.",
-  "source_sha256": "0583dc56fbb88e709b8482abfb824474216b2f0b5b608f20d52f7b7a968f0f31"
+  "approval": "The maintainer authorized implementation. The Plasma comparison and motion sample were submitted for visual review on 2026-12-31. Publication is pending.",
+  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin.",
+  "source_sha256": "8330e676c751b167cdaaaef20c41326e79c0540256f46b5227cd694b3052d1f4"
 }
