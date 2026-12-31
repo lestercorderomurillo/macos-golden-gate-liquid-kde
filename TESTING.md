@@ -8,6 +8,23 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.117.0 candidate checks
+
+On 2026-12-31, 66 wrapper checks passed on CachyOS. A local copy of the
+Tahoe candidate was staged with the Golden Gate defaults. The first
+selection of 60 tests passed. After the Plasma receipt correction, 178
+tests passed on the newly staged source. These selections overlap.
+
+An isolated v0.116.2 checkout used local release metadata and Git
+transport. Recommended stayed at v0.116.2. Experimental reported the
+candidate summary and `./installer --update` reached the v0.117.0 test
+tag with a clean checkout. The channel remained Experimental and the next
+check offered no further update.
+
+This was a wrapper and staged source rehearsal. The live Wayland desktop
+exercise used Tahoe. Published source verification, the final archive
+pin and an anonymous public update check require the Tahoe release.
+
 ## Published Recommended v0.116.2 update
 
 On 2026-12-21 [workflow 50887725090](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/50887725090)
