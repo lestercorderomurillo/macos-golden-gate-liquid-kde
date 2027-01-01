@@ -8,6 +8,34 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published Experimental v0.120.1 update
+
+On 2027-01-01 [workflow 53204581726](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53204581726)
+published [Golden Gate v0.120.1](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.120.1)
+at `71d94c4ab393054ceaa6b636b03ccc26f2fefbe3` after the maintainer approved
+the centered General header in the two edition previews.
+
+On CachyOS, a clean v0.120.0 checkout (`6fbc800ba446`) first rehearsed
+the update to `4415bbaf952c` using local metadata and transport.
+The first anonymous check immediately after publication still reported
+v0.120.0. After the 60-second cache interval, a clean v0.120.0 checkout
+ran `./installer --check-update` and found v0.120.1 with its published
+summary on Experimental. `./installer --update` advanced to the tagged
+commit. The fetched commit and VERSION matched,
+the checkout stayed clean and Experimental remained selected. The
+release evidence passed and a repeat check found no further update.
+A separate v0.116.2 checkout stayed current on Recommended. These
+checks exercised the source updater in isolation and left the host
+desktop unchanged.
+
+The wrapper pins [Tahoe v0.120.1](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/tag/v0.120.1)
+at `ea81c6d767eb0c419239b58f0ba40cfa4669132a`. The tag, published source
+record, embedded checker and downloaded archive matched the pin.
+All 98 wrapper tests passed with this pin. In isolation,
+`./installer --prepare` loaded the pinned archive, applied Golden
+Gate defaults and reused the prepared files on a second run. The
+startup files and component manifest passed verification.
+
 ## General settings header for v0.120.1
 
 On 2027-01-01, Golden Gate `72c96848` staged local Tahoe `4693b93a`
