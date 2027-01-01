@@ -8,14 +8,41 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
-## Experimental v0.120.0 candidate
+## Published Experimental v0.120.0 update
+
+On 2027-01-01 [workflow 53202160423](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53202160423)
+published [Golden Gate v0.120.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.120.0)
+at `6fbc800ba446d9ed607a67550342cc5012ddeede` after the maintainer approved
+the revised 69-capture review for Experimental.
+
+On CachyOS, a clean v0.119.0 checkout (`2bd734af850e`) first rehearsed
+the update to `f8c4fba295bc` using local metadata and transport.
+After publication, a separate v0.119.0 checkout ran
+`./installer --check-update` without credentials and found v0.120.0
+with its published summary on Experimental. `./installer --update`
+advanced to the tagged commit. The fetched commit and VERSION matched,
+the checkout stayed clean and Experimental remained selected. The
+release evidence passed and a repeat check found no further update.
+A separate v0.116.2 checkout stayed current on Recommended. These
+checks exercised the source updater in isolation and left the host
+desktop unchanged.
+
+The wrapper pins [Tahoe v0.120.0](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/releases/tag/v0.120.0)
+at `13e1ad47be964fb9070c1a2e0f8dfc2e25135c8f`. The tag, published source
+record, embedded checker and downloaded archive matched the pin.
+All 98 wrapper tests passed with this pin. In isolation,
+`./installer --prepare` loaded the pinned archive, applied Golden
+Gate defaults and reused the prepared files on a second run. The
+startup files and component manifest passed verification.
+
+## Experimental v0.120.0 desktop checks
 
 On 2027-01-01 all 98 wrapper tests passed on CachyOS. Using local release
 metadata and transport, a clean v0.119.0 checkout updated to `225f1b2f`,
 kept Experimental selected and found no second update. Switching to
 Recommended offered no downgrade. A temporary pin verified a local Tahoe
-archive, the Golden Gate defaults, startup and cache reuse. The real pin
-still points to the published v0.119.0 source.
+archive, the Golden Gate defaults, startup and cache reuse. At that stage the pin
+still pointed to the published v0.119.0 source.
 
 On an isolated KDE neon 24.04 Wayland desktop with Plasma 6.8.1 and Qt
 6.11.1, the wrapper prepared a local Tahoe candidate (`f8b791ff`). The
