@@ -8,6 +8,29 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Experimental v0.120.0 candidate
+
+On 2027-01-01 all 98 wrapper tests passed on CachyOS. Using local release
+metadata and transport, a clean v0.119.0 checkout updated to `225f1b2f`,
+kept Experimental selected and found no second update. Switching to
+Recommended offered no downgrade. A temporary pin verified a local Tahoe
+archive, the Golden Gate defaults, startup and cache reuse. The real pin
+still points to the published v0.119.0 source.
+
+On an isolated KDE neon 24.04 Wayland desktop with Plasma 6.8.1 and Qt
+6.11.1, the wrapper prepared a local Tahoe candidate (`f8b791ff`). The
+backend installed Golden Gate over the Tahoe guest with an explicit layout
+reset and dark appearance. The flat Settings sidebar, section navigation,
+search, Force Quit integration assets, folder views, Spotlight preview,
+offline recognition, snapping and optional session prompts were checked.
+A final Downloads QML change (`e6b0bf47`) was applied directly to the
+guest and checked after restarting Plasma. Uninstall restored the Plasma
+desktop, removed the logout override and preserved the test files.
+
+This run used a local source override. A published paired upgrade and a
+fresh Golden Gate installation were outside its coverage. The shared
+Tahoe test record describes the capture and environment limits.
+
 ## Published Experimental v0.119.0 update
 
 On 2026-12-31 [workflow 53066677414](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53066677414)
