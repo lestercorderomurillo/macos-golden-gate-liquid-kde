@@ -1,55 +1,35 @@
 {
-  "version": "0.118.0",
+  "version": "0.119.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Fix side Dock magnification, glass and tooltip lifetime (Golden Gate #36, #37 and #43), Desktop wallpaper loading (Golden Gate #42) and incorrect KWin script warnings (Tahoe #262) on Experimental.",
+  "scope": "Support Keep changes and update in Golden Gate Settings. Prepare the selected release with its verified Tahoe source and preserve local work in both original copies.",
   "checks": [
     {
-      "command": "Run 80 Golden Gate wrapper tests on CachyOS before the pin update",
+      "command": "Run python3 -m pytest -q tests on CachyOS with the final pin. All 98 tests passed, including preservation of both checkouts, retries, changed offers and invalid releases.",
       "result": "passed"
     },
     {
-      "command": "Prepare local Tahoe 36f6fc5e with Golden Gate defaults and run 50 focused tests in the prepared tree",
+      "command": "On KDE neon Wayland, exercise the Settings buttons, cancel, retry, reopen the verified copy, confirm installation with the isolated launcher probe and check the recorded version. Verify the layout in 16 languages at 700 logical pixels in light and dark appearances.",
       "result": "passed"
     },
     {
-      "command": "Exercise the shared installer and desktop with Golden Gate defaults in an isolated KDE neon Wayland upgrade from v0.117.0, including side Dock, touch input, wallpaper loading and script detection",
+      "command": "On a divergent Golden Gate checkout, open a separate review in Settings. Confirm that cancellation and retry reuse the same verified copy without changing the original files.",
       "result": "passed"
     },
     {
-      "command": "Rehearse ./installer --check-update and ./installer --update from v0.117.0 and v0.116.2 with local release metadata and Git transport. Check Experimental advances once and Recommended stays at v0.116.2.",
+      "command": "Verify Tahoe workflow 53066171964, v0.119.0 tag, commit a4f5b29dfd82, source asset, embedded evidence checker and downloaded archive. Run check_pair.py with the archive and .github/scripts/verify_upstream_release.py.",
       "result": "passed"
     },
     {
-      "command": "Prepare Tahoe with Golden Gate defaults, compare the component manifest and run 66 Dock and glass checks",
+      "command": "Rehearse ./installer --check-update and ./installer --update from v0.118.0 with local metadata and transport. Verify the v0.119.0 summary, clean checkout, Experimental selection and repeat check. Confirm Recommended v0.116.2 does not downgrade an updated copy.",
       "result": "passed"
     },
     {
-      "command": "Upgrade the shared applet on KDE neon, compare side and bottom Dock frames in light and dark modes, check the pointer sweep and dismissal, then switch back to light.",
-      "result": "passed"
-    },
-    {
-      "command": "Rehearse the revised Experimental summary and installer update from v0.117.0 to Tahoe 64bc39ff and Golden Gate 1a00e0f with local Git and metadata. Check the next query offers nothing.",
-      "result": "passed"
-    },
-    {
-      "command": "Golden Gate 7a3e57b passed both jobs in Actions run 53058770214 with the existing Tahoe pin. Prepare Tahoe 902daa63 separately and run ten local Dock and icon tests.",
-      "result": "passed"
-    },
-    {
-      "command": "Rehearse verification of the Tahoe source asset, sparse release checkout, pair consistency and Experimental flags with local tags. Open the staged installer and Desktop settings offscreen.",
-      "result": "passed"
-    },
-    {
-      "command": "Verify Tahoe release workflow 53060547822, tag, source asset, archive SHA-256 and embedded evidence checker. Run check_pair.py against the published archive.",
-      "result": "passed"
-    },
-    {
-      "command": "Prepare the publicly pinned Tahoe archive with Golden Gate defaults. Verify its startup manifest, component hashes and cache reuse. Pass the 80 wrapper tests with the final pin.",
+      "command": "Use ./installer --prepare with the verified Tahoe archive. Check Golden Gate defaults, startup files, component manifest and cache reuse.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-31 the maintainer approved the revised side Dock glass comparison (SHA-256 prefix fd0b23fbf904) and authorized the v0.118.0 Experimental release for both editions.",
-  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38). The earlier wrapper CI used v0.117.0. Final local preparation used the published v0.118.0 pin on CachyOS without a separate desktop installation.",
-  "source_sha256": "25f45623b65959e618e8f9d0bc09e71f7a13ca39e8b9daef6aac8b9d2d919b38"
+  "approval": "On 2026-12-31 the maintainer authorized publication of the Software Update feature after reviewing the Tahoe and Golden Gate previews (SHA-256 prefixes 99a41a804e9d, 59413c62cddd, 939a3e69c8dd and efacd2627478). The release is Experimental.",
+  "coverage_limits": "The first local upgrade rehearsal used a temporary Tahoe pin. The wizard exercised 0.117.0 and 0.118.0 fixtures with candidate code. The guest ran KDE neon 24.04, Plasma 6.8.1 and Qt 6.11.1 on Wayland. The probe installed the Settings launcher and recorded the version in a test home. It skipped the privileged desktop installation. Public upgrade checks follow publication. Full CI runs separately.",
+  "source_sha256": "e193513d8b8d4bf77b7acd51a8274bdcbadb634486e620f9ed276c4df9208919"
 }
