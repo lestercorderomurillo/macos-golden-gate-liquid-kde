@@ -8,6 +8,25 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published Experimental v0.118.0 update
+
+On 2026-12-31 [workflow 53061420065](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53061420065)
+published [Golden Gate v0.118.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.118.0)
+at `3edfc521c594e528dc21dcdb06283cacd395ffd0` after approval of the revised Dock glass.
+
+An isolated checkout of v0.117.0 found the release and expected summary
+through the public Experimental channel without credentials. Running
+`./installer --update` reached the tagged commit, kept Experimental
+selected and left a clean checkout. The release evidence passed and a
+second check offered no further update. A separate check from v0.116.2
+kept Recommended at v0.116.2. These checks exercised the source updater
+without changing the host desktop.
+
+The updated wrapper retained the verified Tahoe pin `bce71e51f8db`.
+The published source asset, tag and archive passed the paired checks.
+Preparing the pinned archive on CachyOS preserved the edition defaults
+and component manifest. Cache reuse and all 80 wrapper tests passed.
+
 ## Experimental v0.118.0 candidate checks
 
 ### Experimental CI and packaging rehearsal
