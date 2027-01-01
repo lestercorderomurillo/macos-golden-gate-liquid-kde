@@ -38,10 +38,18 @@
     {
       "command": "Rehearse verification of the Tahoe source asset, sparse release checkout, pair consistency and Experimental flags with local tags. Open the staged installer and Desktop settings offscreen.",
       "result": "passed"
+    },
+    {
+      "command": "Verify Tahoe release workflow 53060547822, tag, source asset, archive SHA-256 and embedded evidence checker. Run check_pair.py against the published archive.",
+      "result": "passed"
+    },
+    {
+      "command": "Prepare the publicly pinned Tahoe archive with Golden Gate defaults. Verify its startup manifest, component hashes and cache reuse. Pass the 80 wrapper tests with the final pin.",
+      "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "The maintainer approved the first preview and requested matching glass on the sides. The revised comparison was supplied on 2026-12-31. Publication is pending visual review.",
-  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38). CI used the existing v0.117.0 pin. The v0.118.0 staging check used a local pin, local tags and simulated publication.",
-  "source_sha256": "8b10435b39506e0244efd0c056d7e44359cb7d5e8ce46fa45a3ebb1fb2c323d8"
+  "approval": "On 2026-12-31 the maintainer approved the revised side Dock glass comparison (SHA-256 prefix fd0b23fbf904) and authorized the v0.118.0 Experimental release for both editions.",
+  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38). The earlier wrapper CI used v0.117.0. Final local preparation used the published v0.118.0 pin on CachyOS without a separate desktop installation.",
+  "source_sha256": "25f45623b65959e618e8f9d0bc09e71f7a13ca39e8b9daef6aac8b9d2d919b38"
 }
