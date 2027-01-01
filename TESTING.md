@@ -31,6 +31,19 @@ This run used a local source override. A published paired upgrade and a
 fresh Golden Gate installation were outside its coverage. The shared
 Tahoe test record describes the capture and environment limits.
 
+### Dock folder review
+
+A second isolated neon session prepared Golden Gate `f55a6799` against
+local Tahoe source. The installer used the dark appearance and an
+explicit layout reset. The Downloads applet received the updated shared
+QML from `1ecfe1e2` directly in the guest, followed by a Plasma restart.
+At 1920 × 1080 and 100% scale the view menu, Fan, Grid and List opened.
+Backspace returned from the Projects grid. Hover and Right Arrow opened
+two nested List menus. Space previewed the hovered file and Escape
+restored the selection. Left Arrow and Escape closed individual menus.
+Open in Finder opened the selected subfolder in Dolphin. The shared
+Tahoe record covers the light appearance and the additional scale checks.
+
 ## Published Experimental v0.119.0 update
 
 On 2026-12-31 [workflow 53066677414](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53066677414)
