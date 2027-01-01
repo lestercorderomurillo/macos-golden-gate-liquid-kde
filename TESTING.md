@@ -8,6 +8,24 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Published Experimental v0.119.0 update
+
+On 2026-12-31 [workflow 53066677414](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53066677414)
+published [Golden Gate v0.119.0](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/releases/tag/v0.119.0)
+at `2bd734af850e56e1b26468ef3eaaeefdd108f0d0` after the maintainer reviewed the Software Update controls.
+
+On CachyOS, a clean, isolated v0.118.0 checkout found v0.119.0 and its
+summary through the public Experimental channel without credentials.
+`./installer --update` reached the tagged commit, preserved the channel and
+left the checkout clean. The release evidence passed. A second check found
+no newer release. A separate v0.116.2 checkout stayed current on Recommended.
+These checks covered the source updater and left the host desktop unchanged.
+
+The wrapper retained the verified Tahoe pin `a4f5b29dfd82`.
+The published tag, source record and downloaded archive passed the paired
+checks. The pinned installer loaded Golden Gate defaults, passed the component
+manifest check and reused its prepared files. All 98 wrapper tests passed.
+
 ## Keeping local changes in Software Update
 
 On 2026-12-31, 90 focused wrapper tests passed on CachyOS. Disposable
