@@ -8,6 +8,21 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## General settings header for v0.120.1
+
+On 2027-01-01, Golden Gate `72c96848` staged local Tahoe `4693b93a`
+using the wrapper. The staged General page matched the shared source.
+On a prepared KDE neon 24.04 guest running Plasma 6.8.1 and Qt 6.11.1
+on Wayland, the installed Golden Gate Settings launcher opened General
+in dark mode. The monitor, model and operating system were centered
+above the hardware card. The full page fit at 1000 × 620 logical pixels
+on a 1920 × 1080 display at 100% scale. The original capture has SHA-256
+prefix `937da2e5bc3a`. The launcher was removed after the check.
+
+This check used the existing guest desktop and a local source override.
+The Tahoe test record covers the shared regression tests, scaling checks
+and the QEMU fault after guest poweroff.
+
 ## Published Experimental v0.120.0 update
 
 On 2027-01-01 [workflow 53202160423](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53202160423)
