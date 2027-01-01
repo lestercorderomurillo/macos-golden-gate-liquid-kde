@@ -30,10 +30,18 @@
     {
       "command": "Rehearse the revised Experimental summary and installer update from v0.117.0 to Tahoe 64bc39ff and Golden Gate 1a00e0f with local Git and metadata. Check the next query offers nothing.",
       "result": "passed"
+    },
+    {
+      "command": "Golden Gate 7a3e57b passed both jobs in Actions run 53058770214 with the existing Tahoe pin. Prepare Tahoe 902daa63 separately and run ten local Dock and icon tests.",
+      "result": "passed"
+    },
+    {
+      "command": "Rehearse verification of the Tahoe source asset, sparse release checkout, pair consistency and Experimental flags with local tags. Open the staged installer and Desktop settings offscreen.",
+      "result": "passed"
     }
   ],
   "captures": [],
   "approval": "The maintainer approved the first preview and requested matching glass on the sides. The revised comparison was supplied on 2026-12-31. Publication is pending visual review.",
-  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38).",
+  "coverage_limits": "KDE neon 24.04, Plasma and KWin 6.8.1, Wayland x86_64. Virtual touch, generated wallpapers and a test user script. No ARM hardware, Plasma 6.6.7, MACsimize6 installation or exact reproduction of the intermittent crash. Public update checks follow publication. The live guest used the shared source with Golden Gate defaults. The rehearsal used a local candidate before the final Tahoe pin. Clear icons still lose contrast where a maximized window overlaps an always-visible side Dock (Golden Gate #38). CI used the existing v0.117.0 pin. The v0.118.0 staging check used a local pin, local tags and simulated publication.",
   "source_sha256": "8b10435b39506e0244efd0c056d7e44359cb7d5e8ce46fa45a3ebb1fb2c323d8"
 }

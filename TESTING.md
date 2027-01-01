@@ -10,6 +10,29 @@
 
 ## Experimental v0.118.0 candidate checks
 
+### Experimental CI and packaging rehearsal
+
+On 2026-12-31 Golden Gate `7a3e57b` passed both [CI jobs](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53058770214).
+CI passed 80 wrapper tests and nine staged tests. The staged tests used
+the existing v0.117.0 pin.
+A separate local preparation with Tahoe `902daa63` preserved Golden Gate
+defaults and the component manifest. Ten icon and Dock tests passed.
+
+The [Tahoe matrix](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/53059020182)
+passed 19 jobs. Six primary tests required the local Wayland, KWin X11
+and Rounded Corners setup and passed there. The neon job reused the
+previous week's matching SDK during an outage at both package endpoints.
+All 433 [Dock tests](https://github.com/lestercorderomurillo/macos-tahoe-liquid-kde/actions/runs/53059023546)
+passed without skips.
+
+Both editions opened the installer and navigated from Display to Desktop
+offscreen. The packaging rehearsal used the Tahoe candidate archive from
+GitHub, local tags, a temporary Golden Gate pin and a simulated release
+command. The source, icon ZIP, pair, release evidence and Experimental
+flags passed verification. Anonymous public checks still reported
+v0.117.0 Experimental and v0.116.2 Recommended in both editions.
+The final public pin and upgrades require publication.
+
 ### Side Dock glass revision
 
 On 2026-12-31 the same test profile installed the first candidate and
