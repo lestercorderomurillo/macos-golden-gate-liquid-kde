@@ -1,35 +1,31 @@
 {
-  "version": "0.120.0",
+  "version": "0.120.1",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Deliver Golden Gate with the verified Tahoe v0.120.0 source. Make Settings searchable, organize controls by task and add Dock folder views with cascading submenus, Drop Shelf, Quick Look text recognition and window snapping. Include community fixes for layout retention, Dock spacing and feedback, Force Quit and optional session prompts. Center computer details and size warning and checkbox labels to their text.",
+  "scope": "Restore the centered monitor, model and operating system above the hardware card in Settings → General. Preserve the existing links while the hardware probe runs.",
   "checks": [
     {
-      "command": "Verify Tahoe workflow 53201825541, v0.120.0 commit 13e1ad47be964fb9070c1a2e0f8dfc2e25135c8f, the published source record, embedded checker and downloaded archive with verify_upstream_release.py and check_pair.py.",
+      "command": "Run the focused General header and Settings navigation tests on CachyOS. Both editions failed the new regression on v0.120.0. All four cases passed with the fix at 700 and 1000 logical pixels. An additional offscreen probe checked the reported model, a long name, Arabic text and an unknown OS at 100%, 150% and 200%.",
       "result": "passed"
     },
     {
-      "command": "Run all 98 wrapper tests on CachyOS with the release pin. Prepare an isolated copy from the verified archive, check edition defaults, startup files and component hashes, and confirm cache reuse.",
+      "command": "Open General through the installed Settings launcher in light Tahoe 4693b93a and dark Golden Gate 72c96848 on KDE neon. Check the centered stack and all shortcuts, then close Settings and remove each test launcher.",
       "result": "passed"
     },
     {
-      "command": "Install Golden Gate in dark mode over the isolated Tahoe test desktop. Exercise the full-height Settings sidebar, search, previews, local text recognition, window snapping and session prompt cancellation.",
+      "command": "Verify Tahoe workflow 53204310680, v0.120.1 commit ea81c6d767eb0c419239b58f0ba40cfa4669132a, the source record, embedded checker and downloaded archive with verify_upstream_release.py and check_pair.py.",
       "result": "passed"
     },
     {
-      "command": "In KDE neon on Wayland, change among Fan, Grid and List, open two nested folders by pointer and keyboard, preview a file and return to it. Verify uninstall restores Plasma and preserves test files.",
+      "command": "Run the wrapper tests with the release pin. Prepare an isolated copy from the published archive and verify the General source, edition defaults, startup files, component manifest and cache reuse.",
       "result": "passed"
     },
     {
-      "command": "Review Force Quit and session dialogs on the installed light and dark desktops. Check that both English labels fit on one line and that the hardware details stay centered with sample data.",
-      "result": "passed"
-    },
-    {
-      "command": "Rehearse ./installer --check-update and ./installer --update from a clean v0.119.0 checkout using local release metadata and transport. Verify the summary and fast-forward to f8c4fba295bc, a clean checkout, the Experimental selection, no second update and no downgrade on Recommended v0.116.2.",
+      "command": "Rehearse ./installer --check-update and ./installer --update from v0.120.0 with local metadata and transport. Check the summary, clean fast-forward to 4415bbaf952c, Experimental selection, no subsequent update and no downgrade on Recommended v0.116.2.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2027-01-01 the maintainer directed an Experimental release after delivery of the revised 38-page Tahoe and Golden Gate preview with 69 captures (PDF SHA-256 7623def2857630ad85217b174b53d68438e980b19cd238c216798b2e4ef927e6). The preview includes the one-line Force Quit warning, session prompts, centered About details and cascading folder menus. The review files remain local.",
-  "coverage_limits": "Guest runs used a local Tahoe source override before pinning. The Golden Gate installation used an existing test desktop with a layout reset. KDE neon 24.04, Plasma 6.8.1 and Qt 6.11.1 ran on Wayland with one virtual display. Some updated QML was loaded in place. Power actions were simulated. About used sample hardware. The final preview run encountered a Plasma crash in KSvg during Tahoe setup and a VM interruption during Golden Gate setup. Plasma restarted and the wrapper retry completed. QEMU also faulted after guest shutdown. Causes remain unresolved. See TESTING.md for revisions and limitations. The prepublication updater used local fixtures. Public channel verification follows publication. Full CI runs separately.",
-  "source_sha256": "5b7013c91bbffe718f2cf8f496e05a30e29295a1d62030c74d005d6f3db12e1b"
+  "approval": "On 2027-01-01 the maintainer directed publication on Experimental after seeing the corrected General header in Tahoe (SHA-256 prefix 06a61a025b0f) and Golden Gate (937da2e5bc3a). The preview captures remain local.",
+  "coverage_limits": "The two focused captures used the installed Settings launchers on a prepared KDE neon 24.04 desktop with Plasma 6.8.1 and Qt 6.11.1 on Wayland at 100% scale. The wrapper used local Tahoe source for the preview. This run did not reinstall the whole desktop. QEMU faulted on the host after guest poweroff. The overlay passed qemu-img check. The prepublication upgrade used local metadata and transport. Full CI runs separately.",
+  "source_sha256": "65d333255c01c9b645fad8a6b9241f64d51af394c237dd8aad61a2d0674d3e40"
 }
