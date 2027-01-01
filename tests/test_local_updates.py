@@ -8,6 +8,8 @@
 
 """Exercise update decisions against real disposable git histories, without GitHub."""
 from contextlib import nullcontext
+import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -296,6 +298,189 @@ def test_explicit_update_fast_forwards_without_launching_wizard(release_pair):
     assert git(sibling, "rev-parse", "HEAD") == new
     assert fetches == [wrapper, sibling]
     assert len(restarts) == 1 and restarts[0][1][-1] == "--update"
+
+
+@pytest.fixture
+def settings_release(release_pair, monkeypatch):
+    wrapper, sibling, remote, old, new, fetches, restarts = release_pair
+    archive = subprocess.check_output(["git", "-C", str(remote), "archive", "--format=tar.gz",
+                                       "--prefix=tahoe/", new])
+    git(remote, "checkout", "-q", new)
+    (remote / "upstream.json").write_text(json.dumps({
+        "repository": bootstrap.TAHOE_REPOSITORY, "commit": new, "version": "0.61.10",
+        "sha256": hashlib.sha256(archive).hexdigest(),
+    }))
+    release = commit(remote, "verified wrapper pin")
+    git(remote, "tag", "-f", "v0.61.10")
+    monkeypatch.setenv("MTTKDE_SETTINGS_UPDATE", "1")
+    monkeypatch.setenv("MTTKDE_SETTINGS_PRESERVE", "1")
+    monkeypatch.setenv("MTTKDE_SETTINGS_VERSION", "0.61.10")
+    monkeypatch.setenv("XDG_STATE_HOME", str(wrapper.parent / "state"))
+    monkeypatch.setattr(bootstrap.urllib.request, "urlopen", lambda *args, **kwargs: io.BytesIO(archive))
+    monkeypatch.setattr(bootstrap.os, "chdir", lambda path: None)
+    return wrapper, sibling, remote, old, release, fetches, restarts
+
+
+@pytest.mark.parametrize("state", ["clean", "diverged", "already-current", "local-version", "occupied"])
+def test_settings_preserves_both_sources_through_review(settings_release, monkeypatch, capsys, state):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    candidate = wrapper / "build" / ("settings-release-" + release)
+    if state == "occupied":
+        candidate.mkdir(parents=True)
+        (candidate / "installer").write_text("private")
+    if state in ("diverged", "already-current", "local-version"):
+        if state == "local-version":
+            record = wrapper.parent / "state/mac-tahoe-liquid-kde/installed-version"
+            record.parent.mkdir(parents=True)
+            record.write_text("0.61.9\n")
+            (wrapper / "VERSION").write_text("1.0.0\n")
+        elif state == "already-current":
+            (wrapper / "VERSION").write_text("0.61.10\n")
+        (wrapper / "bootstrap.py").write_text("local wrapper")
+        commit(wrapper, "local changes")
+        (sibling / "installer").write_text("staged")
+        git(sibling, "add", "installer")
+        (sibling / "installer").write_text("working")
+        (sibling / "experiment.py").write_text("work in progress")
+
+    def snapshot(root):
+        return (git(root, "rev-parse", "HEAD"), git(root, "branch", "--show-current"),
+                git(root, "status", "--porcelain"), git(root, "show", ":installer"),
+                (root / "installer").read_bytes(), (root / "bootstrap.py").read_bytes())
+
+    before = [snapshot(root) for root in (wrapper, sibling)]
+    key = release + ("-1" if state == "occupied" else "")
+    prepared = wrapper / "build" / ("settings-release-" + key)
+    for _ in range(2):
+        assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 0
+        assert capsys.readouterr().out == f"MTTKDE_UPDATE_READY={key}\n"
+        assert not restarts
+        # The tag is rechecked on retry but the installer archive can be reused.
+        monkeypatch.setattr(bootstrap, "ROOT", prepared)
+        monkeypatch.setattr(bootstrap, "download", lambda *a: pytest.fail("repeat download"))
+    assert fetches == [wrapper, wrapper]
+    if state == "occupied":
+        assert (candidate / "installer").read_text() == "private"
+    assert git(prepared, "rev-parse", "HEAD") == release
+    assert not git(prepared, "branch", "--show-current")
+    assert not list((prepared / "build").glob("settings-release-*"))
+    for flag in ("MTTKDE_SETTINGS_UPDATE", "MTTKDE_SETTINGS_VERSION"):
+        monkeypatch.delenv(flag)
+    monkeypatch.setenv("MAC_TAHOE_REVIEW_UPDATE", "0.61.10")
+    monkeypatch.setattr(bootstrap, "latest_release", lambda *a, **kw: pytest.fail("review update query"))
+    assert bootstrap.main("installer", ["--mode=settings", "--section=updates"]) == 0
+    assert len(restarts) == 1
+    staged = Path(restarts[0][1][1]).parent
+    assert staged.parent == prepared / "build"
+    assert (staged / "VERSION").read_text().strip() == "0.61.10"
+    assert (staged / "installer").read_text() == "# installer\n"
+    assert not (staged / "experiment.py").exists()
+    assert json.loads((staged / "src/scripts/defaults.json").read_text())["wallpaper"] == "MacGoldenGate"
+    assert before == [snapshot(root) for root in (wrapper, sibling)]
+    assert bootstrap.implicit_sibling() == sibling
+    assert "MTTKDE_SETTINGS_PRESERVE" not in bootstrap.os.environ
+
+
+@pytest.mark.parametrize("edited", ["wrapper", "snapshot"])
+def test_settings_update_keeps_edits_to_cancelled_review(settings_release, monkeypatch, capsys, edited):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    candidate = wrapper / "build" / ("settings-release-" + release)
+    assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 0
+    assert capsys.readouterr().out == f"MTTKDE_UPDATE_READY={release}\n"
+    path = candidate / "installer" if edited == "wrapper" else next((candidate / "build").glob("*/installer"))
+    path.write_text("my changes")
+    monkeypatch.setattr(bootstrap, "ROOT", candidate)
+    assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 0
+    assert capsys.readouterr().out == f"MTTKDE_UPDATE_READY={release}-1\n"
+    assert path.read_text() == "my changes"
+    assert git(wrapper, "rev-parse", "HEAD") == git(sibling, "rev-parse", "HEAD") == old
+
+
+def test_settings_update_skips_missing_registered_copy(settings_release, capsys):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    candidate = wrapper / "build" / ("settings-release-" + release)
+    git(wrapper, "worktree", "add", "--detach", str(candidate), old)
+    moved = candidate.with_name("moved")
+    candidate.rename(moved)
+    try:
+        assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 0
+        assert capsys.readouterr().out == f"MTTKDE_UPDATE_READY={release}-1\n"
+        assert not candidate.exists()
+        assert f"worktree {candidate}\n" in git(wrapper, "worktree", "list", "--porcelain")
+    finally:
+        moved.rename(candidate)
+        git(wrapper, "worktree", "remove", str(candidate))
+
+
+@pytest.mark.parametrize("collision", ["directory", "symlink"])
+def test_settings_update_preserves_destination_created_during_download(
+        settings_release, monkeypatch, capsys, collision):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    candidate = wrapper / "build" / ("settings-release-" + release)
+    original = bootstrap.download
+    targets = []
+
+    def download(pin, destination):
+        original(pin, destination)
+        digest = bootstrap.snapshot_digest((candidate / "bootstrap.py").read_bytes(), pin,
+                                           json.loads((candidate / "defaults.json").read_text()))
+        target = candidate / "build" / digest.hexdigest()[:20]
+        if collision == "symlink":
+            target.symlink_to(sibling, target_is_directory=True)
+        else:
+            target.mkdir()
+            (target / "notes").write_text("personal notes")
+        targets.append(target)
+
+    monkeypatch.setattr(bootstrap, "download", download)
+    assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 1
+    assert "MTTKDE_UPDATE_ERROR=occupied" in capsys.readouterr().err.splitlines()
+    target, = targets
+    if collision == "symlink":
+        assert target.is_symlink() and target.resolve() == sibling
+    else:
+        assert (target / "notes").read_text() == "personal notes"
+
+
+@pytest.mark.parametrize("failure", ["changed-offer", "missing-version", "downgrade", "wrong-tag",
+                                     "unsafe-path", "bad-archive", "disabled"])
+def test_settings_preserve_refuses_unverified_releases(settings_release, monkeypatch, capsys, failure):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    if failure == "changed-offer":
+        monkeypatch.setenv("MTTKDE_SETTINGS_VERSION", "0.61.11")
+    elif failure == "missing-version":
+        monkeypatch.delenv("MTTKDE_SETTINGS_VERSION")
+    elif failure == "downgrade":
+        (wrapper / "VERSION").write_text("1.0.0\n")
+        commit(wrapper, "newer edition")
+    elif failure == "wrong-tag":
+        git(remote, "tag", "-f", "v0.61.10", old)
+    elif failure == "unsafe-path":
+        (wrapper / "build").symlink_to(sibling, target_is_directory=True)
+    elif failure == "bad-archive":
+        monkeypatch.setattr(bootstrap.urllib.request, "urlopen", lambda *a, **kw: io.BytesIO(b"bad"))
+    elif failure == "disabled":
+        monkeypatch.setenv("MAC_TAHOE_NO_UPDATE_CHECK", "true")
+    head = git(wrapper, "rev-parse", "HEAD")
+    assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 1
+    output = capsys.readouterr()
+    assert "MTTKDE_UPDATE_READY" not in output.out
+    reason = "changed" if failure in {"changed-offer", "missing-version", "downgrade"} else "verification"
+    assert "MTTKDE_UPDATE_ERROR=" + reason in output.err.splitlines()
+    assert not restarts and git(wrapper, "rev-parse", "HEAD") == head
+    assert git(sibling, "rev-parse", "HEAD") == old
+    assert not git(sibling, "status", "--porcelain")
+
+
+def test_settings_update_requires_matching_launcher_and_request(settings_release, monkeypatch):
+    wrapper, sibling, remote, old, release, fetches, restarts = settings_release
+    assert bootstrap.main("installer", ["--update"]) == 1
+    for flag in ("MTTKDE_SETTINGS_UPDATE", "MTTKDE_SETTINGS_PRESERVE"):
+        with monkeypatch.context() as patch:
+            patch.delenv(flag)
+            assert bootstrap.main("installer", ["--update", "--keep-changes"]) == 1
+    assert not fetches and not restarts
+    assert git(wrapper, "rev-parse", "HEAD") == git(sibling, "rev-parse", "HEAD") == old
 
 
 def test_relaunch_uses_newest_local_checkout_offline(release_pair, monkeypatch):

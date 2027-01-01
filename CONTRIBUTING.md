@@ -20,6 +20,14 @@ Forks and archive installations receive updates from their distributor.
 A standalone packaged wrapper stages the Tahoe release pinned in `upstream.json`.
 Downstream maintainers can package a new upstream release on their own schedule.
 
+In Software Update, **Keep changes and update** prepares the selected Golden
+Gate tag in a detached worktree under `build/settings-release-<commit>`.
+It verifies and stages that tag's pinned Tahoe archive, leaving both original
+checkouts in place. Local edits stay in those checkouts and are excluded from
+the installation. Cancelling and retrying reuses the verified copy. An occupied
+or edited copy gets a numbered alternative. Keep the prepared files while the
+installed Settings launcher uses them.
+
 ## Installer storage maintenance
 
 The recommended `--filter=blob:none` clone keeps full ancestry and downloads

@@ -9,7 +9,7 @@
 """Use local Tahoe sources when available, otherwise fetch a published release."""
 
 import fcntl
-from contextlib import ExitStack
+from contextlib import ExitStack, redirect_stdout
 import gzip
 import hashlib
 from http.client import IncompleteRead
@@ -33,6 +33,11 @@ ENTRY_POINTS = {"install", "uninstall", "installer", "test", "vm"}
 UPDATE_ENTRY_POINTS = {"install", "installer"}
 TAHOE_REPOSITORY = "lestercorderomurillo/macos-tahoe-liquid-kde"
 GOLDEN_GATE_REPOSITORY = "lestercorderomurillo/macos-golden-gate-liquid-kde"
+SETTINGS_RELEASE = re.compile(r"settings-release-([0-9a-f]{40})(?:-[1-9][0-9]{0,2})?")
+
+
+class SettingsUpdateError(ValueError):
+    """A reason the Settings window can localize without exposing tool output."""
 
 
 def active_prepared(cache: Path) -> set[Path] | None:
@@ -288,9 +293,9 @@ def local_files(source: Path) -> list[str]:
                   if name and ((source / name).is_file() or (source / name).is_symlink()))
 
 
-def linked_release(root: Path, repository: str) -> Path | None:
+def linked_release(root: Path, repository: str, name: str = "installer-release") -> Path | None:
     """Accept only an official linked worktree belonging to this repository."""
-    release = root / "build" / "installer-release"
+    release = root / "build" / name
     if not (release / ".git").is_file() or release.resolve() != release:
         return None
     if not _official_checkout(root, repository) or not _official_checkout(release, repository):
@@ -323,7 +328,8 @@ def installed_release(root: Path, repository: str) -> Path:
 
 def implicit_sibling() -> Path:
     wrapper = ROOT
-    while wrapper.name == "installer-release" and wrapper.parent.name == "build":
+    while wrapper.parent.name == "build" and (wrapper.name == "installer-release"
+                                               or SETTINGS_RELEASE.fullmatch(wrapper.name)):
         wrapper = wrapper.parent.parent
     sibling = (wrapper.parent / "macos-tahoe-liquid-kde").resolve()
     return installed_release(sibling, TAHOE_REPOSITORY)
@@ -415,24 +421,34 @@ def cached_newer_release(cache: Path, recipe: bytes, pin: dict, defaults: dict) 
     return best
 
 
-def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lambda message: None) -> Path:
+def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lambda message: None,
+            pinned_root: Path | None = None) -> Path:
     # Resolve local development sources before making any network request.
-    pin = json.loads((ROOT / "upstream.json").read_text())
-    defaults = json.loads((ROOT / "defaults.json").read_text())
-    source = local_source()
+    root = pinned_root or ROOT
+    pin = json.loads((root / "upstream.json").read_text())
+    defaults = json.loads((root / "defaults.json").read_text())
+    # A separate Settings update must not stage any part of a local sibling
+    # or switch to another release between selection and review.
+    if pinned_root and (not isinstance(pin, dict) or pin.get("repository") != TAHOE_REPOSITORY
+                        or pin.get("version") != (root / "VERSION").read_text().strip()
+                        or not re.fullmatch(r"[0-9a-f]{40}", str(pin.get("commit")))
+                        or not re.fullmatch(r"[0-9a-f]{64}", str(pin.get("sha256")))):
+        raise ValueError("The selected release has no verified installer.")
+    source = None if pinned_root else local_source()
     if (installer_launch and source and not os.environ.get("GOLDEN_GATE_TAHOE_SOURCE")
             and _version((source / "VERSION").read_text()) < _version(pin.get("version", ""))):
         source = None
-    discover = (source is None and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
+    discover = (not pinned_root and source is None
+                and os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK", "").lower() != "true"
                 and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY))
     if discover:
         progress("Checking published Tahoe releases…")
     latest = latest_tahoe() if discover else None
-    recipe = (ROOT / "bootstrap.py").read_bytes()
-    if not source and update_channel() == "experimental":
+    recipe = (root / "bootstrap.py").read_bytes()
+    if not pinned_root and not source and update_channel() == "experimental":
         recipe += b"\0experimental"
     files = local_files(source) if source else []
-    cache = ROOT / "build"
+    cache = root / "build"
     cache.mkdir(exist_ok=True)
     with (cache / ".prepare.lock").open("a") as lock, ExitStack() as repair:
         try:
@@ -445,7 +461,8 @@ def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lam
         if latest and latest.get("commit"):
             if _version(latest["version"]) > _version(pin.get("version", "")):
                 pin = latest
-        elif discover or (installer_launch and source is None and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)):
+        elif discover or (not pinned_root and installer_launch and source is None
+                          and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)):
             pin = cached_newer_release(cache, recipe, pin, defaults)
             if latest and _version(latest["version"]) > _version(pin.get("version", "")):
                 raise ValueError(f"Could not verify the published Tahoe v{latest['version']} update.")
@@ -463,12 +480,16 @@ def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lam
         ready = (target / ".golden-gate-ready").is_file()
         if ready:
             progress("Verifying cached installer files…")
-        if ready and prepared_startup_valid(target):
+        if (ready and prepared_startup_valid(target) and
+                (not pinned_root or (target / ".golden-gate-ready").read_text().strip() == pin["commit"])):
             if lease:
                 lease_prepared(target)
-            prune_prepared(cache, target)
+            if not pinned_root:
+                prune_prepared(cache, target)
             return target
         if target.exists():
+            if pinned_root:
+                raise SettingsUpdateError("occupied")
             active = active_prepared(cache)
             if active is None or target in active:
                 raise ValueError("Close running Golden Gate installers before repairing their source cache")
@@ -503,7 +524,14 @@ def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lam
             (checkout / ".golden-gate-ready").write_text(
                 ("local-development" if source else pin["commit"]) + "\n")
             previous = staging / "previous"
-            if target.exists():
+            if pinned_root:
+                # Claim only a new, empty directory. A file or link created
+                # during the download must never move into disposable staging.
+                try:
+                    target.mkdir()
+                except FileExistsError as exc:
+                    raise SettingsUpdateError("occupied") from exc
+            elif target.exists():
                 target.rename(previous)
             try:
                 checkout.rename(target)
@@ -513,7 +541,8 @@ def prepare(*, lease: bool = False, installer_launch: bool = False, progress=lam
                 raise
         if lease:
             lease_prepared(target)
-        prune_prepared(cache, target)
+        if not pinned_root:
+            prune_prepared(cache, target)
     return target
 
 
@@ -567,7 +596,68 @@ def _clean_checkout(root: Path | None = None) -> bool:
     return status is not None and status.returncode == 0 and not status.stdout.strip()
 
 
-def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool = False) -> Path | None:
+def _valid_settings_release(path: Path, commit: str) -> bool:
+    """Only the verified, detached wrapper may stage the shared installer."""
+    if ((path / ".git").is_symlink()
+            or linked_release(path.parent.parent, GOLDEN_GATE_REPOSITORY, path.name) != path
+            or (path / "build").is_symlink() or (path / "build/.prepare.lock").is_symlink()
+            or (path / "installer").is_symlink() or not (path / "installer").is_file()):
+        return False
+    info = _git("rev-parse", "--show-toplevel", "HEAD", root=path)
+    detached = _git("symbolic-ref", "-q", "HEAD", root=path)
+    status = _git("status", "--porcelain", "--untracked-files=all", "--ignored",
+                  "--", ".", ":(exclude)build", root=path)
+    return bool(info and not info.returncode and info.stdout.splitlines() == [str(path), commit]
+                and detached and detached.returncode == 1
+                and status and not status.returncode and not status.stdout)
+
+
+def _settings_release(root: Path, commit: str, selected: str) -> Path:
+    """Reuse a cancelled review, leaving occupied or edited paths alone."""
+    base = root / "build" / ("settings-release-" + commit)
+    if base.parent.resolve() != base.parent:
+        raise ValueError("Unsafe update destination.")
+    listing = _git("worktree", "list", "--porcelain", "-z", root=root)
+    if not listing or listing.returncode:
+        raise ValueError("The update location could not be verified.")
+    registered = {record.partition("\0")[0] for record in listing.stdout.split("\0\0")}
+    for number in range(1000):
+        path = base if not number else base.with_name(f"{base.name}-{number}")
+        ignored = _git("check-ignore", "-q", "--", str(path), root=root)
+        if not ignored or ignored.returncode or path.resolve() != path:
+            raise ValueError("Unsafe update destination.")
+        created = not path.exists()
+        if created:
+            # The user may have moved a previous copy. Leave its registration
+            # available for recovery and choose a different destination.
+            if f"worktree {path}" in registered:
+                continue
+            result = _git("worktree", "add", "--detach", str(path), commit, root=root)
+            if not result or result.returncode:
+                raise ValueError("The selected release could not be prepared.")
+        if not _valid_settings_release(path, commit):
+            if created:
+                _git("worktree", "remove", str(path), root=root)
+                raise ValueError("The selected release could not be verified.")
+            continue
+        # Download while the original Settings window can still offer a retry.
+        # Only the verified identity goes to the UI.
+        try:
+            with redirect_stdout(sys.stderr):
+                staged = prepare(pinned_root=path)
+        except SettingsUpdateError as exc:
+            if str(exc) == "occupied" and not created:
+                continue
+            raise
+        if ((staged / "VERSION").read_text().strip() != selected
+                or not (staged / "installer").is_file() or (staged / "installer").is_symlink()):
+            raise ValueError("The selected installer is incomplete.")
+        return path
+    raise SettingsUpdateError("occupied")
+
+
+def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool = False,
+                     preserve_version: str | None = None) -> Path | None:
     """Return the checkout containing the verified update, if one was needed."""
     if not _official_checkout(root, repository):
         if explicit:
@@ -581,6 +671,13 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
         return result if result is not None and result.returncode == 0 else None
 
     current = committed_version(root)
+    if preserve_version is not None:
+        # A checkout may already be ahead of the installed desktop.
+        state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+        try:
+            current = (state / "mac-tahoe-liquid-kde/installed-version").read_text().strip() or current
+        except FileNotFoundError:
+            pass
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+|rc[1-9]\d*)", current):
         raise ValueError(f"Could not read the installed {label} version.")
     details = {}
@@ -592,12 +689,18 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
     hints[repository] = latest.removeprefix('v') if latest else None
     os.environ['MAC_TAHOE_RELEASE_HINTS'] = json.dumps(hints)
     if latest is None and explicit:
-        raise ValueError(details.get("error") or f"Could not check {label} for updates.")
+        reason = details.get("error") or f"Could not check {label} for updates."
+        if preserve_version is not None:
+            raise OSError(reason)
+        raise ValueError(reason)
     try:
         working_version = (root / "VERSION").read_text().strip()
     except (OSError, UnicodeError):
         working_version = ""
-    if not latest or _version(latest) < _version(current) or (
+    if preserve_version is not None:
+        if not preserve_version or latest != "v" + preserve_version or _version(latest) < _version(current):
+            raise SettingsUpdateError("changed")
+    elif not latest or _version(latest) < _version(current) or (
             _version(latest) == _version(current) and working_version == current):
         if explicit:
             print(f"{label} v{current}: no newer release on this channel.")
@@ -610,6 +713,8 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
                      "refs/tags/" + latest)
     if fetched is None or fetched.returncode:
         reason = fetched.stderr.strip() if fetched is not None else "Git unavailable or fetch timed out."
+        if preserve_version is not None:
+            raise OSError(reason)
         raise ValueError(f"{available} Could not verify the published update. Git fetch: {reason}")
     target = git_ok("rev-parse", "FETCH_HEAD^{commit}")
     commit = target.stdout.strip() if target is not None else ""
@@ -618,6 +723,8 @@ def _update_checkout(root: Path, repository: str, label: str, *, explicit: bool 
         raise ValueError(f"{available} Could not verify the published update. {release_url}")
     if not _official_checkout(root, repository):
         raise ValueError(f"{label} checkout changed during the update.")
+    if preserve_version is not None:
+        return _settings_release(root, commit, preserve_version)
     if (_clean_checkout(root) and git_ok("merge-base", "--is-ancestor", "HEAD", commit)
             and git_ok("merge", "--ff-only", "--no-overwrite-ignore", commit)):
         print(f"Updated {label}: v{current} → {latest}", flush=True)
@@ -685,6 +792,11 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
         raise ValueError("Unknown entry point")
     args = sys.argv[1:] if args is None else args
     maintenance_requested = entry in UPDATE_ENTRY_POINTS and args == ["--free-space"]
+    preserve = entry == "installer" and os.environ.get("MTTKDE_SETTINGS_PRESERVE") == "1"
+    separate_update = (preserve and args == ["--update", "--keep-changes"]
+                       and os.environ.get("MTTKDE_SETTINGS_UPDATE") == "1")
+    separate_review = (preserve and args == ["--mode=settings", "--section=updates"]
+                       and os.environ.get("MAC_TAHOE_REVIEW_UPDATE"))
     original_no_update = os.environ.get("MAC_TAHOE_NO_UPDATE_CHECK")
     original_uid, original_gid = os.geteuid(), os.getegid()
     started = time.monotonic()
@@ -694,7 +806,36 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             print(f"Golden Gate [{time.monotonic() - started:.1f}s] {message}", file=sys.stderr, flush=True)
 
     try:
-        if entry in UPDATE_ENTRY_POINTS and not os.environ.get("GOLDEN_GATE_TAHOE_SOURCE"):
+        # Older wrappers reject additional --update arguments. A mixed-version
+        # launch must never silently fall back to updating the original in place.
+        if not separate_update and ("--keep-changes" in args or (preserve and "--update" in args)):
+            raise ValueError("This update requires a compatible Settings app.")
+        if separate_update:
+            if not _updates_enabled(entry, args):
+                raise ValueError("Updates are disabled for this invocation.")
+            if original_uid == 0 and os.environ.get("SUDO_UID"):
+                os.setegid(int(os.environ["SUDO_GID"]))
+                os.seteuid(int(os.environ["SUDO_UID"]))
+            # Retry from a cancelled review beside the original checkout, never
+            # inside the previous release's own installer cache.
+            root = ROOT
+            while root.parent.name == "build" and SETTINGS_RELEASE.fullmatch(root.name):
+                parent = root.parent.parent
+                if linked_release(parent, GOLDEN_GATE_REPOSITORY, root.name) != root:
+                    raise ValueError("The update location could not be verified.")
+                root = parent
+            selected = os.environ.get("MTTKDE_SETTINGS_VERSION", "")
+            wrapper = _update_checkout(root, GOLDEN_GATE_REPOSITORY, "Golden Gate",
+                                       explicit=True, preserve_version=selected)
+            print("MTTKDE_UPDATE_READY=" + wrapper.name.removeprefix("settings-release-"))
+            return 0
+        if separate_review:
+            identity = SETTINGS_RELEASE.fullmatch(ROOT.name)
+            if (not identity or not _valid_settings_release(ROOT, identity[1])
+                    or (ROOT / "VERSION").read_text().strip() != separate_review):
+                raise ValueError("The selected release could not be loaded.")
+            os.environ.pop("MTTKDE_SETTINGS_PRESERVE")
+        elif entry in UPDATE_ENTRY_POINTS and not os.environ.get("GOLDEN_GATE_TAHOE_SOURCE"):
             managed = installed_release(ROOT, GOLDEN_GATE_REPOSITORY)
             if managed != ROOT:
                 os.execv(sys.executable, [sys.executable, str(managed / entry), *args])
@@ -738,7 +879,8 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             os.environ["MAC_TAHOE_NO_UPDATE_CHECK"] = "true"
         if entry == "vm" and local_source() is None:
             raise ValueError("A local Tahoe checkout is required for VM testing. Set GOLDEN_GATE_TAHOE_SOURCE.")
-        updates = _updates_enabled(entry, args) and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY)
+        updates = (not separate_review and _updates_enabled(entry, args)
+                   and _official_checkout(ROOT, GOLDEN_GATE_REPOSITORY))
         if updates and os.environ.get("GOLDEN_GATE_UPDATED") != "1":
             progress("Checking Golden Gate releases…")
         if updates:
@@ -752,10 +894,11 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
             os.seteuid(int(os.environ["SUDO_UID"]))
         progress("Preparing installer files…")
         installer_launch = entry in UPDATE_ENTRY_POINTS and args != ["--prepare"] and not maintenance_requested
-        source = prepare(lease=args != ["--prepare"], installer_launch=installer_launch, progress=progress)
+        source = prepare(lease=args != ["--prepare"], installer_launch=installer_launch, progress=progress,
+                         pinned_root=ROOT if separate_review else None)
         maintenance = source / "src/scripts/repository_maintenance.py"
         roots = [ROOT]
-        sibling = local_source()
+        sibling = None if separate_review else local_source()
         if sibling is not None:
             roots.append(sibling)
         maintenance_args = [arg for root in roots for arg in ("--repository", str(root))]
@@ -768,7 +911,12 @@ def main(entry: str = "installer", args: list[str] | None = None) -> int:
                     print("Golden Gate: Git maintenance did not finish; continuing with the update.", file=sys.stderr)
             except (OSError, subprocess.SubprocessError) as exc:
                 print(f"Golden Gate: Git maintenance did not finish: {exc}", file=sys.stderr)
+    except SettingsUpdateError as exc:
+        print(f"MTTKDE_UPDATE_ERROR={exc}", file=sys.stderr)
+        return 1
     except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as exc:
+        if separate_update and isinstance(exc, (ValueError, tarfile.TarError)):
+            print("MTTKDE_UPDATE_ERROR=verification", file=sys.stderr)
         print(f"Golden Gate: {exc}", file=sys.stderr)
         return 1
     finally:

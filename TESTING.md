@@ -8,6 +8,31 @@
   A REWRITE BASED ON THIS IMPLEMENTATION STILL DRAWS ON GOLDEN GATE. CREDIT THE SOURCE.
 -->
 
+## Keeping local changes in Software Update
+
+On 2026-12-31, 90 focused wrapper tests passed on CachyOS. Disposable
+repositories covered clean and divergent copies, staged and unstaged edits,
+occupied destinations and retries after editing or moving a prepared copy.
+Directories and symbolic links created during download stayed intact.
+Changed offers, downgrades, wrong tags, unsafe paths, invalid archives,
+disabled updates and incomplete requests stopped before handoff.
+
+With local release metadata and transport, the shared Settings helper launched
+the Golden Gate wrapper from a divergent 1.0.0 checkout and prepared the 1.0.1
+fixture. A stand-in installer received the review arguments and Golden Gate
+defaults. Retrying from that copy after removing the test archive reused the
+same wrapper and prepared files. The next version check reported the selected
+version as current. Both original checkouts retained their local work. This
+exercise covered the handoff without rendering the wizard or installing a
+desktop.
+
+A separate KDE neon 24.04 guest ran the shared Settings window on Plasma
+6.8.1 and Qt 6.11.1 under Wayland. With local 0.117.0 and 0.118.0 fixtures,
+the preserve action opened the selected Golden Gate review, cancelled, then
+reused the prepared copy on retry. After confirmation the probe installed
+the Settings launcher and recorded the version in an isolated test home.
+The next check was current. The probe skipped the privileged desktop install.
+
 ## Published Experimental v0.118.0 update
 
 On 2026-12-31 [workflow 53061420065](https://github.com/lestercorderomurillo/macos-golden-gate-liquid-kde/actions/runs/53061420065)
