@@ -1,35 +1,35 @@
 {
-  "version": "0.119.0",
+  "version": "0.120.0",
   "gallery_commit": "df8ff9cae25fdc95ccd7b4e3912e16f5b8bd6d8c",
-  "scope": "Support Keep changes and update in Golden Gate Settings. Prepare the selected release with its verified Tahoe source and preserve local work in both original copies.",
+  "scope": "Deliver Golden Gate with the verified Tahoe v0.120.0 source. Make Settings searchable, organize controls by task and add Dock folder views with cascading submenus, Drop Shelf, Quick Look text recognition and window snapping. Include community fixes for layout retention, Dock spacing and feedback, Force Quit and optional session prompts. Center computer details and size warning and checkbox labels to their text.",
   "checks": [
     {
-      "command": "Run python3 -m pytest -q tests on CachyOS with the final pin. All 98 tests passed, including preservation of both checkouts, retries, changed offers and invalid releases.",
+      "command": "Verify Tahoe workflow 53201825541, v0.120.0 commit 13e1ad47be964fb9070c1a2e0f8dfc2e25135c8f, the published source record, embedded checker and downloaded archive with verify_upstream_release.py and check_pair.py.",
       "result": "passed"
     },
     {
-      "command": "On KDE neon Wayland, exercise the Settings buttons, cancel, retry, reopen the verified copy, confirm installation with the isolated launcher probe and check the recorded version. Verify the layout in 16 languages at 700 logical pixels in light and dark appearances.",
+      "command": "Run all 98 wrapper tests on CachyOS with the release pin. Prepare an isolated copy from the verified archive, check edition defaults, startup files and component hashes, and confirm cache reuse.",
       "result": "passed"
     },
     {
-      "command": "On a divergent Golden Gate checkout, open a separate review in Settings. Confirm that cancellation and retry reuse the same verified copy without changing the original files.",
+      "command": "Install Golden Gate in dark mode over the isolated Tahoe test desktop. Exercise the full-height Settings sidebar, search, previews, local text recognition, window snapping and session prompt cancellation.",
       "result": "passed"
     },
     {
-      "command": "Verify Tahoe workflow 53066171964, v0.119.0 tag, commit a4f5b29dfd82, source asset, embedded evidence checker and downloaded archive. Run check_pair.py with the archive and .github/scripts/verify_upstream_release.py.",
+      "command": "In KDE neon on Wayland, change among Fan, Grid and List, open two nested folders by pointer and keyboard, preview a file and return to it. Verify uninstall restores Plasma and preserves test files.",
       "result": "passed"
     },
     {
-      "command": "Rehearse ./installer --check-update and ./installer --update from v0.118.0 with local metadata and transport. Verify the v0.119.0 summary, clean checkout, Experimental selection and repeat check. Confirm Recommended v0.116.2 does not downgrade an updated copy.",
+      "command": "Review Force Quit and session dialogs on the installed light and dark desktops. Check that both English labels fit on one line and that the hardware details stay centered with sample data.",
       "result": "passed"
     },
     {
-      "command": "Use ./installer --prepare with the verified Tahoe archive. Check Golden Gate defaults, startup files, component manifest and cache reuse.",
+      "command": "Rehearse ./installer --check-update and ./installer --update from a clean v0.119.0 checkout using local release metadata and transport. Verify the summary and fast-forward to f8c4fba295bc, a clean checkout, the Experimental selection, no second update and no downgrade on Recommended v0.116.2.",
       "result": "passed"
     }
   ],
   "captures": [],
-  "approval": "On 2026-12-31 the maintainer authorized publication of the Software Update feature after reviewing the Tahoe and Golden Gate previews (SHA-256 prefixes 99a41a804e9d, 59413c62cddd, 939a3e69c8dd and efacd2627478). The release is Experimental.",
-  "coverage_limits": "The first local upgrade rehearsal used a temporary Tahoe pin. The wizard exercised 0.117.0 and 0.118.0 fixtures with candidate code. The guest ran KDE neon 24.04, Plasma 6.8.1 and Qt 6.11.1 on Wayland. The probe installed the Settings launcher and recorded the version in a test home. It skipped the privileged desktop installation. Public upgrade checks follow publication. Full CI runs separately.",
-  "source_sha256": "e193513d8b8d4bf77b7acd51a8274bdcbadb634486e620f9ed276c4df9208919"
+  "approval": "On 2027-01-01 the maintainer directed an Experimental release after delivery of the revised 38-page Tahoe and Golden Gate preview with 69 captures (PDF SHA-256 7623def2857630ad85217b174b53d68438e980b19cd238c216798b2e4ef927e6). The preview includes the one-line Force Quit warning, session prompts, centered About details and cascading folder menus. The review files remain local.",
+  "coverage_limits": "Guest runs used a local Tahoe source override before pinning. The Golden Gate installation used an existing test desktop with a layout reset. KDE neon 24.04, Plasma 6.8.1 and Qt 6.11.1 ran on Wayland with one virtual display. Some updated QML was loaded in place. Power actions were simulated. About used sample hardware. The final preview run encountered a Plasma crash in KSvg during Tahoe setup and a VM interruption during Golden Gate setup. Plasma restarted and the wrapper retry completed. QEMU also faulted after guest shutdown. Causes remain unresolved. See TESTING.md for revisions and limitations. The prepublication updater used local fixtures. Public channel verification follows publication. Full CI runs separately.",
+  "source_sha256": "5b7013c91bbffe718f2cf8f496e05a30e29295a1d62030c74d005d6f3db12e1b"
 }
